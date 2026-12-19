@@ -86,7 +86,7 @@ export class Traffic {
       // Dimensionless steady two-pool balance. LEC supply, interfacial
       // exchange, tissue destruction and luminal washout. No S1P measurement.
       const src = this.source * (0.5 + access.source[i])
-      const sink = 0.45 + access.sink[i],
+      const sink = 0.45 + access.sink[i] + (m.physiology ? 0.65 * m.physiology.x.clearance[i] : 0),
         leak = 0.12
       const f = speed * this.flow[i]
       const lumen = (this.lumen[i] =
@@ -109,6 +109,7 @@ export class Traffic {
     e.rolled++
     const chem = m.fields[2][i]
     const arrest =
+      (m.physiology ? 0.7 + 0.3 * m.physiology.x.adhesion[i] : 1) *
       (0.6 + 0.4 * access.arrest[i]) *
       (0.75 + 0.25 * (a?.integrin ?? 0.3)) *
       (0.7 + (0.3 * (a?.ccr7 ?? 0.3) * chem) / (chem + 0.25))
@@ -121,7 +122,8 @@ export class Traffic {
   // zero reads cannot establish absence of protein.
   competence(m, h) {
     const a = m.profile(h)
-    const recovery = m.path[h] === 0 ? 1 : -Math.expm1(-(m.minute - m.birth[h]) / 90)
+    const recovery =
+      m.path[h] === 0 || m.path[h] === 6 ? 1 : -Math.expm1(-(m.minute - m.birth[h]) / 90)
     return (
       this.receptor *
       recovery *
@@ -131,8 +133,10 @@ export class Traffic {
     )
   }
   exchange(m) {
-    const rng = this.rng
-    for (let h = 0; h < m.rows.length; h++) {
+    const rng = this.rng,
+      n = m.rows.length,
+      phys = m.physiology
+    for (let h = 0; h < n; h++) {
       if (!m.alive[h]) continue
       if (m.minute % 10 === 0) m.updateState(h)
       if (!m.open) continue
@@ -146,8 +150,10 @@ export class Traffic {
       const i = m.spot[h],
         a = m.profile(h),
         e = this.events[lineage(g)]
-      const stage = m.stage[h]
+      const stage = m.stage[h],
+        state = phys ? (a?.state ?? m.data.states[m.type[h]]) : null
       if (stage === 0) {
+        if (phys && state === 'GC' && g === 0 && !phys.select(m, h, i)) continue
         const support = (g === 0 ? m.fields[4][i] : m.il7[i]) * (0.5 + (a?.survival ?? 0.1))
         if (rng() < 0.000009 / (1 + 3 * support)) {
           m.remove(h, true)
@@ -159,9 +165,12 @@ export class Traffic {
         e.accessMinutes += gate
         if (gate > 0.1) m.visited[h]++
         // Contact opportunities per minute, with a finite search speed.
-        const probe = (0.03 * gate * m.speed[m.type[h]] * m.mesh.permissive[i]) / 8
+        const probe =
+          ((phys ? phys.motility(m, i, state) : 1) *
+            (0.03 * gate * m.speed[m.type[h]] * m.mesh.permissive[i])) /
+          8
         if (rng() >= probe) continue
-        if (!m.firstProbe[h] && m.path[h] !== 0) {
+        if (!m.firstProbe[h] && m.path[h] !== 0 && m.path[h] !== 6) {
           e.firstHEV++
           e.firstMinutes += m.minute - m.birth[h]
         }
@@ -187,10 +196,11 @@ export class Traffic {
         const back = 0.055
         if (rng() >= -Math.expm1(-capture - back)) continue
         if (rng() < capture / (capture + back)) {
-          if (m.path[h]) {
+          if (phys && state === 'GC' && g === 0) phys.gcExit++
+          if (m.path[h] && m.path[h] !== 6) {
             e.exitHEV++
             e.dwellMinutes += m.minute - m.birth[h]
-          } else e.initialOut++
+          } else if (m.path[h] === 0) e.initialOut++
           e.drained++
           m.remove(h)
         } else {

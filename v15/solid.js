@@ -80,11 +80,13 @@ export function moveVolume(m) {
   }
   for (let i = 0; i < sites; i++) m.stress[i] = Math.log1p(m.density[i] / m.volumeRatio)
   gradient(m.stress, m.repulsion, -m.crowding)
+  const phys = m.physiology
+  if (phys && m.minute % 5 === 0) gradient(m.traffic.tissue, phys.gradient, 1 / m.scale)
   for (let h = 0; h < m.rows.length; h++) {
     if (!m.alive[h]) continue
     const i = spot[h],
       a = 3 * h
-    const speed = (m.speed[m.type[h]] * m.mobility[h] * mesh.permissive[i]) / m.scale
+    let speed = (m.speed[m.type[h]] * m.mobility[h] * mesh.permissive[i]) / m.scale
     if (!speed) continue
     let x = 0,
       y = 0,
@@ -95,6 +97,16 @@ export function moveVolume(m) {
       x += sensitivity * g[0][i]
       y += sensitivity * g[1][i]
       z += sensitivity * g[2][i]
+    }
+    if (phys) {
+      const state = m.profile(h)?.state ?? m.data.states[m.type[h]]
+      if (state === 'GC' || state === 'Tfh') {
+        speed *= phys.motility(m, i, state)
+        const r = 4 * phys.restraint(m, i, state)
+        x -= r * phys.gradient[0][i]
+        y -= r * phys.gradient[1][i]
+        z -= r * phys.gradient[2][i]
+      }
     }
     const f = (3 * m.taxis) / (1 + 4 * Math.sqrt(x * x + y * y + z * z))
     const vx = (v[a] = 0.48 * v[a] + (rng() - 0.5) * 1.65 + f * x + m.repulsion[0][i])

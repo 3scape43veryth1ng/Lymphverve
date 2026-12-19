@@ -1,6 +1,6 @@
 {
   "name": "lymphverve",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "description": "Human lymph node atlas projection, spatial simulation and mouse comparison",
   "scripts": {
     "test": "node --test tests/*.test.js",
@@ -34,6 +34,7 @@
     "compare:network": "node v10/compare.js",
     "build:research": "node v14/build.js --research",
     "audit:local": "node v15/audit.js private/v15 v15/results",
+    "audit:maintenance": "node v17/study.js",
     "audit:traffic": "node v16/study.js",
     "audit:gates": "node v16/diagnose.js",
     "audit:free": "node v15/audit.js private/v15 v15/results/free --free",

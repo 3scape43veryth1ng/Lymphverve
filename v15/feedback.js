@@ -22,6 +22,9 @@ export function feedback(m) {
     n = m.density.length
   m.helper.fill(0)
   m.gcCount.fill(0)
+  const phys = m.physiology
+  phys?.tnf.fill(0)
+  phys?.helperInput.fill(0)
   let engaged = 0
   for (let h = 0; h < m.rows.length; h++) {
     if (!m.alive[h]) continue
@@ -29,6 +32,10 @@ export function feedback(m) {
       state = m.profile(h)?.state ?? m.data.states[m.type[h]]
     if (m.g[h] === 0 && state === 'GC') m.gcCount[i]++
     if (m.g[h] === 1 && state === 'Tfh') m.helper[i]++
+    if (phys) {
+      if (m.g[h] <= 4) phys.tnf[i] += m.profile(h)?.tnf ?? 0
+      if (m.g[h] === 1 && state === 'Tfh') phys.helperInput[i] += m.profile(h)?.help ?? 0
+    }
     engaged += m.signal[h]
   }
   const reference = m.initial,
@@ -81,6 +88,10 @@ export function feedback(m) {
     q.lt[i] += 0.032 * (lt / (lt + 5 * vol) - q.lt[i])
     const tension = q.strain[i]
     if (q.dynamic) q.collagen[i] += 0.012 * (tension / (0.045 + tension) - q.collagen[i])
+    if (phys) {
+      phys.update(m, i, lt, dc, helper, gc)
+      if (phys.stromal) continue
+    }
     const mech = 1 / (1 + 2 * tension)
     const fdc = q.lt[i] * q.B[i] * mech,
       trc = q.lt[i] * q.T[i] * mech

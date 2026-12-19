@@ -2,6 +2,17 @@ import { composition } from '../v15/readout.js'
 import { organLayers } from '../v15/anatomy.js'
 import { s, colors, observed, channels } from './model.js'
 import { estimate, matchGroups } from './transfer.js'
+export const programs = {
+  'FDC program': 'fdc',
+  'TRC program': 'trc',
+  'MRC program': 'mrc',
+  'CXCL12 stroma': 'crc',
+  'Perivascular stroma': 'pv',
+  'GC signaling': 'gcSignal',
+  'Tfh program': 'help',
+  'HEV adhesion': 'adhesion',
+  'S1P clearance': 'clearance',
+}
 export const ramp = ['#1e2848', '#454e9b', '#6470d8', '#24bac9', '#5de5bf', '#fee285']
 const shades = Array.from({ length: 100 }, (_, j) => {
   const t = ((ramp.length - 1) * j) / 99,
@@ -173,8 +184,9 @@ export class View {
       }
     } else if (o.color !== 'cells') {
       tag = o.color
-      field =
-        tag === 'Sinus access'
+      field = programs[tag]
+        ? m.physiology.x[programs[tag]]
+        : tag === 'Sinus access'
           ? m.traffic.access
           : tag === 'S1P contrast'
             ? m.traffic.contrast

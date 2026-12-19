@@ -2,9 +2,17 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
+## Human tissue maintenance study · version 17
+
+[Seven-day results and methods](MAINTENANCE.md) · [Per-seed outcomes](v17/outcomes.csv) · [Assay support](v17/assays.json) · [Source](v17/maintenance.js)
+
+The 3D human node now draws circulating lymphocytes from blood concentration and perfusion. Effective HEV area controls wall encounters. Human spatial RNA initializes FDC and reticular programs. GC-like B and Tfh cells respond to S1P and local support. The model lost initial homeostasis and region overlap in all three baseline seeds. Inspect the individual contributions of supply, local division, egress and tissue loss.
+
+Use **3D node → Anatomy → Blood, stroma & GC**. Choose **FDC program** or **TRC program** in the color menu. The research bundle includes borrowed RNA profiles. The metadata-only build lacks the GC templates needed to reproduce the study. See [reproduction steps](MAINTENANCE.md#test-design-and-reproduction).
+
 ## Human traffic study · version 16
 
-[Seven-day results, sources and reproducible methods](TRAFFIC.md) cover HEV admission, access to paracortical sinuses, S1P-dependent crossing and flow capture. Updating the exit model increased six-hour egress. Both tested HEV rules failed to preserve the initial cell population and regional organization over seven days. Use **Anatomy → Traffic** to compare the new mechanism with the previous volume. The default research view starts with the 53,275-record template cohort. The 225 measured RNA profiles remain available separately.
+[Seven-day results, sources and reproducible methods](TRAFFIC.md) cover HEV admission, access to paracortical sinuses, S1P-dependent crossing and flow capture. Updating the exit model increased six-hour egress. Both tested HEV rules failed to preserve the initial cell population and regional organization over seven days. Use **Anatomy → Traffic** to compare **Cortical · S1P** with the previous volume. The default research view starts with the 53,275-record template cohort. The 225 measured RNA profiles remain available separately.
 
 ## Research principle
 

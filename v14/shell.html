@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'"
     />
-    <title>Lymphverve · Human lymph node · v16</title>
+    <title>Lymphverve · Human lymph node · v17</title>
     <style>
       /*styles*/
     </style>
@@ -88,12 +88,84 @@
             <div class="sub" id="stateNow"></div>
             <label
               >Traffic<select id="trafficMode" title="Changing the traffic model restarts the run">
+                <option value="human">Blood + stroma</option>
                 <option value="reference">Cortical · S1P</option>
                 <option value="sharedLEC">Shared LEC panel</option>
                 <option value="oldEntry">Previous HEV rule</option>
                 <option value="legacy">Previous 3D</option>
               </select></label
             >
+            <details id="maintenance">
+              <summary>Blood, stroma &amp; GC</summary>
+              <div class="sub">
+                Blood count in cells/µL. HEV dimensions, perfusion and binding are model inputs.
+              </div>
+              <label
+                >Blood<input
+                  type="range"
+                  id="alc"
+                  min="0"
+                  max="5000"
+                  step="100"
+                  value="2200"
+                /><output id="alcO">2,200</output></label
+              >
+              <label
+                >HEV area<input type="range" id="wall" min="0" max="3" step=".1" value="1" /><output
+                  id="wallO"
+                  >1.0×</output
+                ></label
+              >
+              <label
+                >Blood flow<input
+                  type="range"
+                  id="perfusion"
+                  min="0"
+                  max="3"
+                  step=".1"
+                  value="1"
+                /><output id="perfusionO">1.0×</output></label
+              >
+              <label
+                >Vessels / path<select
+                  id="bundles"
+                  title="Changing this model assumption restarts the run"
+                >
+                  <option value="1">1 · sparse</option>
+                  <option value="32" selected>32 · baseline</option>
+                  <option value="64">64 · doubled</option>
+                </select></label
+              >
+              <div id="flowStats"></div>
+              <label
+                >S1PR2<input
+                  type="range"
+                  id="restraint"
+                  min="0"
+                  max="1"
+                  step=".1"
+                  value="1"
+                /><output id="restraintO">1.0×</output></label
+              >
+              <label
+                >Tfh help<input
+                  type="range"
+                  id="helper"
+                  min="0"
+                  max="1"
+                  step=".1"
+                  value="1"
+                /><output id="helperO">1.0×</output></label
+              >
+              <label>Subtype secretion<input type="checkbox" id="subtypes" checked /></label>
+              <label>Initial residual antigen<input type="checkbox" id="depot" /></label>
+              <div class="sub" id="programNote">
+                Vessel count and checkboxes restart the run. GC activity needs GC-like profiles.
+              </div>
+              <button id="programSave" class="muted wide">
+                {{FileDown}}Export tissue programs
+              </button>
+            </details>
             <details id="trafficPanel">
               <summary>HEV and sinus traffic</summary>
               <div class="sub">Modeled events since start. Repeated probes count separately.</div>
@@ -191,7 +263,7 @@
             >Seed<input id="seed" type="number" min="0" max="2147483647" step="1" value="301"
           /></label>
           <label
-            >Flow<input type="range" id="flow" min="0" max="2" step=".1" value="1" /><output
+            >Lymph flow<input type="range" id="flow" min="0" max="2" step=".1" value="1" /><output
               id="flowO"
               >1.0×</output
             ></label
@@ -452,7 +524,7 @@
     </dialog>
     <dialog id="methods">
       <form method="dialog"><button aria-label="Close">{{X}}</button></form>
-      <div class="eyebrow">Lymphverve · Human LN · v16</div>
+      <div class="eyebrow">Lymphverve · Human LN · v17</div>
       <h1>What the model represents</h1>
       <p>
         Tabula Sapiens v1 supplies 53,275 single-cell metadata records from three donors. The
@@ -491,6 +563,18 @@
         illustrative. Cutaway clips the view without changing the simulation. The Visium tab always
         shows the original section. In the whole-node model, each barcode links to a modeled voxel
         through an approximate XY rank match. The geometry selector restarts the run.
+      </p>
+      <h3>Blood supply and tissue maintenance</h3>
+      <p>
+        Blood + stroma uses the unweighted NHANES 2015–16 adult median for ages 20–60. Blood flow
+        transports candidates, endothelial area controls wall encounters and rolling precedes
+        arrest. Blood perfusion and lymph flow act separately. The HEV geometry, cell sampling
+        weight and capture rates are hypotheses. A single human Visium section initializes
+        overlapping stromal programs. The 3D color layers show how their relative activities change.
+        A GC-like cell senses a local S1P gradient and Tfh help. The optional residual antigen pool
+        decays and allows supported local division. Research builds include borrowed GC and Tfh
+        profiles. Without these profiles the default metadata cohort cannot test GC behavior. Use
+        released priors for tissue feedback.
       </p>
       <h3>HEV and sinus traffic</h3>
       <p>

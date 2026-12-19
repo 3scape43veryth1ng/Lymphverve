@@ -7,7 +7,7 @@ import { LocalNode as Human, paths, readRNA } from '../v15/model.js'
 import { chart } from '../v15/chart.js'
 import { cells, s, colors, groups, channels, validate, contextProfile } from './model.js'
 import { bridge, transfer, matchGroups, estimate, transferCSV } from './transfer.js'
-import { View, mousePoints, ramp } from './view.js'
+import { View, mousePoints, ramp, programs } from './view.js'
 import { csv } from '../atlas/data.js'
 import visium from '../atlas/examples/visium_pbs.csv'
 import single from '../atlas/examples/sc_mouse.csv'
@@ -270,6 +270,10 @@ function observation() {
     o.comparison.counts,
     ...o.comparison.values,
     ...[...m.fields, m.il7].map((f) => f.reduce((a, b) => a + b, 0) / f.length),
+    m.physiology?.divisions ?? 0,
+    m.physiology?.Q ?? null,
+    m.physiology?.A ?? null,
+    m.physiology?.blood ?? null,
     credit,
   ])
 }
@@ -291,6 +295,10 @@ $('course').onclick = () =>
         'GC_fraction_r',
         ...channels,
         'IL7',
+        'local_divisions',
+        'blood_uL_min',
+        'HEV_mm2',
+        'blood_per_uL',
         'software_credit',
       ],
       ...o.series,
@@ -310,6 +318,19 @@ function totals() {
     const stats = $('stages'),
       groups = $('exitGroups')
     stats.replaceChildren()
+    if (m.physiology) {
+      const p = m.physiology,
+        box = $('flowStats')
+      box.replaceChildren()
+      item(box, 'HEV surface', fixed(p.A) + ' mm²')
+      item(box, 'Perfusion', fixed(p.Q) + ' µL/min')
+      item(box, 'Wall encounter', fixed(100 * p.wall, 1) + '%')
+      item(box, 'Blood passes', fmt(p.delivered.reduce((a, b) => a + b, 0)))
+      item(box, 'Local divisions', fmt(p.divisions))
+      item(box, 'GC-like exits', fmt(p.gcExit))
+      item(box, 'GC selection losses', fmt(p.gcLoss))
+      item(stats, 'Blood passes', fmt(p.delivered.reduce((a, b) => a + b, 0)))
+    }
     groups.replaceChildren()
     for (const [name, k] of [
       ['HEV candidates', 'presented'],
@@ -353,8 +374,9 @@ function totals() {
     fmt(m.mesh.renewed) + ' restored · ' + fmt(m.mesh.retired) + ' retired · inferred tissue links',
   )
   $('routes').replaceChildren()
-  for (let j = 1; j < paths.length; j++) item($('routes'), paths[j], fmt(c.byPath[j]))
-  item($('routes'), 'HEV multiplier', fixed(m.entryScale, 3) + '×')
+  for (let j = 1; j < 6; j++) item($('routes'), paths[j], fmt(c.byPath[j]))
+  if (m.physiology) item($('routes'), 'Local divisions', fmt(m.physiology.divisions))
+  else item($('routes'), 'HEV multiplier', fixed(m.entryScale, 3) + '×')
   item($('routes'), 'DC contacts', fmt(c.contacts))
   const buttons = $('groups').children
   if (buttons.length !== m.counts.filter(Boolean).length) dotList($('groups'), m.counts, true)
@@ -412,6 +434,13 @@ function inspect() {
     item(meta, 'Sinus access', fixed(m.traffic.access[info.i], 3))
     item(meta, 'S1P contrast', fixed(m.traffic.contrast[info.i], 3))
     item(meta, 'S1PR1 response', fixed(m.traffic.competence(m, h), 3))
+    if (m.physiology) {
+      const p = m.physiology,
+        state = m.profile(h)?.state ?? m.data.states[m.type[h]]
+      item(meta, 'FDC / TRC', fixed(p.x.fdc[i]) + ' / ' + fixed(p.x.trc[i]))
+      item(meta, 'Local Tfh support', fixed(p.help(m, i), 3))
+      item(meta, 'S1PR2 restraint', fixed(p.restraint(m, i, state), 3))
+    }
     item(
       meta,
       'First probe',
@@ -507,7 +536,19 @@ function init(data = o.model?.data ?? cells, clear = false) {
     throw Error('Use a non-negative 31-bit seed.')
   const donor = clear ? -1 : +$('donor').value,
     site = clear ? -1 : +$('site').value
+  const fixedSources = $('priorMode').value === 'fixed'
+  $('trafficMode').querySelector('[value=human]').disabled = fixedSources
+  if (fixedSources && $('trafficMode').value === 'human') $('trafficMode').value = 'reference'
   const m = new Human(data, {
+    physiology: $('geometry').value === 'whole' && $('trafficMode').value === 'human',
+    blood: +$('alc').value,
+    parallel: +$('bundles').value,
+    area: +$('wall').value,
+    bloodFlow: +$('perfusion').value,
+    s1pr2: +$('restraint').value,
+    tfh: +$('helper').value,
+    stromal: $('subtypes').checked,
+    depot: Number($('depot').checked),
     traffic: $('geometry').value === 'whole' && $('trafficMode').value !== 'legacy',
     sharedLEC: $('trafficMode').value === 'sharedLEC',
     legacyEntry: $('trafficMode').value === 'oldEntry',
@@ -538,6 +579,12 @@ function init(data = o.model?.data ?? cells, clear = false) {
   observation()
   $('anatomy').hidden = !m.whole
   $('trafficPanel').hidden = !m.traffic
+  $('maintenance').hidden = !m.physiology
+  $('programNote').textContent =
+    'Vessel count and checkboxes restart the run. ' +
+    (o.comparison.counts ? 'GC-like profiles present.' : 'No GC-like profiles in this sample.')
+  for (const v of $('color').options) if (programs[v.value]) v.disabled = !m.physiology
+  if (!m.physiology && programs[o.color]) o.color = $('color').value = 'cells'
   $('pnadRow').hidden = !!m.traffic?.legacyEntry
   for (const v of $('color').options) if (portalColors.includes(v.value)) v.disabled = !m.traffic
   if (!m.traffic && portalColors.includes(o.color)) o.color = $('color').value = 'cells'
@@ -1026,6 +1073,7 @@ $('pulse').onclick = () => {
 for (const name of [
   ...composition,
   ...portalColors,
+  ...Object.keys(programs),
   'Pseudotime',
   ...channels,
   'IL-7',
@@ -1100,6 +1148,19 @@ $('portalSave').onclick = () => {
         'supply',
         'capture',
         'flow',
+        'blood_per_uL',
+        'blood_uL_min',
+        'HEV_mm2',
+        'wall_probability',
+        'blood_passes',
+        'S1PR2',
+        'Tfh',
+        'stromal_secretion',
+        'initial_depot',
+        'vessels_per_path',
+        'cell_equivalents_per_agent',
+        'HEV_area_factor',
+        'blood_speed_factor',
         ...keys,
         'software_credit',
       ],
@@ -1115,6 +1176,21 @@ $('portalSave').onclick = () => {
         m.inflow,
         m.outflow,
         m.rate,
+        ...[
+          m.physiology?.blood,
+          m.physiology?.Q,
+          m.physiology?.A,
+          m.physiology?.wall,
+          m.physiology?.delivered[k],
+          m.physiology?.s1pr2,
+          m.physiology?.tfh,
+          m.physiology?.stromal,
+          m.physiology?.depot,
+          m.physiology?.parallel,
+          m.physiology?.weight,
+          m.physiology?.area,
+          m.physiology?.bloodFlow,
+        ].map((v) => v ?? null),
         ...keys.map((x) => e[x]),
         credit,
       ]),
@@ -1138,6 +1214,71 @@ for (const [id, property] of [
     inspect()
   }
 }
+for (const [id, key] of [
+  ['alc', 'blood'],
+  ['wall', 'area'],
+  ['perfusion', 'bloodFlow'],
+  ['restraint', 's1pr2'],
+  ['helper', 'tfh'],
+]) {
+  $(id).oninput = () => {
+    const m = o.model,
+      p = m.physiology
+    if (!p) return
+    p[key] = +$(id).value
+    p.updateFlow(m)
+    set(id + 'O', id === 'alc' ? fmt(p[key]) : fixed(p[key], 1) + '×')
+    totals()
+    inspect()
+    redraw()
+  }
+}
+$('programSave').onclick = () => {
+  const m = o.model,
+    p = m.physiology
+  if (!p) return
+  const keys = Object.keys(p.x)
+  const lines = [
+    [
+      'minute',
+      'seed',
+      'voxel_id',
+      'projected_barcode',
+      'x_um',
+      'y_um',
+      'z_um',
+      'agents',
+      'B_plus_plasma_fraction',
+      'T_fraction',
+      'GC_like_fraction',
+      ...keys.map((k) => k + '_relative'),
+      'depot_relative',
+      'local_help_relative',
+      'software_credit',
+    ],
+  ]
+  m.domain.xy.forEach((xyz, i) =>
+    lines.push([
+      m.minute,
+      m.seed,
+      i + 1,
+      s.barcodes[i],
+      ...xyz.map((v) => v * m.scale),
+      m.density[i],
+      ...o.comparison.fields.map((f) => f[i]),
+      ...keys.map((k) => p.x[k][i]),
+      p.store[i],
+      p.help(m, i),
+      credit,
+    ]),
+  )
+  download('tissue-programs-' + m.minute + 'min', csv(lines))
+}
+for (const id of ['subtypes', 'depot', 'bundles'])
+  $(id).onchange = () => {
+    init()
+    notify('Maintenance scenario restarted.')
+  }
 $('trafficMode').onchange = () => {
   init()
   notify('Traffic model changed. Simulation restarted.')

@@ -1,3 +1,4 @@
+import { Physiology } from '../v17/maintenance.js'
 import { Traffic } from '../v16/traffic.js'
 import { feedback, release } from './feedback.js'
 // Local exchange model. No routing to a simulated second organ, no target population.
@@ -47,6 +48,7 @@ export const paths = [
   'HEV · early B-like',
   'HEV · activated-like',
   'Afferent · migratory DC',
+  'Local GC daughter',
 ]
 export function readRNA(ref, id, gene) {
   if (id < 0 || !ref) return null
@@ -87,6 +89,8 @@ function makeRNA(ref) {
       state: ref.states[t],
       pt: ref.pt?.[id] ?? null,
       lt: mean('LTB'),
+      tnf: mean('TNF'),
+      help: mean('CD40LG', 'ICOS', 'IL21'),
       sell: mean('SELL'),
       integrin: mean('ITGAL', 'ITGB2'),
       ccr7: mean('CCR7'),
@@ -263,6 +267,7 @@ export class LocalNode extends Human {
     if (this.free) release(this)
     if (opts.traffic && !this.whole) throw Error('Cortical exchange requires a volume')
     if (opts.traffic) this.traffic = new Traffic(this, opts)
+    if (opts.physiology) this.physiology = new Physiology(this, opts)
     this.recordEvents = opts.recordEvents ?? true
     this.occupancy()
     if (this.free) feedback(this)
@@ -379,7 +384,10 @@ export class LocalNode extends Human {
       let dc = this.dcAt[i].length
       for (const j of this.neighbors[i]) dc += 0.5 * this.dcAt[j].length
       const w = this.mesh.hev[i] ** 2
-      this.support[i] = w * (0.8 + 0.3 * clamp(this.fields[2][i]) + (0.2 * dc) / (1 + dc))
+      this.support[i] =
+        w *
+        (this.physiology ? 0.65 + 0.7 * this.physiology.x.adhesion[i] : 1) *
+        (0.8 + 0.3 * clamp(this.fields[2][i]) + (0.2 * dc) / (1 + dc))
       baseline += w
       conditioned += this.support[i]
     }
@@ -399,7 +407,8 @@ export class LocalNode extends Human {
       0.00004 + 0.00016 * this.stimulation,
       0.000008 + 0.000025 * this.stimulation,
     ]
-    for (let route = 1; route < rates.length; route++) {
+    this.physiology?.recruit(this, events)
+    for (let route = this.physiology ? 5 : 1; route < rates.length; route++) {
       if (!this.pick[route]) continue
       const count = events(
         this.inflow * this.poolSize * rates[route] * (route === 5 ? 1 : this.entryScale),
