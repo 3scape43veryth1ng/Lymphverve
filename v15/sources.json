@@ -1,0 +1,47 @@
+{
+  "sub.h5ad": {
+    "url": "https://raw.githubusercontent.com/christopher2026/Spatial-Immunology-Atlas-Pipeline/29bcbb097c62dfbb4387d03045df58f826b28a09/assets/test_data/sc_subsampled.h5ad",
+    "sha256": "204009d52b8176efe1419b125380f119f2c5cdf6fda2c8fe829d722140e369b7",
+    "size": 8957043
+  },
+  "visium.h5": {
+    "url": "https://raw.githubusercontent.com/rezwan-lab/spatialflow/3c10487f79a0b64f88c8920384dedb71ee975506/data/V1_Human_Lymph_Node/filtered_feature_bc_matrix.h5",
+    "sha256": "86fd533eb907450e7125b9820183a0ca73776eeafcc5eddae5695b6aabfd9139",
+    "size": 30736856
+  },
+  "visium.tar.gz": {
+    "url": "https://raw.githubusercontent.com/rezwan-lab/spatialflow/3c10487f79a0b64f88c8920384dedb71ee975506/data/V1_Human_Lymph_Node/V1_Human_Lymph_Node_spatial.tar.gz",
+    "sha256": "812808883366ff9623dc8354847a7211b0d922b2bfc4c9359d6e12e993ea6a73",
+    "size": 8246238
+  },
+  "check.h5": {
+    "url": "https://raw.githubusercontent.com/Li-Wentao/CellNEST/4c2babee199097c214477e16e7215950a0fc65af/data/V1_Human_Lymph_Node_spatial/filtered_feature_bc_matrix.h5",
+    "sha256": "86fd533eb907450e7125b9820183a0ca73776eeafcc5eddae5695b6aabfd9139",
+    "size": 30736856
+  },
+  "visium.zip": {
+    "url": "https://raw.githubusercontent.com/lilab-bcb/cirrocumulus/cae75c9a2dd164dda07eaae5693e28ea0408f8b2/docs/V1_Human_Lymph_Node.zip",
+    "sha256": "dc44e0e14b7985f7d0e3e04395b75888b9dc4e52bca1311b7b63fe8a007d5ea1",
+    "size": 62812162
+  },
+  "A1.h5ad": {
+    "url": "https://raw.githubusercontent.com/SZU-CGC/SpaMICS/01c3fc9b3c08f176f44e80a5941b07b0150b9a49/data/10X/Human_Lymph_Node_A1/adata_RNA.h5ad",
+    "sha256": "d9eab0cdf8cdefe6ed60943e178bf38ce43b0b09dade6e5da268be2db0308360",
+    "size": 56563170
+  },
+  "D1.h5ad": {
+    "url": "https://raw.githubusercontent.com/Kyochilian/smows/0e0bd2c243f2d6f81f757a0ee9386afbf765c74d/data/10X/Human_Lymph_Node_D1/adata_RNA.h5ad",
+    "sha256": "e827f5cdbbd968f8c8d22567a9246cae02c3562af066c81dd6a0cac02513dd5d",
+    "size": 31593546
+  },
+  "make.py": {
+    "url": "https://raw.githubusercontent.com/christopher2026/Spatial-Immunology-Atlas-Pipeline/29bcbb097c62dfbb4387d03045df58f826b28a09/bin/make_test_data.py",
+    "sha256": "fda316ae8d2d02b0c3c61170f60d8d90661ae8d6347a7caf010ffde5cdb129d4",
+    "size": 16446
+  },
+  "test.md": {
+    "url": "https://raw.githubusercontent.com/christopher2026/Spatial-Immunology-Atlas-Pipeline/29bcbb097c62dfbb4387d03045df58f826b28a09/assets/test_data/README.md",
+    "sha256": "a8a08c59fc067f5098a1a84109cb2b87920d2e67822ea8f6d0b8a7323f2ba2c3",
+    "size": 1268
+  }
+}

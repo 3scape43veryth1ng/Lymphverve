@@ -62,7 +62,9 @@ def launch():
             args += ["--dataset", dataset]
     result = folder / ("ln-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".json")
     subprocess.run([str(binary), *args, "--out", str(result)], check=True)
-    print("Open Lymphverve-Human.html and choose Load human cells. Select this file.")
+    print(
+        "Open Lymphverve-Human-RNA.html or Lymphverve-Human.html and choose Load human cells. Select this file."
+    )
     print(result)
 
 

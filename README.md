@@ -2,7 +2,11 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
-The default **human lymph node** workspace links 53,275 individual Tabula Sapiens v1 records to a separate Visium section with 3,991 matched spots. Explore the projected 3D cohort, inspect a 2D hex grid, compare spatial and mixed starts, or import human RNA from a local H5AD or CZ CELLxGENE Census. The bundled human records contain annotations and sequencing quality measures. Their gene panels are group averages. Measured per-cell RNA requires an import. [Human methods, data provenance and tests](HUMAN.md).
+## Research principle
+
+**Preserve the initial anatomy. Release the positional instructions. Measure what happens next.** Start with a capsule, lymphatic channels, a blood supply, HEV, stromal structure and evidence for initial B, T and germinal center distributions where available. Once initialized, allow the organization to change through physical, chemical and cellular interactions. Report loss of structure, expansion and failure of homeostasis. Do not tune them away by restoring target counts or locations. [Research design and limits](LOCAL_NODE.md) · [Automated release checks](tests/volume.test.js).
+
+The **human lymph node** workspace opens on a whole 3D organ with a cutaway, tissue feedback and GLB export. The shape, vessel branching and spatial registration are modeled. The **Visium section** tab preserves the measured 2D coordinates. The source build includes 53,275 human Tabula Sapiens annotation records and derived fields from 3,991 shared Visium spots. A separate research build adds 225 measured LN profiles from a public stratified sample, expression graphs, gene lookup and a spot count panel. In that build any RNA borrowed by Tabula agents is explicitly labeled as a proxy. [Study preparation and six-hour checks](LOCAL_NODE.md) · [CELLxGENE and local imports](HUMAN.md).
 
 The **mouse** workspace retains the separate multiscale, recirculation and molecular experiments. A mouse transfer view in the human workspace estimates reference expression from mouse count tables using one-to-one orthologs. All human coordinates assigned to dissociated cells are modeled.
 
@@ -21,6 +25,14 @@ npm test
 ```
 
 Open **Lymphverve-Human.html** in a modern browser. This offline simulation needs no Python, server or GPU. For a human-only build use `npm run build:human`. The optional local importers are `Human-import.cmd` on Windows and `bash Human-import.command` on macOS. They require Python 3.11+ and a connection to install dependencies.
+
+To prepare the optional RNA study locally in a Python 3.11+ virtual environment, run the following commands after `npm ci`. Open **Lymphverve-Human-RNA.html**. This explicit build includes the selected public study records in the output HTML. Keep downloaded study files out of Git.
+
+```sh
+python -m pip install -r v15/requirements.txt
+python v15/prepare.py --fetch
+npm run build:research
+```
 
 For the previous mouse experiments, open **Lymphverve-Network.html** in a current Chromium browser. The file contains the UI, workers, fonts and built-in references. No local server, GPU or data upload is required. For a clean clone the optional trained RNA model, candidate catalog, MD summary and experiment recordings start empty. See [Research guide](NETWORK.md) to reproduce them locally.
 

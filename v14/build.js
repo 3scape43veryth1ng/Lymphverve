@@ -45,10 +45,15 @@ const notices = [
 ]
   .map((f) => f + '\n' + read(f))
   .join('\n\n')
+const research = process.argv.includes('--research')
+const output = research ? 'Lymphverve-Human-RNA.html' : 'Lymphverve-Human.html'
 const js = (
   await build({
     stdin: {
       contents:
+        'const research=' +
+        (research ? read('private/v15/payload.json') : 'null') +
+        ';\n' +
         iconsIn(read('v14/app.js')) +
         '\ndocument.getElementById("notices").textContent=' +
         JSON.stringify(notices),
@@ -63,9 +68,9 @@ const js = (
   })
 ).outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
 fs.writeFileSync(
-  'Lymphverve-Human.html',
+  output,
   iconsIn(read('v14/shell.html'))
     .replace('/*styles*/', () => styles)
     .replace('/*app*/', () => js),
 )
-console.log('Built Lymphverve-Human.html')
+console.log('Built ' + output)

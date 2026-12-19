@@ -1,4 +1,6 @@
-import { s, colors, observed, channels, flow } from './model.js'
+import { composition } from '../v15/readout.js'
+import { organLayers } from '../v15/anatomy.js'
+import { s, colors, observed, channels } from './model.js'
 import { estimate, matchGroups } from './transfer.js'
 export const ramp = ['#1e2848', '#454e9b', '#6470d8', '#24bac9', '#5de5bf', '#fee285']
 const shades = Array.from({ length: 100 }, (_, j) => {
@@ -131,15 +133,19 @@ export class View {
       this.py = new Float32Array(num)
     }
     const { px, py } = this
-    const X = W * 0.5 + this.pan[0],
-      Y = H * 0.51 + this.pan[1]
+    const whole = vol && m.whole
+    const X = W * (whole ? 0.467 : 0.5) + this.pan[0],
+      Y = H * (whole ? 0.524 : 0.51) + this.pan[1]
     const pitch = Math.cos(this.tilt),
       p = Math.sin(this.tilt),
-      a = Math.cos(this.yaw),
-      b = Math.sin(this.yaw),
-      u = Math.cos(this.roll),
-      v = Math.sin(this.roll)
+      a = Math.cos(this.yaw + (whole ? 0.93 : 0)),
+      b = Math.sin(this.yaw + (whole ? 0.93 : 0)),
+      u = Math.cos(this.roll + (whole ? 0.72 : 0)),
+      v = Math.sin(this.roll + (whole ? 0.72 : 0))
     let scale = Math.min((W - 56) / (vol ? 6990 : 6500), (H - 92) / (vol ? 7950 : 7050)) * this.zoom
+    if (whole) scale = Math.min((W - 22) / 10500, (H - 94) / 9700) * this.zoom
+    const actualScale = scale
+    if (whole) scale *= m.scale
     const transform = (x, y, z) => {
       const h = x * a + z * b,
         t = -x * b + z * a,
@@ -158,43 +164,129 @@ export class View {
       if (o.layer === 'gene') field = s.clusters.map((j) => s.means[j][o.gene])
       if (o.layer === 'tracer') field = m.tracer
       tag = o.layer === 'gene' ? s.genes[o.gene] + ' · mean' : o.layer
+      if (o.layer === 'strain') field = m.mesh.strain
+      if (['pressure', 'amplitude'].includes(o.layer)) field = m.mesh.fluid[o.layer]
+      if (o.layer === 'spot') {
+        const q = o.spotRNA
+        field = q.raw.map((r, i) => Math.log1p((1e4 * r[o.spotGene]) / q.library[i]))
+        tag = q.genes[o.spotGene] + ' · log1p CP10K'
+      }
     } else if (o.color !== 'cells') {
       tag = o.color
-      field =
-        tag === 'Pressure' ? flow.p : tag === 'Tracer' ? m.tracer : m.fields[channels.indexOf(tag)]
+      field = composition.includes(tag)
+        ? o.comparison.fields[composition.indexOf(tag)]
+        : tag === 'Pressure'
+          ? m.mesh.fluid.pressure
+          : tag === 'IL-7'
+            ? m.il7
+            : tag === 'Pseudotime'
+              ? null
+              : tag === 'Tracer'
+                ? m.tracer
+                : m.fields[channels.indexOf(tag)]
     }
     if (field) for (const value of field) cap = Math.max(cap, value ?? 0)
-    this.legend(field ? tag : '', cap)
+    const pt = vol && o.color === 'Pseudotime'
+    this.legend(pt ? 'Model pseudotime · gray = missing' : field ? tag : '', pt ? 1 : cap)
+    const sparse = m.active < 2000
+    const scaffold = () => {
+      const [dx, dy, dz] = m.mesh.displacement
+      const points = s.xy.map(([x, y], i) =>
+        vol
+          ? transform(x + dx[i], y + dy[i], dz[i])
+          : [X + (x + dx[i]) * scale, Y + (y + dy[i]) * scale],
+      )
+      c.lineWidth = vol ? 0.78 : 1
+      for (let k = 0; k < 4; k++) {
+        c.beginPath()
+        for (let e = 0; e < s.edges.length; e++) {
+          if (!m.mesh.enabled[e] || Math.min(3, Math.floor(m.mesh.weight[e] * 4)) !== k) continue
+          const [i, j] = s.edges[e],
+            p = points[i],
+            q = points[j]
+          c.moveTo(p[0], p[1])
+          c.lineTo(q[0], q[1])
+        }
+        c.strokeStyle =
+          'rgba(119,213,218,' + (vol ? (sparse ? 0.068 : 0.035) : 0.15) * (k + 1) + ')'
+        c.stroke()
+      }
+    }
     if (vol) {
+      const clip = whole && o.cut < 100 ? (o.cut * 54) / m.scale : Infinity
+      const layers = whole
+        ? organLayers(
+            c,
+            o,
+            transform,
+            scale,
+            W,
+            H,
+            this.zoom,
+            clip,
+            field,
+            (value) => shades[scaleIndex(value, cap)],
+          )
+        : null
+      layers?.back()
+      if (sparse && !whole) {
+        // The tissue underlay is a single measured XY section, independent of agent depth.
+        for (let i = 0; i < s.xy.length; i++) {
+          const [x, y] = transform(s.xy[i][0], s.xy[i][1], 0)
+          const a = observed.B[i],
+            b = observed.T[i]
+          c.globalAlpha = 0.09 + 0.25 * Math.max(a, b)
+          c.fillStyle = colors[a > b ? 0 : 1]
+          c.beginPath()
+          c.arc(x, y, Math.max(1.7, scale * 35), 0, 2 * Math.PI)
+          c.fill()
+        }
+        c.globalAlpha = 1
+      }
+      if (o.mesh && !whole) scaffold()
       const buckets = Array.from({ length: 38 }, () => [])
       for (let h = 0; h < num; h++) {
-        if (!visible[m.g[h]]) {
+        if ((whole && !o.flags.agents) || !m.alive[h] || !visible[m.g[h]]) {
           px[h] = NaN
           continue
         }
         const i = h * 3,
           [x, y, d] = transform(m.xy[i], m.xy[i + 1], m.xy[i + 2])
+        if (d > clip) {
+          px[h] = NaN
+          continue
+        }
         px[h] = x
         py[h] = y
         if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue
         buckets[Math.min(37, Math.max(0, Math.floor(19 + d / 160)))].push(h)
       }
-      const size = Math.min(25, Math.max(3.8, scale * 85))
+      const size = sparse
+        ? Math.min(35, Math.max(14, scale * 220))
+        : Math.min(25, Math.max(3.8, scale * 85))
       for (let j = 0; j < buckets.length; j++) {
-        c.globalAlpha = Math.min(0.94, 0.028 + 0.00082 * j * j)
+        if (j === 18) layers?.middle()
+        c.globalAlpha = sparse ? 0.6 + 0.01 * j : Math.min(0.94, 0.028 + 0.00082 * j * j)
         const r = size * (0.64 + j * 0.018)
         for (const h of buckets[j]) {
-          const sprite = field ? colors.length + scaleIndex(field[m.spot[h]], cap) : m.g[h]
+          const sprite = pt
+            ? Number.isFinite(m.statePosition[h])
+              ? colors.length + scaleIndex(m.statePosition[h], 1)
+              : 11
+            : field
+              ? colors.length + scaleIndex(field[m.spot[h]], cap)
+              : m.g[h]
           c.drawImage(sprites[sprite], px[h] - r / 2, py[h] - r / 2, r, r)
         }
       }
       c.globalAlpha = 1
-      if (history.length > 1) {
+      layers?.front()
+      if (history.length > 1 && Number.isFinite(px[focus])) {
         c.strokeStyle = '#fdedb8'
         c.lineWidth = 1.4
         c.beginPath()
         for (const point of history) {
-          const [x, y] = transform(...point.slice(1, 4))
+          const [x, y] = transform(...point.slice(1, 4).map((x) => x / m.scale))
           c.lineTo(x, y)
         }
         c.stroke()
@@ -256,7 +348,9 @@ export class View {
         c.restore()
       }
     }
+    if (!mouse && !vol && o.mesh && !m.whole) scaffold()
     if (!mouse) {
+      scale = actualScale
       const len = scale * 1000 > W * 0.22 ? 100 : 1000
       c.fillStyle = c.strokeStyle = '#abc1da'
       c.font = '10px IBM Plex Mono'

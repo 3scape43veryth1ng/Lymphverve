@@ -95,9 +95,11 @@ function match(label, group, state) {
   if (group === 'NK') return /^NK$/
   return lineage[group]
 }
-function prior(label, group, state, mixed) {
+function prior(label, group, state, mixed, spatialType) {
   const re = match(label, group, state)
-  const indices = s.types.map((t, i) => (re.test(t) ? i : -1)).filter((j) => j >= 0)
+  const indices = s.types
+    .map((t, i) => ((spatialType ? t === spatialType : re.test(t)) ? i : -1))
+    .filter((j) => j >= 0)
   let total = 0
   const cdf = s.abundance.map(
     (a) => (total += mixed || !indices.length ? 1 : indices.reduce((sum, j) => sum + a[j], 0)),
@@ -301,7 +303,9 @@ export class Human {
     this.taxis = taxis
     this.crowding = crowding
     this.weights = weights
-    this.priors = data.types.map((g, t) => prior(data.categories.type[t], g, data.states[t], mixed))
+    this.priors = data.types.map((g, t) =>
+      prior(data.categories.type[t], g, data.states[t], mixed, data.spatialTypes?.[t]),
+    )
     this.groups = data.types.map((g) => groups.indexOf(g))
     const r = random(seed)
     this.rng = random(seed ^ 0x45d9f3b)
@@ -368,8 +372,10 @@ export class Human {
     for (let t = 0; t < minutes; t++) {
       for (let k = 0; k < 6; k++) {
         const f = k === 5 ? this.tracer : this.fields[k]
-        for (let step = 0; step < 2; step++)
-          transport(f, this.delta, this.rate, sources[k], k === 5 ? 0 : 0.018)
+        if (this.mesh) this.mesh.transport(k, f, this.delta, this.rate)
+        else
+          for (let step = 0; step < 2; step++)
+            transport(f, this.delta, this.rate, sources[k], k === 5 ? 0 : 0.018)
         if (k >= 4) continue
         const [u, v] = this.gradient[k]
         u.fill(0)
@@ -408,7 +414,10 @@ export class Human {
   move() {
     const { xy, spot, v, rng, bias } = this
     for (let h = 0; h < this.rows.length; h++) {
-      const speed = this.speed[this.type[h]]
+      if (this.alive && !this.alive[h]) continue
+      const speed =
+        this.speed[this.type[h]] *
+        (this.mesh ? this.mobility[h] * this.mesh.permissive[spot[h]] : 1)
       if (!speed) continue
       const i = spot[h],
         c = 3 * h

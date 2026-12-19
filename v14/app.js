@@ -1,5 +1,9 @@
+import { score, composition } from '../v15/readout.js'
+import { anatomyGLB } from '../v15/glb.js'
 import { credit } from '../v10/credit.js'
-import { Human, cells, s, colors, groups, channels, validate, contextProfile } from './model.js'
+import { LocalNode as Human, paths, readRNA } from '../v15/model.js'
+import { chart } from '../v15/chart.js'
+import { cells, s, colors, groups, channels, validate, contextProfile } from './model.js'
 import { bridge, transfer, matchGroups, estimate, transferCSV } from './transfer.js'
 import { View, mousePoints, ramp } from './view.js'
 import { csv } from '../atlas/data.js'
@@ -50,6 +54,11 @@ const markerKeys = [
 const fallback = [0, 1, 2, 3, 3, 4, 8, 6, 5, 12, 10, null]
 const o = {
   mode: 'volume',
+  flags: {},
+  cut: 100,
+  spotRNA: research?.spots,
+  spotGene: 0,
+  mesh: false,
   color: 'cells',
   layer: 'GC',
   gene: 0,
@@ -99,6 +108,7 @@ function dotList(node, counts, interactive) {
   counts.forEach((num, g) => {
     if (!num) return
     const line = el(interactive ? 'button' : 'div')
+    line.dataset.group = g
     line.className = 'grow'
     const dot = el('i')
     dot.style.setProperty('--dot', colors[g])
@@ -112,7 +122,7 @@ function dotList(node, counts, interactive) {
         o.visible[g] = !o.visible[g]
         line.setAttribute('aria-pressed', o.visible[g])
         if (!o.visible[o.model.g[o.selected]])
-          select(o.model.rows.findIndex((r, h) => o.visible[o.model.g[h]]))
+          select(o.model.rows.findIndex((r, h) => o.model.alive[h] && o.visible[o.model.g[h]]))
         redraw()
       }
     }
@@ -130,10 +140,14 @@ function bars(node, genes, values, preferred = markerKeys) {
 }
 function expression() {
   const m = o.model,
-    d = m.data,
-    { id, group } = m.info(o.selected),
+    { group } = m.info(o.selected),
     i = o.spot
   const kind = $('expr').value
+  const h = o.selected,
+    j = m.rna[h],
+    ref = m.ref
+  $('lookup').hidden = kind !== 'cell' || j < 0
+  if (!$('lookup').hidden) lookup()
   const keys =
     group === 'B'
       ? ['MS4A1', 'CD79A', 'CXCR5', 'CR2', 'AICDA', 'BCL6', 'MKI67', 'RGS13', 'CCR7', 'CD19']
@@ -157,8 +171,22 @@ function expression() {
         ' · selected cell location',
     )
   } else if (kind === 'cell') {
-    bars($('rna'), d.genes, d.expression[id], keys)
-    set('units', 'Measured RNA · selected cell · log1p CP10K')
+    if (j < 0) {
+      $('rna').replaceChildren()
+      set('units', 'No compatible RNA record for this cell.')
+      return
+    }
+    bars($('rna'), ref.genes, ref.expression[j], keys)
+    set('units', rnaLabel(m, h) + ' · log1p CP10K · record ' + (j + 1))
+  } else if (kind === 'spot') {
+    const q = research.spots
+    bars(
+      $('rna'),
+      q.genes,
+      q.raw[i].map((x) => Math.log1p((10000 * x) / q.library[i])),
+      [q.genes[o.spotGene], ...keys.filter((k) => k !== q.genes[o.spotGene])],
+    )
+    set('units', '10x Visium · mixed spot · log1p CP10K · ' + fmt(q.library[i]) + ' counts')
   } else if (kind === 'ref' || kind === 'pooled') {
     const j = fallback[m.g[o.selected]]
     if (j === null) {
@@ -187,19 +215,144 @@ function expression() {
     set('units', 'Visium cluster ' + s.clusters[i] + ' · normalized marker means across spots')
   }
 }
+function rnaLabel(m, h) {
+  return m.rna[h] < 0
+    ? 'Unavailable'
+    : m.path[h]
+      ? 'Arrival template'
+      : m.measured
+        ? 'Measured RNA'
+        : 'RNA proxy'
+}
+function sought() {
+  const query = $('symbol').value.trim()
+  const symbols = o.model.ref?.observed?.symbols ?? o.model.ref?.genes ?? []
+  return symbols.includes(query) ? query : query.toUpperCase()
+}
+function lookup() {
+  const m = o.model,
+    q = m.estimate(o.selected, sought())
+  set(
+    'values',
+    q
+      ? (q.observed.count == null ? '' : q.observed.count + ' counts · ') +
+          fixed(q.observed.value, 3) +
+          ' log1p CP10K · model ' +
+          fixed(q.predicted, 3)
+      : 'Gene unavailable in this panel.',
+  )
+}
+$('symbol').oninput = () => {
+  const q = $('symbol').value.trim().toUpperCase(),
+    ref = o.model.ref
+  $('matches').replaceChildren()
+  const names = ref?.observed?.symbols ?? ref?.genes ?? []
+  for (const name of names) {
+    if (name.toUpperCase().startsWith(q)) $('matches').append(new Option(name, name))
+    if ($('matches').options.length >= 18) break
+  }
+  lookup()
+}
+function observation() {
+  const m = o.model
+  o.comparison = score(m)
+  const c = m.counters
+  o.series.push([
+    m.minute,
+    m.active,
+    c.entered,
+    c.exited,
+    c.deaths,
+    m.volumeRatio,
+    m.stressBulk,
+    o.comparison.counts,
+    ...o.comparison.values,
+    ...[...m.fields, m.il7].map((f) => f.reduce((a, b) => a + b, 0) / f.length),
+    credit,
+  ])
+}
+$('course').onclick = () =>
+  download(
+    'tissue',
+    csv([
+      [
+        'minute',
+        'agents',
+        'in',
+        'out',
+        'loss',
+        'relative_volume',
+        'relative_stress',
+        'GC_like',
+        'B_fraction_r',
+        'T_fraction_r',
+        'GC_fraction_r',
+        ...channels,
+        'IL7',
+        'software_credit',
+      ],
+      ...o.series,
+    ]),
+  )
+function totals() {
+  const m = o.model,
+    c = m.counters
+  set('total', fmt(m.active))
+  const results = $('compare')
+  results.replaceChildren()
+  composition.forEach((name, j) =>
+    item(results, name, fixed(o.series[0][8 + j], 3) + ' → ' + fixed(o.comparison.values[j], 3)),
+  )
+  item(results, 'GC-like agents', fmt(o.comparison.counts))
+  set('volumeNow', fixed(m.volumeRatio, 4) + '×')
+  set('stressNow', fixed(m.stressBulk, 4))
+  set('stateNow', m.free ? 'Initial priors released' : 'Reference fields retained')
+  if (o.mode === 'volume')
+    set(
+      'caption',
+      m.whole
+        ? 'Modeled anatomy · ' + fixed(8.64 * m.scale) + ' mm long'
+        : m.active < 2000
+          ? 'Modeled depth · B/T spot backdrop'
+          : 'Projected cells · modeled depth',
+    )
+  const delta = m.active - m.initial
+  set('net', (delta > 0 ? '+' : '') + fmt(delta))
+  set('incoming', fmt(c.entered))
+  set('outgoing', fmt(c.exited))
+  set('lost', fmt(c.deaths))
+  set('links', fmt(m.domain.edges.length - m.mesh.inactive))
+  set(
+    'meshInfo',
+    fmt(m.mesh.renewed) + ' restored · ' + fmt(m.mesh.retired) + ' retired · inferred tissue links',
+  )
+  $('routes').replaceChildren()
+  for (let j = 1; j < paths.length; j++) item($('routes'), paths[j], fmt(c.byPath[j]))
+  item($('routes'), 'HEV multiplier', fixed(m.entryScale, 3) + '×')
+  item($('routes'), 'DC contacts', fmt(c.contacts))
+  const buttons = $('groups').children
+  if (buttons.length !== m.counts.filter(Boolean).length) dotList($('groups'), m.counts, true)
+  else
+    for (const row of buttons) row.querySelector('b').textContent = fmt(m.counts[row.dataset.group])
+}
 function inspect() {
+  totals()
   const m = o.model,
     d = m.data,
     c = d.categories,
     info = m.info(o.selected)
-  const { row, label, position, pt, context, id, state } = info
+  const { row, label, position, context, id, state } = info
   const i = o.mode === 'section' ? o.spot : info.i
   o.spot = i
   const meta = $('meta')
   meta.replaceChildren()
   document.querySelector('.profile').style.setProperty('--dot', colors[m.g[o.selected]])
   set('label', label[0].toUpperCase() + label.slice(1))
-  set('barcode', 'LN · ' + String(id + 1).padStart(6, '0') + '  /  ' + c.donor[row[1]])
+  const h = o.selected
+  set('barcode', 'Agent ' + (h + 1) + ' · record ' + (id + 1) + ' / ' + c.donor[row[1]])
+  item(meta, 'Origin model', info.source)
+  if (!m.alive[h]) item(meta, 'Left sample', m.end[h] + ' min')
+  if (m.minutesBound[h]) item(meta, 'DC contact', m.minutesBound[h] + ' min')
   item(meta, 'Site', c.site[row[2]])
   item(meta, 'Assay', c.method[row[3]])
   item(meta, 'Counts / genes', (row[4] < 0 ? '—' : fmt(row[4])) + ' / ' + fmt(row[5]))
@@ -207,12 +360,32 @@ function inspect() {
   if (row[6] >= 0) item(meta, 'Clone label', 'C' + row[6])
   item(meta, 'XYZ · µm', position.map(Math.round).join(', '))
   if (state !== 'Unspecified') item(meta, 'Source state', state)
-  if (d.pt) item(meta, 'RNA pseudotime', fixed(pt, 3))
-  if (context !== null) item(meta, 'State proxy', fixed(context, 3))
-  set('region', s.names[s.regions[i]])
+  if (m.ref)
+    item(meta, 'RNA source', rnaLabel(m, h) + (info.refId < 0 ? '' : ' #' + (info.refId + 1)))
+  $('stateCard').hidden = info.rnaPt === null
+  if (info.rnaPt !== null) {
+    set('stateLabel', 'RNA pseudotime ' + fixed(info.rnaPt, 3) + ' → ' + fixed(info.estimatedPt, 3))
+    $('anchor').style.left = info.rnaPt * 100 + '%'
+    $('response').style.left = info.estimatedPt * 100 + '%'
+    const sd = m.ref.uncertainty?.[info.refId]
+    set('stateHint', 'Reference → model' + (sd == null ? '' : ' · root SD ' + fixed(sd, 3)))
+  } else if (m.ref) item(meta, 'RNA pseudotime', 'Unavailable')
+  if (context !== null) item(meta, 'Ref. context', fixed(context, 3))
+  if (m.whole) {
+    item(meta, '3D location', info.region)
+    item(
+      meta,
+      'HEV / sinus · µm',
+      Math.round(m.domain.hevDistance[info.i] * m.scale) +
+        ' / ' +
+        Math.round(m.domain.sinusDistance[info.i] * m.scale),
+    )
+  }
+  set('region', m.whole ? 'Reference · ' + s.names[s.regions[i]] : s.names[s.regions[i]])
   set(
     'spot',
-    s.barcodes[i] +
+    (m.whole ? 'Voxel ' + (i + 1) + ' ↔ ' : '') +
+      s.barcodes[i] +
       ' · ' +
       fmt(m.density[i]) +
       ' simulated' +
@@ -220,6 +393,13 @@ function inspect() {
   )
   $('fields').replaceChildren()
   channels.forEach((k, j) => bar($('fields'), k, m.fields[j][i], 1, signalColors[j]))
+  bar($('fields'), 'IL-7', m.il7[i], 1, '#82e393')
+  if (o.layer === 'spot' && o.mode === 'section')
+    item(
+      $('fields'),
+      research.spots.genes[o.spotGene],
+      research.spots.raw[i][o.spotGene] + ' counts',
+    )
   $('fields').title = 'Relative modeled exposures'
   expression()
   const t = m.minute
@@ -254,14 +434,22 @@ function record() {
     m.minute,
     ...p,
     Math.hypot(...p.map((x, j) => x - start[j])),
-    q.pt,
+    q.rnaPt,
+    q.estimatedPt,
     q.context,
     s.barcodes[q.i],
     q.region,
     ...m.fields.map((f) => f[q.i]),
+    m.il7[q.i],
+    m.signal[o.selected],
+    m.minutesBound[o.selected],
+    m.pred[o.selected] < 0 ? null : m.pred[o.selected] + 1,
+    m.mix(o.selected),
+    m.volumeRatio,
   ])
 }
 function select(h, spot) {
+  if (h < 0) return
   o.selected = h
   o.spot = spot ?? o.model.spot[h]
   o.history = []
@@ -283,7 +471,16 @@ function init(data = o.model?.data ?? cells, clear = false) {
   const donor = clear ? -1 : +$('donor').value,
     site = clear ? -1 : +$('site').value
   const m = new Human(data, {
+    whole: $('geometry').value === 'whole',
+    free: $('priorMode').value !== 'fixed',
+    compliant: $('priorMode').value !== 'rigid',
     seed,
+    reference: research?.cells,
+    open: $('boundary').checked,
+    dynamic: $('dynamic').checked,
+    inflow: +$('supply').value,
+    outflow: +$('egress').value,
+    stimulation: +$('cue').value,
     donor,
     site,
     mixed: $('init').value === 'mixed',
@@ -293,6 +490,17 @@ function init(data = o.model?.data ?? cells, clear = false) {
   })
   pause()
   o.model = m
+  o.series = []
+  observation()
+  $('anatomy').hidden = !m.whole
+  $('trajectory').hidden = !m.ref?.links
+  if (clear) {
+    $('cohort').value = data === cells ? 'tabula' : data === research?.cells ? 'measured' : 'local'
+    o.mesh = $('mesh').checked = m.initial < 2000
+  }
+  if (!m.ref && o.color === 'Pseudotime') o.color = $('color').value = 'cells'
+  $('color').querySelector('[value=Pseudotime]').disabled = !m.ref
+  if (o.mode === 'section' && o.layer === 'spot') $('expr').value = 'spot'
   if (o.color === 'Tracer') o.color = $('color').value = 'cells'
   if (o.layer === 'tracer') o.layer = $('layer').value = 'GC'
   if (clear) {
@@ -303,13 +511,21 @@ function init(data = o.model?.data ?? cells, clear = false) {
       data.categories[key].forEach((s, j) => option(key, s, j))
     }
     $('expr').replaceChildren()
-    if (data.expression) option('expr', 'Measured cell RNA', 'cell')
+    if (m.ref) option('expr', m.measured ? 'Cell RNA / templates' : 'RNA proxy', 'cell')
+    if (research) option('expr', 'Measured Visium spot', 'spot')
     option('expr', 'Spatial cluster mean', 'region')
     option('expr', 'Context estimate', 'context')
     option('expr', 'Tabula type mean', 'ref')
     option('expr', 'Pooled Census mean', 'pooled')
   }
-  set('atlasTitle', data === cells ? 'Tabula Sapiens v1' : data.collection)
+  set(
+    'atlasTitle',
+    data === cells
+      ? research
+        ? 'Tabula · matched RNA proxies'
+        : 'Tabula Sapiens v1 · metadata'
+      : data.collection,
+  )
   set(
     'atlasStats',
     fmt(data.rows.length) +
@@ -319,17 +535,19 @@ function init(data = o.model?.data ?? cells, clear = false) {
       data.categories.donor.length +
       ' donors',
   )
-  $('restore').hidden = data === cells
+  $('restore').hidden = !data.expression || data === research?.cells
   set('total', fmt(m.rows.length))
   o.visible.fill(true)
   dotList($('groups'), m.counts, true)
   let h = m.rows.findIndex(
     (r, h) =>
       data.states[m.type[h]] === 'Naive' &&
+      (m.profile(h)?.pt != null || !m.ref) &&
       Math.abs(m.xy[3 * h]) < 850 &&
       Math.abs(m.xy[3 * h + 1]) < 1200 &&
       m.xy[3 * h + 2] > 0,
   )
+  if (h < 0) h = m.rows.findIndex((_, h) => m.profile(h)?.pt != null)
   select(Math.max(h, 0))
 }
 function loadTransfer(text, example = 'local') {
@@ -410,9 +628,11 @@ function mode(name) {
     return
   }
   const is3 = name === 'volume'
+  if (is3 && $('expr').value === 'spot' && o.model.ref) $('expr').value = 'cell'
+  if (!is3 && o.layer === 'spot') $('expr').value = 'spot'
   set('subtitle', is3 ? 'Human · 3D model' : 'Human · Visium V1')
   set('title', is3 ? 'Lymph node' : 'Tissue section')
-  set('caption', is3 ? 'Projected cells · modeled depth' : '3,991 spots · 100 µm pitch')
+  if (!is3) set('caption', '3,991 spots · 100 µm pitch')
   set(
     'hints',
     is3
@@ -426,7 +646,8 @@ function mode(name) {
 function step(num) {
   for (let i = 0; i < num; i++) {
     o.model.advance()
-    record()
+    observation()
+    if (o.model.alive[o.selected] || o.model.end[o.selected] === o.model.minute) record()
   }
   inspect()
   redraw()
@@ -445,10 +666,30 @@ function update(t) {
   }
   requestAnimationFrame(update)
 }
+const geneColumns = ['query_gene', 'anchor_counts', 'anchor_log1p_cp10k', 'model_log1p_cp10k']
+function geneReport(m) {
+  const name = sought(),
+    cache = new Map()
+  function get(id) {
+    if (!cache.has(id)) cache.set(id, readRNA(m.ref, id, name))
+    return cache.get(id)
+  }
+  return (h, next, w) => {
+    const a = get(m.rna[h]),
+      b = get(next)
+    return [
+      name,
+      a?.count ?? null,
+      a?.value ?? null,
+      a && b ? a.value + (b.value - a.value) * w : null,
+    ]
+  }
+}
 $('save').onclick = () => {
   const m = o.model,
     d = m.data,
     c = d.categories
+  const query = geneReport(m)
   const lines = [
     [
       'source',
@@ -471,13 +712,27 @@ $('save').onclick = () => {
       'modeled_x_um',
       'modeled_y_um',
       'modeled_z_um',
+      'agent',
+      'entry_minute',
+      'entry_hypothesis',
+      'rna_basis',
+      'rna_record',
       'rna_pseudotime',
+      'estimated_pseudotime',
+      'dc_contact_min',
+      'signal',
       'state_proxy',
+      'geometry',
+      'prior_mode',
+      'relative_volume',
+      ...geneColumns,
       'software_credit',
     ],
   ]
   for (let h = 0; h < m.rows.length; h++) {
-    const { id, row, label, group, state, i, position, pt, context, region } = m.info(h)
+    if (!m.alive[h]) continue
+    const { id, row, label, group, state, i, position, rnaPt, estimatedPt, context, region } =
+      m.info(h)
     lines.push([
       d.collection,
       d.study ? d.datasets[d.study[id]] : (d.dataset ?? ''),
@@ -497,17 +752,29 @@ $('save').onclick = () => {
       s.barcodes[i],
       region,
       ...position.map((v) => +v.toFixed(2)),
-      pt,
+      h + 1,
+      m.birth[h],
+      paths[m.path[h]],
+      rnaLabel(m, h),
+      m.rna[h] < 0 ? null : m.rna[h] + 1,
+      rnaPt,
+      estimatedPt,
+      m.minutesBound[h],
+      m.signal[h],
       context,
+      m.whole ? 'whole' : 'section',
+      m.whole ? $('priorMode').value : 'fixed',
+      m.volumeRatio,
+      ...query(h, m.pred[h], m.mix(h)),
       credit,
     ])
   }
   download('human-cells', csv(lines))
 }
-function download(name, data) {
-  const url = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' }))
+function download(name, data, ext = 'csv', mime = 'text/csv;charset=utf-8') {
+  const url = URL.createObjectURL(new Blob([data], { type: mime }))
   const a = el('a')
-  a.download = 'Lymphverve-' + name + '.csv'
+  a.download = 'Lymphverve-' + name + '.' + ext
   a.href = url
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 2000)
@@ -527,6 +794,12 @@ $('export').onclick = () => {
       m.minute,
       m.density[j],
       ...m.fields.map((f) => f[j]),
+      m.il7[j],
+      m.mesh.strain[j],
+      m.mesh.fluid.pressure[j],
+      m.mesh.fluid.amplitude[j],
+      ...(research ? [research.spots.library[j], ...research.spots.raw[j]] : []),
+      m.whole ? 'whole' : 'section',
       m.tracer[j],
       ...s.abundance[j],
       credit,
@@ -544,6 +817,12 @@ $('export').onclick = () => {
           'minute',
           'model_count',
           ...channels,
+          'IL7_model',
+          'strain',
+          'pressure',
+          'pulse_amplitude',
+          ...(research ? ['library', ...research.spots.genes.map((k) => 'counts_' + k)] : []),
+          'geometry',
           'tracer',
           ...s.types.map((t) => 'q05_' + t),
           'software_credit',
@@ -553,8 +832,9 @@ $('export').onclick = () => {
     )
   }
   const { row, id, label } = m.info(o.selected)
+  const query = geneReport(m)
   download(
-    'human-track-' + (id + 1),
+    'human-track-' + (o.selected + 1),
     csv([
       [
         'cell_index',
@@ -569,11 +849,24 @@ $('export').onclick = () => {
         'z_um',
         'distance_um',
         'rna_pseudotime',
+        'estimated_pseudotime',
         'state_proxy',
         'spot',
         'region',
         ...channels,
-        ...(d.genes ?? []),
+        'IL7_model',
+        'signal',
+        'dc_contact_min',
+        'neighbor_record',
+        'neighbor_weight',
+        'relative_volume',
+        'agent',
+        'entry_hypothesis',
+        'rna_basis',
+        'rna_record',
+        'geometry',
+        ...geneColumns,
+        ...(m.rna[o.selected] < 0 ? [] : m.ref.genes.map((k) => 'anchor_' + k)),
         'software_credit',
       ],
       ...o.history.map((r) => [
@@ -584,7 +877,13 @@ $('export').onclick = () => {
         m.seed,
         m.mixed,
         ...r,
-        ...(d.expression?.[id] ?? []),
+        o.selected + 1,
+        paths[m.path[o.selected]],
+        rnaLabel(m, o.selected),
+        m.rna[o.selected] < 0 ? null : m.rna[o.selected] + 1,
+        m.whole ? 'whole' : 'section',
+        ...query(o.selected, (r.at(-3) ?? 0) - 1, r.at(-2)),
+        ...(m.ref?.expression[m.rna[o.selected]] ?? []),
         credit,
       ]),
     ]),
@@ -606,6 +905,9 @@ for (const name of ['donor', 'site', 'init', 'seed', 'reset']) {
   }
 }
 for (const [key, attr] of [
+  ['supply', 'inflow'],
+  ['egress', 'outflow'],
+  ['cue', 'stimulation'],
   ['flow', 'rate'],
   ['crowd', 'crowding'],
   ['guide', 'taxis'],
@@ -649,25 +951,38 @@ for (const [id, dir] of [
 ])
   $(id).onclick = () => {
     let h = o.selected
-    do {
+    for (let n = 0; n < o.model.rows.length; n++) {
       h = (h + dir + o.model.rows.length) % o.model.rows.length
-    } while (!o.visible[o.model.g[h]])
-    select(h)
+      if (o.model.alive[h] && o.visible[o.model.g[h]]) return select(h)
+    }
+    notify('No visible resident cells.')
   }
 $('pulse').onclick = () => {
   o.model.pulse(o.spot)
   if (o.mode === 'section') o.layer = $('layer').value = 'tracer'
   else o.color = $('color').value = 'Tracer'
-  $('geneRow').hidden = true
+  $('geneRow').hidden = $('spotGeneRow').hidden = true
   redraw()
   notify('Tracer released. Play or step to follow transport.')
 }
-for (const name of [...channels, 'Pressure', 'Tracer']) option('color', name, name)
+for (const name of [...composition, 'Pseudotime', ...channels, 'IL-7', 'Pressure', 'Tracer'])
+  option('color', name, name)
 for (const [i, g] of s.genes.entries()) option('gene', g, i)
-for (const k of ['gene', 'layer', 'color'])
+if (research) {
+  option('cohort', 'Measured LN · 225', 'measured')
+  option('layer', 'Spot RNA · 10x', 'spot')
+  const genes = research.spots.genes
+  for (const name of genes.slice().sort()) option('spotGene', name, genes.indexOf(name))
+  o.spotGene = genes.indexOf('CXCL13')
+  $('spotGene').value = o.spotGene
+}
+for (const k of ['gene', 'layer', 'color', 'spotGene'])
   $(k).onchange = () => {
-    o[k] = k === 'gene' ? +$(k).value : $(k).value
+    o[k] = ['gene', 'spotGene'].includes(k) ? +$(k).value : $(k).value
     $('geneRow').hidden = o.layer !== 'gene'
+    $('spotGeneRow').hidden = o.layer !== 'spot'
+    if (o.mode === 'section' && o.layer === 'spot') $('expr').value = 'spot'
+    inspect()
     redraw()
   }
 $('expr').onchange = expression
@@ -683,6 +998,138 @@ $('orth').onchange = () => {
   o.orth = +$('orth').value
   o.symbol = bridge.genes[o.orth]
   mouseInfo()
+}
+for (const flag of [
+  'capsule',
+  'sinuses',
+  'blood',
+  'portals',
+  'agents',
+  'texture',
+  'arrows',
+  'labels',
+]) {
+  o.flags[flag] = $(flag).checked
+  $(flag).onchange = () => {
+    o.flags[flag] = $(flag).checked
+    redraw()
+  }
+}
+$('priorMode').onchange = () => {
+  init()
+  notify('Tissue feedback changed. Simulation restarted.')
+}
+$('geometry').onchange = () => {
+  view.reset()
+  init()
+  notify('Geometry changed. Simulation restarted.')
+}
+$('cut').oninput = () => {
+  o.cut = +$('cut').value
+  set('cutO', o.cut === 100 ? 'Off' : fixed(0.054 * o.cut, 1) + ' mm')
+  redraw()
+}
+$('saveGlb').onclick = () => {
+  pause()
+  download('whole-node-' + o.model.minute + 'min', anatomyGLB(o.model), 'glb', 'model/gltf-binary')
+}
+$('geometryExport').onclick = () => {
+  const m = o.model,
+    g = m.domain
+  const lines = [
+    [
+      'kind',
+      'id',
+      'point',
+      'x_um',
+      'y_um',
+      'z_um',
+      'radius_um',
+      'spot',
+      'pressure',
+      'mean_edge_flux',
+      'enabled',
+      'link_weight',
+      'software_credit',
+    ],
+  ]
+  g.lines.forEach((l, i) =>
+    l.p.forEach((p, j) =>
+      lines.push([
+        l.kind,
+        i + 1,
+        j + 1,
+        ...p.map((x) => x * m.scale),
+        l.r * m.scale,
+        null,
+        null,
+        null,
+        null,
+        null,
+        credit,
+      ]),
+    ),
+  )
+  g.xy.forEach((p, i) =>
+    lines.push([
+      'voxel',
+      i + 1,
+      0,
+      ...p.map((x) => x * m.scale),
+      null,
+      s.barcodes[i],
+      g.fluid.pressure[i],
+      null,
+      null,
+      null,
+      credit,
+    ]),
+  )
+  g.edges.forEach(([i, j], e) => {
+    for (const k of [i, j])
+      lines.push([
+        'FRC link',
+        e + 1,
+        k + 1,
+        ...g.xy[k].map((x, d) => (x + m.mesh.displacement[d][k]) * m.scale),
+        null,
+        s.barcodes[k],
+        null,
+        ((g.fluid.forward[e] - g.fluid.back[e]) * m.rate * (m.mesh.perfusion ?? 1)) / m.scale ** 2,
+        m.mesh.enabled[e],
+        m.mesh.weight[e],
+        credit,
+      ])
+  })
+  download('whole-node-' + m.minute + 'min', csv(lines))
+}
+let localCells
+$('cohort').onchange = () =>
+  init(
+    $('cohort').value === 'measured'
+      ? research.cells
+      : $('cohort').value === 'local'
+        ? localCells
+        : cells,
+    true,
+  )
+$('boundary').onchange = () => (o.model.open = $('boundary').checked)
+$('dynamic').onchange = () => (o.model.mesh.dynamic = $('dynamic').checked)
+$('mesh').onchange = () => {
+  o.mesh = $('mesh').checked
+  redraw()
+}
+$('ledger').onclick = () =>
+  download(
+    'exchange',
+    csv([
+      ['minute', 'agent', 'event', 'route', 'group', 'spot', 'record', 'software_credit'],
+      ...o.model.log.map((a) => [...a, credit]),
+    ]),
+  )
+$('trajectory').onclick = () => {
+  pause()
+  chart(o.model, o.selected, select, sought())
 }
 let localMouse
 $('restore').onclick = () => init(cells, true)
@@ -701,7 +1148,11 @@ for (const [btn, input, limit] of [
         throw Error('File exceeds ' + limit + ' MiB. Subset the source.')
       const text = await f.text()
       if (input === 'file') {
-        init(validate(JSON.parse(text)), true)
+        const data = validate(JSON.parse(text))
+        for (const key of ['observed', 'links', 'uncertainty', 'spatialTypes']) delete data[key]
+        if (!localCells) option('cohort', 'Local human RNA', 'local')
+        localCells = data
+        init(data, true)
         notify('Human cells loaded locally.')
       } else {
         loadTransfer(text)
@@ -742,7 +1193,9 @@ canvas.onpointerup = (e) => {
   if (j < 0) return
   if (o.mode === 'volume') select(j)
   else if (o.mode === 'section') {
-    const h = o.model.spot.findIndex((i, h) => i === j && o.visible[o.model.g[h]])
+    const h = o.model.spot.findIndex(
+      (i, h) => i === j && o.model.alive[h] && o.visible[o.model.g[h]],
+    )
     if (h >= 0) select(h, j)
     else {
       o.spot = j
@@ -759,7 +1212,7 @@ canvas.onwheel = (e) => {
   e.preventDefault()
   zoom(Math.exp(-0.001 * e.deltaY))
 }
-init(cells, true)
+init(research?.cells ?? cells, true)
 mode('volume')
 new ResizeObserver(redraw).observe(canvas)
 requestAnimationFrame(update)

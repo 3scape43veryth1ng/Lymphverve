@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'"
     />
-    <title>Lymphverve · Human lymph node</title>
+    <title>Lymphverve · Human lymph node · v15</title>
     <style>
       /*styles*/
     </style>
@@ -34,7 +34,7 @@
         >Lymphverve
       </div>
       <nav>
-        <button id="volume" aria-pressed="true">{{Box}}Human LN</button
+        <button id="volume" aria-pressed="true">{{Box}}3D node</button
         ><button id="section">{{Hexagon}}Visium section</button
         ><button id="transfer">{{GitCompareArrows}}Mouse transfer</button>
       </nav>
@@ -47,10 +47,16 @@
       <aside id="left">
         <section class="human">
           <h2>{{Database}}Cell atlas</h2>
+          <select id="cohort" aria-label="Cell cohort" class="wide">
+            <option value="tabula">Tabula Sapiens · 53,275</option>
+          </select>
           <div class="source">
             <div class="source-title" id="atlasTitle"></div>
             <div class="sub" id="atlasStats"></div>
           </div>
+          <button id="trajectory" class="secondary wide" hidden>
+            {{Waypoints}}RNA trajectories
+          </button>
           <label>Donor<select id="donor"></select></label>
           <label>LN site<select id="site"></select></label>
           <button id="open" class="secondary wide">{{FolderOpen}}Load human cells</button>
@@ -59,6 +65,63 @@
           </button>
           <input id="file" type="file" accept=".json" hidden />
           <button id="restore" hidden>Restore Tabula Sapiens</button>
+        </section>
+        <section class="vol">
+          <h2>{{Layers}}Anatomy</h2>
+          <select
+            id="geometry"
+            class="wide"
+            aria-label="Simulation geometry"
+            title="Changing geometry restarts the simulation"
+          >
+            <option value="whole">Whole lymph node · 3D</option>
+            <option value="projected">Section model · 2.5D</option>
+          </select>
+          <div id="anatomy">
+            <label
+              >Tissue<select id="priorMode" title="Changing this control restarts the simulation">
+                <option value="release">Release priors</option>
+                <option value="rigid">Rigid capsule</option>
+                <option value="fixed">Fixed sources</option>
+              </select></label
+            >
+            <div class="sub" id="stateNow"></div>
+            <details class="compare">
+              <summary>Spatial agreement</summary>
+              <div class="sub">
+                Pearson r with the Visium reference<br />Initial → current · all voxels
+              </div>
+              <div id="compare"></div>
+              <div class="sub">
+                GC-like includes proxies. A single profile cannot establish a GC.
+              </div>
+              <button id="course" class="muted wide">{{FileDown}}Save tissue history</button>
+            </details>
+            <div class="row"><span>Relative volume</span><b id="volumeNow"></b></div>
+            <div class="row"><span>Bulk stress · relative</span><b id="stressNow"></b></div>
+            <label
+              >Cutaway<input
+                id="cut"
+                type="range"
+                min="-45"
+                max="100"
+                value="100"
+                step="1"
+              /><output id="cutO">Off</output></label
+            >
+            <div class="switches">
+              <label><input type="checkbox" id="capsule" checked />Capsule</label>
+              <label><input type="checkbox" id="sinuses" checked />Lymphatics</label>
+              <label><input type="checkbox" id="blood" checked />Blood vessels</label>
+              <label><input type="checkbox" id="portals" checked />HEV</label>
+              <label><input type="checkbox" id="texture" checked />Tissue</label>
+              <label><input type="checkbox" id="agents" checked />Cells</label>
+              <label><input type="checkbox" id="labels" checked />Labels</label>
+              <label><input type="checkbox" id="arrows" />Fluid flux</label>
+            </div>
+            <button id="saveGlb" class="secondary wide">{{Box}}Download 3D model</button>
+            <button class="muted wide" id="geometryExport">{{FileDown}}Save geometry CSV</button>
+          </div>
         </section>
         <section class="vol">
           <h2>{{SlidersHorizontal}}Simulation</h2>
@@ -90,6 +153,45 @@
             ></label
           >
         </section>
+        <section class="vol">
+          <h2>{{ArrowLeftRight}}Local exchange <b id="net"></b></h2>
+          <div class="traffic">
+            <span>In<b id="incoming"></b></span>
+            <span>Out<b id="outgoing"></b></span>
+            <span>Loss<b id="lost"></b></span>
+          </div>
+          <label>Open system<input type="checkbox" id="boundary" checked /></label>
+          <label
+            >Supply<input type="range" id="supply" min="0" max="2" step=".1" value="1" /><output
+              id="supplyO"
+              >1.0×</output
+            ></label
+          >
+          <label
+            >Egress<input type="range" id="egress" min="0" max="2" step=".1" value="1" /><output
+              id="egressO"
+              >1.0×</output
+            ></label
+          >
+          <label
+            >DC cue<input type="range" id="cue" min="0" max="1" step=".1" value="0" /><output
+              id="cueO"
+              >0.0×</output
+            ></label
+          >
+          <details>
+            <summary>Candidate routes</summary>
+            <div id="routes"></div>
+            <div class="sub">Scenario weights. Individual origins are unknown.</div>
+          </details>
+          <button class="muted wide" id="ledger">{{FileDown}}Export event log</button>
+        </section>
+        <section class="human">
+          <h2>{{Network}}FRC scaffold <b id="links"></b></h2>
+          <label>Show links<input type="checkbox" id="mesh" /></label>
+          <label>Remodeling<input type="checkbox" id="dynamic" checked /></label>
+          <div id="meshInfo" class="sub"></div>
+        </section>
         <section class="slice">
           <h2>{{Layers}}Spatial reference</h2>
           <p>Human LN · Visium V1</p>
@@ -102,10 +204,14 @@
               <option value="Endo">Endothelium</option>
               <option value="region">Region labels</option>
               <option value="gene">Cluster RNA</option>
+              <option value="strain">FRC strain</option>
+              <option value="pressure">Pressure</option>
+              <option value="amplitude">Pulse amplitude</option>
               <option value="density">Simulated cells</option>
               <option value="tracer">Tracer</option>
             </select></label
           >
+          <label id="spotGeneRow" hidden>Gene<select id="spotGene"></select></label>
           <label id="geneRow" hidden>Gene<select id="gene"></select></label>
         </section>
         <section class="human">
@@ -204,13 +310,11 @@
             </div>
           </div>
           <div id="meta"></div>
-        </section>
-        <section class="human">
-          <h2>{{MapPin}}Local environment</h2>
-          <div id="region"></div>
-          <div class="sub" id="spot"></div>
-          <div id="fields"></div>
-          <button class="secondary wide" id="pulse">{{Droplets}}Release tracer here</button>
+          <div id="stateCard" hidden>
+            <div id="stateLabel"></div>
+            <div class="ptLine"><i id="anchor"></i><i id="response"></i></div>
+            <div class="sub" id="stateHint"></div>
+          </div>
         </section>
         <section class="human">
           <h2>{{Dna}}Gene expression</h2>
@@ -218,8 +322,30 @@
             <option value="region">Spatial cluster mean</option>
             <option value="ref">Human type reference</option>
           </select>
+          <div id="lookup" hidden>
+            <label
+              >Find gene<input
+                id="symbol"
+                list="matches"
+                autocomplete="off"
+                spellcheck="false"
+                class="secondary"
+                type="text"
+                value="CCR7"
+                maxlength="60"
+            /></label>
+            <datalist id="matches"></datalist>
+            <div class="sub" id="values"></div>
+          </div>
           <div id="rna"></div>
           <div id="units" class="sub"></div>
+        </section>
+        <section class="human">
+          <h2>{{MapPin}}Local environment</h2>
+          <div id="region"></div>
+          <div class="sub" id="spot"></div>
+          <div id="fields"></div>
+          <button class="secondary wide" id="pulse">{{Droplets}}Release tracer here</button>
         </section>
         <section class="mouse">
           <h2>{{Crosshair}}Mouse observation</h2>
@@ -241,40 +367,111 @@
       ><span id="note">Human atlas · exploratory model</span>
     </div>
     <div role="alert" id="message" hidden></div>
+    <dialog id="graph">
+      <form method="dialog"><button aria-label="Close">{{X}}</button></form>
+      <div class="eyebrow">Human lymph node · scRNA-seq</div>
+      <h1>RNA trajectories</h1>
+      <div id="graphCaption" class="sub"></div>
+      <label
+        >Vertical axis<select id="graphGene">
+          <option value="">Separate points</option>
+        </select></label
+      >
+      <canvas
+        id="network"
+        width="1352"
+        height="690"
+        aria-label="Single-cell expression neighbors by lineage and pseudotime"
+      ></canvas>
+      <div id="nodeInfo"></div>
+      <button id="follow" class="secondary">{{ScanSearch}}Inspect in model</button>
+      <p class="sub">
+        Select a dot to view the RNA record. Outlined dots mark naive roots. Horizontal position is
+        relative distance from naive cells within one lineage. The optional vertical axis shows
+        measured log1p CP10K. Links are undirected expression neighbors. These data do not track
+        individual cells over time. One donor provides 148 of 225 profiles. Removing that donor
+        leaves too few naive roots in all three lineages. Changing the cohort filter does not refit
+        this graph.
+      </p>
+    </dialog>
     <dialog id="methods">
       <form method="dialog"><button aria-label="Close">{{X}}</button></form>
-      <div class="eyebrow">Lymphverve · Human LN · v14</div>
+      <div class="eyebrow">Lymphverve · Human LN · v15</div>
       <h1>What the model represents</h1>
       <p>
-        Each dot represents a single record in a closed sample. The reference has 53,275 lymph node
-        records across three Tabula Sapiens v1 donors, with original cell annotations, sequencing QC
-        and 1,349 linked clone labels. The default data contain metadata only. The cells and the
-        section come from different studies.
-      </p>
-      <h3>Human cells and trajectories</h3>
-      <p>
-        Use <code>v14/import_human.py --collection tabula</code>, <code>--input file.h5ad</code> or
-        <code>v14/census_ln.py</code> to prepare a small local JSON file. Load it under Cell atlas.
-        Data remain in your browser. RNA values and rooted diffusion distances stay attached to
-        their measured records. Missing roots yield no pseudotime. Context is a separate spatially
-        weighted distance from naive state profiles. Neither distance measures elapsed time or
-        lineage history.
-      </p>
-      <h3>Spatial evidence and simulation</h3>
-      <p>
-        The Visium V1 human LN section supplies the XY footprint, 3,991 spots and 34 inferred
-        abundance classes. The 20 region names are reference annotations. The GC score has AUROC
-        0.949 against manual labels on the same section. Visium cluster means and cross-tissue type
-        means describe groups. The 3D depth, the assignments of cells to spots and all subsequent
-        motion are modeled.
+        Tabula Sapiens v1 supplies 53,275 single-cell metadata records from three donors. The
+        optional RNA reference contains 225 measured LN profiles from a stratified public subset of
+        the cell2location reference. The studies and the Visium tissue section are separate.
       </p>
       <p>
-        At time zero, the spatial prior samples a location from each cell type's abundance map.
-        Mixed uses uniform spots. A two-dimensional pressure network, advection, diffusion,
-        receptor-weighted guidance, a density penalty and persistent 3D motion then drive the
-        simulation. Modeled concentrations have relative units. No human turnover, clonal selection,
-        validated signaling kinetics or whole-organ anatomy is implied. A pulse adds an inert
-        tracer. Changing an input cohort, start or seed restarts time.
+        Measured mode starts one agent per observed profile. Tabula mode can borrow compatible
+        profiles as proxies. Arrivals reuse templates with unique agent IDs. A missing match stays
+        blank. The 225 cells cannot estimate population frequencies. Neither a return visit nor a
+        recent thymic or marrow origin can be determined from this snapshot.
+      </p>
+      <h3>RNA and pseudotime</h3>
+      <p>
+        In the RNA build, log1p CP10K uses the source library size. A five-neighbor expression graph
+        gives a relative naive-rooted distance for 93 B, CD4 and CD8 cells. Root SD measures
+        sensitivity to leaving one root out. A local cue interpolates toward a compatible neighbor
+        every ten minutes. The source measurement stays fixed. This response is hypothetical.
+      </p>
+      <p>
+        For another cohort, use <code>v14/import_human.py --input file.h5ad</code> or
+        <code>v14/census_ln.py</code> and load the JSON. Imported diffusion coordinates use a
+        separate method. Data remain in your browser.
+      </p>
+      <h3>Whole lymph node</h3>
+      <p>
+        3D node opens on an anatomical hypothesis with a capsule, hilum, four afferent lymphatics,
+        subcapsular and medullary sinuses, one efferent lymphatic, arteries, veins and twenty HEV
+        branches. It is a synthetic adult-scale volume. The transferred 10x marker fields and the
+        cell positions are unregistered. Dim tissue flecks illustrate the spatial B/T reference.
+        Bright agents can be selected.
+      </p>
+      <p>
+        The volume has 3,991 voxels and 11,014 links. Transport, motion, the FRC scaffold, entry and
+        drainage operate in XYZ. Arrows show a subset of signed mean edge fluxes. Channel widths are
+        illustrative. Cutaway clips the view without changing the simulation. The Visium tab always
+        shows the original section. In the whole-node model, each barcode links to a modeled voxel
+        through an approximate XY rank match. The geometry selector restarts the run.
+      </p>
+      <h3>Initial structure and feedback</h3>
+      <p>
+        Release priors initializes B, T and available GC-like and Tfh-like states using the spatial
+        reference. A GC-like proxy does not establish a functional germinal center. After
+        initialization no zone map attracts cells or resets their coordinates. Current occupants and
+        strain update secretion and the mechanical state. A bulk stress model changes organ size,
+        dilutes concentrations and rescales migration and transport. Rigid capsule keeps this
+        feedback with constant size. Fixed sources reproduces the earlier spatial reference control.
+        Changing tissue mode restarts the simulation.
+      </p>
+      <p>
+        The GLB download saves an unclipped snapshot with a modeled capsule, lymphatic surfaces,
+        blood and lymphatic channels, FRC links and resident cells. The tissue texture is
+        illustrative. In released runs it follows current local B and T fractions. Gene values
+        remain in the inspector and CSV.
+      </p>
+      <h3>Space and dynamics</h3>
+      <p>
+        3,991 spots from the 10x Visium V1 LN section provide XY coordinates, 34 inferred
+        abundances, 20 region labels and local RNA signals. Spatial prior samples cell locations by
+        abundance. Mixed samples uniformly. Both retain tissue marker fields. All single-cell
+        positions, depth and motion are modeled.
+      </p>
+      <p>
+        Fluid transport uses a two-domain graph with viscous coupling, porous drag, bidirectional
+        vascular exchange and a cycle average over a two-second pulse. Flow scales the transport
+        rates. A tracer is inert. The FRC mesh represents tissue-scale mechanical links. It is
+        inferred from marker panels and responds to local occupancy. Fields have relative units.
+      </p>
+      <p>
+        Supply scales stochastic entries at candidate HEV and afferent sites. Local CCL21 and DC
+        occupancy modulate the HEV weight. The dim backdrop on sparse runs shows Visium B and T
+        estimates. Egress scales the local exit hazard. Closing exchange suspends entry, exit and
+        loss. The DC cue increases activated-like and DC supply and contact signaling. There is no
+        antigen specificity or fitted turnover rate. A new cohort, filter, start or seed resets the
+        experiment.
       </p>
       <h3>Mouse transfer</h3>
       <p>
@@ -286,7 +483,7 @@
       </p>
       <p>
         <a
-          href="https://github.com/3scape43veryth1ng/Lymphverve/blob/main/HUMAN.md"
+          href="https://github.com/3scape43veryth1ng/Lymphverve/blob/main/LOCAL_NODE.md"
           target="_blank"
           rel="noopener"
           >Source studies, limitations and reproducibility ↗</a

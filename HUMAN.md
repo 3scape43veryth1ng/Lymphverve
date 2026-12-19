@@ -1,4 +1,6 @@
-# Human lymph node workspace
+# Human imports and the v14 section reference
+
+**Version 15** opens on a whole-node model. See [3D methods, release controls, observed RNA and current experiments](LOCAL_NODE.md). This document describes the original v14 section model and the importers that remain available. The v14 closed-sample results apply only to that earlier solver.
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
