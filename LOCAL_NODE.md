@@ -1,5 +1,7 @@
 # Human lymph node, version 15
 
+This is the historical baseline. See [the current traffic study](TRAFFIC.md) for changes to entry, exit, the default cohort, sinus architecture and the seven-day analysis.
+
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
 ## Research principle

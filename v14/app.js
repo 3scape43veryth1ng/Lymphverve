@@ -1,3 +1,5 @@
+import { stages, lineages } from '../v16/traffic.js'
+const portalColors = ['Sinus access', 'S1P contrast']
 import { score, composition } from '../v15/readout.js'
 import { anatomyGLB } from '../v15/glb.js'
 import { credit } from '../v10/credit.js'
@@ -304,6 +306,30 @@ function totals() {
     item(results, name, fixed(o.series[0][8 + j], 3) + ' → ' + fixed(o.comparison.values[j], 3)),
   )
   item(results, 'GC-like agents', fmt(o.comparison.counts))
+  if (m.traffic) {
+    const stats = $('stages'),
+      groups = $('exitGroups')
+    stats.replaceChildren()
+    groups.replaceChildren()
+    for (const [name, k] of [
+      ['HEV candidates', 'presented'],
+      ['Rolling', 'rolled'],
+      ['HEV entries', 'arrested'],
+      ['Probes', 'probes'],
+      ['Withdrawals', 'withdrawn'],
+      ['Crossings', 'crossed'],
+      ['Returns', 'returned'],
+      ['Flow captures', 'drained'],
+    ]) {
+      if (k === 'rolled' && m.traffic.legacyEntry) continue
+      item(stats, name, fmt(m.traffic.events.reduce((s, v) => s + v[k], 0)))
+    }
+    m.traffic.events.forEach((e, k) => {
+      const r = el('span', lineages[k])
+      r.append(el('b', fmt(e.drained)))
+      groups.append(r)
+    })
+  }
   set('volumeNow', fixed(m.volumeRatio, 4) + '×')
   set('stressNow', fixed(m.stressBulk, 4))
   set('stateNow', m.free ? 'Initial priors released' : 'Reference fields retained')
@@ -375,10 +401,21 @@ function inspect() {
     item(meta, '3D location', info.region)
     item(
       meta,
-      'HEV / sinus · µm',
+      'Voxel to HEV / sinus · µm',
       Math.round(m.domain.hevDistance[info.i] * m.scale) +
         ' / ' +
         Math.round(m.domain.sinusDistance[info.i] * m.scale),
+    )
+  }
+  if (m.traffic && (m.g[h] <= 4 || m.g[h] === 6)) {
+    item(meta, 'Exit stage', stages[m.stage[h]])
+    item(meta, 'Sinus access', fixed(m.traffic.access[info.i], 3))
+    item(meta, 'S1P contrast', fixed(m.traffic.contrast[info.i], 3))
+    item(meta, 'S1PR1 response', fixed(m.traffic.competence(m, h), 3))
+    item(
+      meta,
+      'First probe',
+      m.firstProbe[h] ? m.firstProbe[h] - m.birth[h] + ' min after start/entry' : 'Pending',
     )
   }
   set('region', m.whole ? 'Reference · ' + s.names[s.regions[i]] : s.names[s.regions[i]])
@@ -471,6 +508,13 @@ function init(data = o.model?.data ?? cells, clear = false) {
   const donor = clear ? -1 : +$('donor').value,
     site = clear ? -1 : +$('site').value
   const m = new Human(data, {
+    traffic: $('geometry').value === 'whole' && $('trafficMode').value !== 'legacy',
+    sharedLEC: $('trafficMode').value === 'sharedLEC',
+    legacyEntry: $('trafficMode').value === 'oldEntry',
+    cortical: +$('cortical').value,
+    receptor: +$('receptor').value,
+    pnad: +$('pnad').value,
+    lipid: +$('lipid').value,
     whole: $('geometry').value === 'whole',
     free: $('priorMode').value !== 'fixed',
     compliant: $('priorMode').value !== 'rigid',
@@ -493,6 +537,10 @@ function init(data = o.model?.data ?? cells, clear = false) {
   o.series = []
   observation()
   $('anatomy').hidden = !m.whole
+  $('trafficPanel').hidden = !m.traffic
+  $('pnadRow').hidden = !!m.traffic?.legacyEntry
+  for (const v of $('color').options) if (portalColors.includes(v.value)) v.disabled = !m.traffic
+  if (!m.traffic && portalColors.includes(o.color)) o.color = $('color').value = 'cells'
   $('trajectory').hidden = !m.ref?.links
   if (clear) {
     $('cohort').value = data === cells ? 'tabula' : data === research?.cells ? 'measured' : 'local'
@@ -725,6 +773,11 @@ $('save').onclick = () => {
       'geometry',
       'prior_mode',
       'relative_volume',
+      'traffic',
+      'stage',
+      'first_probe_min',
+      'access',
+      'S1P_contrast',
       ...geneColumns,
       'software_credit',
     ],
@@ -765,6 +818,11 @@ $('save').onclick = () => {
       m.whole ? 'whole' : 'section',
       m.whole ? $('priorMode').value : 'fixed',
       m.volumeRatio,
+      m.traffic ? $('trafficMode').value : 'legacy',
+      m.traffic ? stages[m.stage[h]] : null,
+      m.firstProbe[h] || null,
+      m.traffic?.access[i] ?? null,
+      m.traffic?.contrast[i] ?? null,
       ...query(h, m.pred[h], m.mix(h)),
       credit,
     ])
@@ -965,7 +1023,15 @@ $('pulse').onclick = () => {
   redraw()
   notify('Tracer released. Play or step to follow transport.')
 }
-for (const name of [...composition, 'Pseudotime', ...channels, 'IL-7', 'Pressure', 'Tracer'])
+for (const name of [
+  ...composition,
+  ...portalColors,
+  'Pseudotime',
+  ...channels,
+  'IL-7',
+  'Pressure',
+  'Tracer',
+])
   option('color', name, name)
 for (const [i, g] of s.genes.entries()) option('gene', g, i)
 if (research) {
@@ -1014,6 +1080,67 @@ for (const flag of [
     o.flags[flag] = $(flag).checked
     redraw()
   }
+}
+$('portalSave').onclick = () => {
+  const m = o.model,
+    t = m.traffic
+  const keys = Object.keys(t.events[0])
+  download(
+    'sinus-traffic-' + m.minute + 'min',
+    csv([
+      [
+        'minute',
+        'seed',
+        'scenario',
+        'lineage',
+        'cortical_area',
+        'S1P_source',
+        'S1PR1',
+        'PNAd',
+        'supply',
+        'capture',
+        'flow',
+        ...keys,
+        'software_credit',
+      ],
+      ...t.events.map((e, k) => [
+        m.minute,
+        m.seed,
+        $('trafficMode').value,
+        lineages[k],
+        t.density,
+        t.source,
+        t.receptor,
+        t.legacyEntry ? null : t.pnad,
+        m.inflow,
+        m.outflow,
+        m.rate,
+        ...keys.map((x) => e[x]),
+        credit,
+      ]),
+    ]),
+  )
+}
+for (const [id, property] of [
+  ['cortical', 'density'],
+  ['lipid', 'source'],
+  ['receptor', 'receptor'],
+  ['pnad', 'pnad'],
+]) {
+  $(id).oninput = () => {
+    const m = o.model
+    if (!m.traffic) return
+    const v = +$(id).value
+    m.traffic[property] = v
+    m.traffic.update(m)
+    set(id + 'O', fixed(v, 1) + '×')
+    redraw()
+    inspect()
+  }
+}
+$('trafficMode').onchange = () => {
+  init()
+  notify('Traffic model changed. Simulation restarted.')
 }
 $('priorMode').onchange = () => {
   init()
@@ -1212,7 +1339,7 @@ canvas.onwheel = (e) => {
   e.preventDefault()
   zoom(Math.exp(-0.001 * e.deltaY))
 }
-init(research?.cells ?? cells, true)
+init(cells, true)
 mode('volume')
 new ResizeObserver(redraw).observe(canvas)
 requestAnimationFrame(update)

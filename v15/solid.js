@@ -123,10 +123,10 @@ export function moveVolume(m) {
   }
   m.minute++
 }
-export function compartment(i) {
+export function compartment(i, domain = solid) {
   if (solid.inlet[i] > 0) return 'Afferent inlet'
   if (solid.radius[i] > solid.boundary - 0.095) return 'Subcapsular rim'
-  if (solid.sinusDistance[i] < H * 0.71) return 'Lymphatic sinus'
+  if (domain.sinusDistance[i] < H * 0.71) return 'Lymphatic sinus'
   if (solid.hevDistance[i] < H * 0.71) return 'HEV vicinity'
   return 'Parenchyma'
 }

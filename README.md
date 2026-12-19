@@ -2,11 +2,15 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
+## Human traffic study · version 16
+
+[Seven-day results, sources and reproducible methods](TRAFFIC.md) cover HEV admission, access to paracortical sinuses, S1P-dependent crossing and flow capture. Updating the exit model increased six-hour egress. Both tested HEV rules failed to preserve the initial cell population and regional organization over seven days. Use **Anatomy → Traffic** to compare the new mechanism with the previous volume. The default research view starts with the 53,275-record template cohort. The 225 measured RNA profiles remain available separately.
+
 ## Research principle
 
 **Preserve the initial anatomy. Release the positional instructions. Measure what happens next.** Start with a capsule, lymphatic channels, a blood supply, HEV, stromal structure and evidence for initial B, T and germinal center distributions where available. Once initialized, allow the organization to change through physical, chemical and cellular interactions. Report loss of structure, expansion and failure of homeostasis. Do not tune them away by restoring target counts or locations. [Research design and limits](LOCAL_NODE.md) · [Automated release checks](tests/volume.test.js).
 
-The **human lymph node** workspace opens on a whole 3D organ with a cutaway, tissue feedback and GLB export. The shape, vessel branching and spatial registration are modeled. The **Visium section** tab preserves the measured 2D coordinates. The source build includes 53,275 human Tabula Sapiens annotation records and derived fields from 3,991 shared Visium spots. A separate research build adds 225 measured LN profiles from a public stratified sample, expression graphs, gene lookup and a spot count panel. In that build any RNA borrowed by Tabula agents is explicitly labeled as a proxy. [Study preparation and six-hour checks](LOCAL_NODE.md) · [CELLxGENE and local imports](HUMAN.md).
+The **human lymph node** workspace opens on a whole 3D organ with a cutaway, tissue feedback and GLB export. The shape, vessel branching and spatial registration are modeled. The **Visium section** tab preserves the measured 2D coordinates. The source build includes 53,275 human Tabula Sapiens annotation records and derived fields from 3,991 shared Visium spots. A separate research build adds 225 measured LN profiles from a public stratified sample, expression graphs, gene lookup and a spot count panel. In that build any RNA borrowed by Tabula agents is explicitly labeled as a proxy. [Study preparation and historical six-hour checks](LOCAL_NODE.md) · [CELLxGENE and local imports](HUMAN.md).
 
 The **mouse** workspace retains the separate multiscale, recirculation and molecular experiments. A mouse transfer view in the human workspace estimates reference expression from mouse count tables using one-to-one orthologs. All human coordinates assigned to dissociated cells are modeled.
 

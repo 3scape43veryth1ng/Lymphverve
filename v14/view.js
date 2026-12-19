@@ -173,17 +173,22 @@ export class View {
       }
     } else if (o.color !== 'cells') {
       tag = o.color
-      field = composition.includes(tag)
-        ? o.comparison.fields[composition.indexOf(tag)]
-        : tag === 'Pressure'
-          ? m.mesh.fluid.pressure
-          : tag === 'IL-7'
-            ? m.il7
-            : tag === 'Pseudotime'
-              ? null
-              : tag === 'Tracer'
-                ? m.tracer
-                : m.fields[channels.indexOf(tag)]
+      field =
+        tag === 'Sinus access'
+          ? m.traffic.access
+          : tag === 'S1P contrast'
+            ? m.traffic.contrast
+            : composition.includes(tag)
+              ? o.comparison.fields[composition.indexOf(tag)]
+              : tag === 'Pressure'
+                ? m.mesh.fluid.pressure
+                : tag === 'IL-7'
+                  ? m.il7
+                  : tag === 'Pseudotime'
+                    ? null
+                    : tag === 'Tracer'
+                      ? m.tracer
+                      : m.fields[channels.indexOf(tag)]
     }
     if (field) for (const value of field) cap = Math.max(cap, value ?? 0)
     const pt = vol && o.color === 'Pseudotime'

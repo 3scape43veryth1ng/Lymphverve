@@ -6,6 +6,8 @@ const inks = {
   afferent: '#54d3e4',
   efferent: '#46ddc3',
   medullary: '#41dbb3',
+  cortical: '#50efc2',
+  trabecular: '#64b5df',
   sinus: '#56d7bf',
   artery: '#ff5978',
   vein: '#4e9bff',
@@ -84,7 +86,7 @@ export function organLayers(c, o, project, scale, W, H, zoom, clip, field, color
     flags = o.flags
   const dense = m.active > 2000
   const skin = flags.capsule || flags.sinuses ? shell.map(([p]) => project(...p)) : []
-  const pipes = solid.lines
+  const pipes = m.domain.lines
     .filter((v) =>
       v.kind === 'HEV'
         ? flags.portals
@@ -116,7 +118,14 @@ export function organLayers(c, o, project, scale, W, H, zoom, clip, field, color
   function vessels(layer) {
     for (const v of pipes) {
       const external = ['afferent', 'efferent'].includes(v.kind)
-      const alpha = v.kind === 'sinus' || v.kind === 'medullary' ? 0.52 : 1
+      const alpha =
+        v.kind === 'cortical'
+          ? 0.5
+          : v.kind === 'trabecular'
+            ? 0.65
+            : v.kind === 'sinus' || v.kind === 'medullary'
+              ? 0.52
+              : 1
       let path = []
       const flush = () => {
         tube(c, path, v.r * 2 * scale, inks[v.kind], alpha * (layer === 0 ? 0.74 : 1))
@@ -173,7 +182,7 @@ export function organLayers(c, o, project, scale, W, H, zoom, clip, field, color
   }
   function arrows() {
     if (!flags.arrows || !m.rate) return
-    const f = solid.fluid
+    const f = m.mesh.fluid
     c.strokeStyle = '#c3ffff'
     c.lineWidth = 1
     c.beginPath()
@@ -219,11 +228,13 @@ export function organLayers(c, o, project, scale, W, H, zoom, clip, field, color
         W,
         '#6be1cf',
       )
-    label('HEV', 'HEV', 1, 0.22, 4, 0.62)
-    label('Medullary sinus', 'medullary', 1, 0.34, 0, 0.3)
+    label('Trabecular sinus', 'trabecular', 0, 0.6, 4, 0.25)
+    label('Paracortical sinus', 'cortical', 1, 0.367, 5, 0.35)
+    label('HEV', 'HEV', 1, 0.176, 4, 0.62)
+    label('Medullary sinus', 'medullary', 1, 0.268, 0, 0.3)
     label('Artery', 'artery', 1, 0.67, 0, 0.22)
     label('Efferent lymphatic', 'efferent', 1, 0.778, 0, 0.75)
-    label('Vein', 'vein', 1, 0.863, 0, 0.63)
+    label('Vein', 'vein', 1, 0.848, 0, 0.63)
   }
   return {
     back() {

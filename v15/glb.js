@@ -15,6 +15,8 @@ const color = {
   HEV: '#d980fa',
   capillary: '#b88dd0',
   medullary: '#43cab4',
+  cortical: '#50efc2',
+  trabecular: '#64b5df',
   sinus: '#52c5ac',
 }
 function sweep(set, points, radius, res = 10) {
@@ -137,9 +139,10 @@ export function anatomyGLB(m) {
   layer('Capsule', '#aadbf6', 0.16, (set) => envelope(set, 1))
   layer('Subcapsular sinus', '#64e1d0', 0.09, (set) => envelope(set, 0.95))
   for (const [name, ink] of Object.entries(color))
-    layer(name, ink, 1, (set) => {
-      for (const l of solid.lines) if (l.kind === name) sweep(set, l.p, l.r)
-    })
+    if (m.domain.lines.some((l) => l.kind === name))
+      layer(name, ink, 1, (set) => {
+        for (const l of m.domain.lines) if (l.kind === name) sweep(set, l.p, l.r)
+      })
   layer('FRC scaffold', '#71cbac', 0.28, (set) => {
     const xyz = solid.xy.map((p, i) => p.map((x, k) => x + m.mesh.displacement[k][i]))
     solid.edges.forEach(([i, j], e) => {

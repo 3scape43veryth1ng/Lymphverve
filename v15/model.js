@@ -1,3 +1,4 @@
+import { Traffic } from '../v16/traffic.js'
 import { feedback, release } from './feedback.js'
 // Local exchange model. No routing to a simulated second organ, no target population.
 import { Human, cells, groups, s, random } from '../v14/model.js'
@@ -86,6 +87,10 @@ function makeRNA(ref) {
       state: ref.states[t],
       pt: ref.pt?.[id] ?? null,
       lt: mean('LTB'),
+      sell: mean('SELL'),
+      integrin: mean('ITGAL', 'ITGB2'),
+      ccr7: mean('CCR7'),
+      cd69: mean('CD69'),
       egress: mean('S1PR1', 'KLF2'),
       retention: mean('CD69', 'MKI67'),
       homing: mean('CCR7', 'SELL', 'ITGAL'),
@@ -138,6 +143,8 @@ const typed = {
   signal: [Float32Array, 1],
   minutesBound: [Int32Array, 1],
   visited: [Int32Array, 1],
+  stage: [Uint8Array, 1],
+  firstProbe: [Int32Array, 1],
   pred: [Int32Array, 1],
 }
 export class LocalNode extends Human {
@@ -254,6 +261,9 @@ export class LocalNode extends Human {
     }
     if (this.whole) assemble(this)
     if (this.free) release(this)
+    if (opts.traffic && !this.whole) throw Error('Cortical exchange requires a volume')
+    if (opts.traffic) this.traffic = new Traffic(this, opts)
+    this.recordEvents = opts.recordEvents ?? true
     this.occupancy()
     if (this.free) feedback(this)
     if (this.responsive) this.refreshEntry()
@@ -308,6 +318,7 @@ export class LocalNode extends Human {
           ? this.homing
           : this.hev
     )(rng)
+    if (this.traffic && route !== 5 && !this.traffic.admit(this, prototype, i)) return
     this.rows.push(this.rows[prototype])
     this.initialize(h, route, prototype)
     this.spot[h] = this.start[h] = i
@@ -326,15 +337,16 @@ export class LocalNode extends Human {
     c.entered++
     c.byPath[route]++
     c.byGroup[this.g[h]][0]++
-    this.log.push([
-      this.minute,
-      h + 1,
-      'entry',
-      paths[route],
-      groups[this.g[h]],
-      s.barcodes[i],
-      this.rows[h] + 1,
-    ])
+    if (this.recordEvents)
+      this.log.push([
+        this.minute,
+        h + 1,
+        'entry',
+        paths[route],
+        groups[this.g[h]],
+        s.barcodes[i],
+        this.rows[h] + 1,
+      ])
   }
   remove(h, death = false) {
     if (!this.alive[h]) throw Error('Repeated exit')
@@ -347,15 +359,16 @@ export class LocalNode extends Human {
     if (death) c.deaths++
     else c.exited++
     c.byGroup[this.g[h]][death ? 2 : 1]++
-    this.log.push([
-      this.minute,
-      h + 1,
-      death ? 'loss' : 'lymphatic exit',
-      paths[this.path[h]],
-      groups[this.g[h]],
-      s.barcodes[this.spot[h]],
-      this.rows[h] + 1,
-    ])
+    if (this.recordEvents)
+      this.log.push([
+        this.minute,
+        h + 1,
+        death ? 'loss' : 'lymphatic exit',
+        paths[this.path[h]],
+        groups[this.g[h]],
+        s.barcodes[this.spot[h]],
+        this.rows[h] + 1,
+      ])
   }
   // Hypothesized local endothelial support. DC occupancy and CCL21 act on both
   // relative destination weights and the total opportunity for HEV arrest.
@@ -432,7 +445,7 @@ export class LocalNode extends Human {
     const start = Math.floor(rng() * m)
     for (let q = 0; q < m; q++) {
       const h = (start + q) % m
-      if (!this.alive[h] || this.g[h] < 1 || this.g[h] > 4) continue
+      if (!this.alive[h] || this.stage[h] || this.g[h] < 1 || this.g[h] > 4) continue
       const spot = this.spot[h]
       this.signal[h] *= 0.97
       if (this.partner[h] < 0) {
@@ -523,6 +536,7 @@ export class LocalNode extends Human {
     return { observed: a, predicted: b ? a.value + (b.value - a.value) * this.mix(h) : null }
   }
   exchange() {
+    if (this.traffic) return this.traffic.exchange(this)
     const r = this.trafficRng
     for (let h = 0; h < this.rows.length; h++) {
       if (!this.alive[h]) continue
@@ -551,6 +565,7 @@ export class LocalNode extends Human {
       this.occupancy()
       if (this.minute % 5 === 0) {
         if (this.free) feedback(this)
+        this.traffic?.update(this)
         this.mesh.update(this.density, this.bcount, this.tcount, this.ltLoad)
         if (this.responsive) this.refreshEntry()
       }
@@ -576,7 +591,7 @@ export class LocalNode extends Human {
   info(h) {
     const base = super.info(h)
     if (this.free) base.position = base.position.map((x) => x * this.scale)
-    if (this.whole) base.region = compartment(base.i)
+    if (this.whole) base.region = compartment(base.i, this.domain)
     return {
       ...base,
       record: base.id,

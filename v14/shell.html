@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'"
     />
-    <title>Lymphverve · Human lymph node · v15</title>
+    <title>Lymphverve · Human lymph node · v16</title>
     <style>
       /*styles*/
     </style>
@@ -86,6 +86,62 @@
               </select></label
             >
             <div class="sub" id="stateNow"></div>
+            <label
+              >Traffic<select id="trafficMode" title="Changing the traffic model restarts the run">
+                <option value="reference">Cortical · S1P</option>
+                <option value="sharedLEC">Shared LEC panel</option>
+                <option value="oldEntry">Previous HEV rule</option>
+                <option value="legacy">Previous 3D</option>
+              </select></label
+            >
+            <details id="trafficPanel">
+              <summary>HEV and sinus traffic</summary>
+              <div class="sub">Modeled events since start. Repeated probes count separately.</div>
+              <div id="stages"></div>
+              <div class="sub">B / T / NK group exits</div>
+              <div class="traffic" id="exitGroups"></div>
+              <label
+                >Access<input
+                  type="range"
+                  id="cortical"
+                  min="0"
+                  max="1"
+                  step=".1"
+                  value="1"
+                /><output id="corticalO">1.0×</output></label
+              >
+              <label
+                >S1P source<input
+                  type="range"
+                  id="lipid"
+                  min="0"
+                  max="1"
+                  step=".1"
+                  value="1"
+                /><output id="lipidO">1.0×</output></label
+              >
+              <label
+                >S1PR1<input
+                  type="range"
+                  id="receptor"
+                  min="0"
+                  max="1"
+                  step=".1"
+                  value="1"
+                /><output id="receptorO">1.0×</output></label
+              >
+              <label id="pnadRow"
+                >PNAd<input type="range" id="pnad" min="0" max="1" step=".1" value="1" /><output
+                  id="pnadO"
+                  >1.0×</output
+                ></label
+              >
+              <div class="sub">
+                Access scales paracortical entry area. Other sinus routes remain open. Select Sinus
+                access or S1P contrast in the color menu.
+              </div>
+              <button id="portalSave" class="muted wide">{{FileDown}}Export portal counts</button>
+            </details>
             <details class="compare">
               <summary>Spatial agreement</summary>
               <div class="sub">
@@ -396,7 +452,7 @@
     </dialog>
     <dialog id="methods">
       <form method="dialog"><button aria-label="Close">{{X}}</button></form>
-      <div class="eyebrow">Lymphverve · Human LN · v15</div>
+      <div class="eyebrow">Lymphverve · Human LN · v16</div>
       <h1>What the model represents</h1>
       <p>
         Tabula Sapiens v1 supplies 53,275 single-cell metadata records from three donors. The
@@ -424,10 +480,10 @@
       <h3>Whole lymph node</h3>
       <p>
         3D node opens on an anatomical hypothesis with a capsule, hilum, four afferent lymphatics,
-        subcapsular and medullary sinuses, one efferent lymphatic, arteries, veins and twenty HEV
-        branches. It is a synthetic adult-scale volume. The transferred 10x marker fields and the
-        cell positions are unregistered. Dim tissue flecks illustrate the spatial B/T reference.
-        Bright agents can be selected.
+        subcapsular, trabecular, paracortical and medullary sinuses, one efferent lymphatic,
+        arteries, veins and twenty HEV branches. It is a synthetic adult-scale volume. The
+        transferred 10x marker fields and the cell positions are unregistered. Dim tissue flecks
+        illustrate the spatial B/T reference. Bright agents can be selected.
       </p>
       <p>
         The volume has 3,991 voxels and 11,014 links. Transport, motion, the FRC scaffold, entry and
@@ -435,6 +491,22 @@
         illustrative. Cutaway clips the view without changing the simulation. The Visium tab always
         shows the original section. In the whole-node model, each barcode links to a modeled voxel
         through an approximate XY rank match. The geometry selector restarts the run.
+      </p>
+      <h3>HEV and sinus traffic</h3>
+      <p>
+        In cortical mode, HEV candidates roll and arrest with relative SELL, PNAd, CCR7 and integrin
+        weights. Tissue search leads to a probe, withdrawal or crossing, then return or flow
+        capture. S1P contrast is a modeled difference in receptor occupancy across endothelium. It
+        is not a lipid measurement. Voxel distances use centerlines. The 84 paracortical branches
+        and 10 trabecular extensions are hypotheses. Only the former add cell access.
+      </p>
+      <p>
+        The primary panel follows Xiang et al. (2020) and Takeda et al. (2023). Shared LEC uses
+        overlapping markers from the human ASCT+B lymph node table v1.4 on the same tree. Previous
+        HEV rule reuses the old admission scheme with the new exit model. Previous 3D restores both
+        historical gates and the previous fluid graph. Animal studies inform kinetics. These runs do
+        not establish a human transit rate. A GC-like count alone cannot demonstrate a working
+        germinal center.
       </p>
       <h3>Initial structure and feedback</h3>
       <p>
@@ -468,10 +540,10 @@
       <p>
         Supply scales stochastic entries at candidate HEV and afferent sites. Local CCL21 and DC
         occupancy modulate the HEV weight. The dim backdrop on sparse runs shows Visium B and T
-        estimates. Egress scales the local exit hazard. Closing exchange suspends entry, exit and
-        loss. The DC cue increases activated-like and DC supply and contact signaling. There is no
-        antigen specificity or fitted turnover rate. A new cohort, filter, start or seed resets the
-        experiment.
+        estimates. Egress scales flow capture in cortical mode and exit hazard in the historical
+        model. Closing exchange suspends entry, exit and loss. The DC cue increases activated-like
+        and DC supply and contact signaling. There is no antigen specificity or fitted turnover
+        rate. A new cohort, filter, start or seed resets the experiment.
       </p>
       <h3>Mouse transfer</h3>
       <p>
