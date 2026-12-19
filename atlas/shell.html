@@ -1,0 +1,290 @@
+<section id="slice">
+  <div class="ahead">
+    <div>
+      <h1>Virtual lymph node section</h1>
+      <p>Compare a 3D slice with the cell type distribution in a tissue section.</p>
+    </div>
+    <div class="act">
+      <button data-open="import" class="primary"><i data-icon="import"></i>Add data</button
+      ><button id="hexOut"><i data-icon="save"></i>Export</button>
+    </div>
+  </div>
+  <div class="ribbon" id="sliceTools">
+    <div>
+      <span class="field">Plane</span>
+      <div class="switch">
+        <button data-plane="xy" class="on">XY</button><button data-plane="xz">XZ</button
+        ><button data-plane="yz">YZ</button>
+      </div>
+    </div>
+    <div class="depthBox">
+      <label for="sDepth"><span id="sliceAxis">Z position</span><output id="depthLabel">0 µm</output></label
+      ><input id="sDepth" type="range" min="-72" max="72" value="0" step="1" />
+    </div>
+    <label
+      >Thickness
+      <span class="withUnit"
+        ><input id="sThick" type="number" min="1" max="360" value="24" />µm</span
+      ></label
+    >
+    <label
+      >Hex pitch
+      <span class="withUnit"
+        ><input id="sPitch" type="number" min="3" max="120" value="12" step="1" />µm</span
+      ></label
+    >
+    <button id="resetSlice" title="Reset section" aria-label="Reset section">
+      <i data-icon="reset"></i>
+    </button>
+    <div class="modeBox">
+      <label
+        >Map layer<select id="metric">
+          <option value="type">Dominant type</option>
+          <option value="native" disabled>Source label share</option>
+          <option value="bt">B / (B + T)</option>
+          <option value="n">Observations</option>
+          <option value="gene">Gene expression</option>
+          <option value="frc">Stromal fraction</option>
+          <option value="fdc">FDC fraction</option>
+          <option value="residual">Spot residual</option>
+          <option value="cx">Model · CXCL13</option>
+          <option value="cc">Model · CCL19/21</option>
+          <option value="lt">Model · LT</option>
+        </select></label
+      >
+      <label id="nativeTool" hidden>Measured label<select id="nativeLabel"></select></label
+      ><label id="geneTool" hidden>Gene<select id="feature"></select></label>
+    </div>
+  </div>
+  <div class="duo" id="pictures"></div>
+  <div class="under" id="sKeys"></div>
+  <div id="sTimeline">
+    <div class="srow">
+      <button id="sPlay" class="mint" aria-label="Play / pause"><i data-icon="play"></i></button
+      ><button id="sPrev" class="flat" aria-label="Back 10 min"><i data-icon="back"></i></button
+      ><strong id="sTime">00:00</strong
+      ><button id="sNext" class="flat" aria-label="Ahead 10 min"><i data-icon="forward"></i></button>
+      <input type="range" id="sTimeSlider" min="0" value="0" max="120" aria-label="Model time" /><small
+        id="sEnd"
+        >20:00</small
+      >
+      <button class="flat" id="s3d">3D comparison <i data-icon="arrow"></i></button>
+    </div>
+    <div class="tinyline"><span id="simMeta" aria-live="polite"></span><span id="dataMeta"></span></div>
+  </div>
+  <div id="notice7"></div>
+  <div class="duo" id="profiles"></div>
+  <details class="readme">
+    <summary>B and T spatial summary</summary>
+    <div class="scroll" id="stats7"></div>
+    <p>
+      Overall B fraction is B divided by B plus T in the section. The bin mean gives
+      equal weight to all hexagons with B or T values. Moran’s I measures similarity in B fraction
+      between neighboring bins. Constant values and isolated bins cannot define it.
+    </p>
+    <p>
+      Simulated counts, measured cell labels and spot RNA mixtures have different units. Section thickness and pitch
+      affect the summaries. Avoid using these values as follicle counts or a fit metric. Export settings
+      as JSON to retain the summaries.
+    </p>
+  </details>
+  <details class="readme">
+    <summary>How to read the maps</summary>
+    <p>
+      Hex pitch is the distance between neighboring centers. The simulation map includes cells centered
+      inside the section. It shares the 3D clock. Changing planes leaves trajectories intact. In the XY
+      plane X runs vertically and Y horizontally. Observed tissue has a fixed plane and independent
+      coordinates.
+    </p>
+    <p>
+      Visium gene values are arithmetic means of normalized spot expression. For unlabeled spots,
+      nonnegative least squares estimates reference RNA mixtures. These weights cannot measure cell counts.
+      Unclassified spots lack markers or reference signal, or have a large residual. Virtual gene maps use
+      single-cell means. Separate layers show model stromal signals.
+    </p>
+    <p>
+      Labeled cells use input annotations. Select source label share to inspect subtypes.
+      Ccl19hi/lo TRC, MRC and FDC are analogous model states. Colors map categories consistently
+      across sections without implying spatial registration.
+    </p>
+  </details>
+</section>
+<section id="sources" hidden>
+  <div class="ahead">
+    <div>
+      <h1>Data integration</h1>
+      <p>Map cell types by sample and review the next run inputs.</p>
+    </div>
+    <div class="act">
+      <button id="restore7">Open session</button><button id="save7">Save session</button
+      ><button data-open="import" class="primary"><i data-icon="import"></i>Add data</button>
+    </div>
+  </div>
+  <div class="collection">
+    <div class="card dataList">
+      <div class="caption">
+        <h2>Datasets</h2>
+        <small id="nData"></small>
+      </div>
+      <p>
+        Only selected mouse datasets affect reference means and model inputs. Session exports include the original
+        tables you upload.
+      </p>
+      <div id="library"></div>
+      <div class="act">
+        <button id="getSource">Export data CSV</button><button id="dropSource">Remove dataset</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="caption">
+        <h2>Map cell types</h2>
+        <small id="mapCount"></small>
+      </div>
+      <div id="mapInfo"></div>
+      <div class="scroll" id="mapTable"></div>
+      <div class="act">
+        <button id="use7">View section</button><button id="means7">Reference CSV</button>
+      </div>
+    </div>
+  </div>
+  <div class="card runConfig">
+    <div class="caption">
+      <div>
+        <h2>Compare inputs</h2>
+        <p>
+          Existing 3D history is retained until restart. Matched runs compare the reference and integrated data
+          together.
+        </p>
+      </div>
+      <button id="recipe7">Inputs JSON ↓</button>
+    </div>
+    <div class="factors">
+      <label><input type="checkbox" id="setBT" checked />Initial B/T fraction</label
+      ><label><input type="checkbox" id="setFRC" checked />Stromal expression</label
+      ><label><input type="checkbox" id="setSpatial" checked />CCL19/21 weights</label>
+      <label class="grow"
+        >Data weight<input type="range" min="0" max="100" step="5" value="50" id="blend" /><output
+          id="blendVal"
+          >50%</output
+        ></label
+      >
+    </div>
+    <div id="newValues"></div>
+    <p id="limits7"></p>
+    <div class="factors">
+      <label>Seed<input type="number" id="runSeed" value="301" min="1" max="2147483647" /></label
+      ><label
+        >Condition<select id="runArm">
+          <option value="strong">Spatial contrast 3</option>
+          <option value="local">Local presentation</option>
+          <option value="larger">Contrast 3 · scale ×1.2</option>
+        </select></label
+      >
+      <label
+        > h<select id="runEnd">
+          <option value="60">1 h</option>
+          <option value="240">4 h</option>
+          <option value="600" selected>10 h</option>
+          <option value="1200">20 h</option>
+        </select></label
+      >
+      <button class="primary" id="run7"><i data-icon="play"></i>Run comparison</button>
+    </div>
+    <div id="jobInfo"></div>
+  </div>
+  <details class="readme">
+    <summary>Default integration sensitivity · 12 seeds</summary>
+    <p>
+      Weighting the mouse references at 50% changes the initial B fraction from 43.6% to 52.4%.
+      This archived comparison used spatial contrast 3, seeds 301–312 and 10 hours. Uploads do not change it.
+    </p>
+    <div id="preTest7" class="scroll"></div>
+    <p>
+      With a fixed threshold, a higher B share favors connections. Adjusted columns preserve
+      local B/T odds relative to the initial ratio. Both measurements use the same motions.
+      These metrics cannot establish physical fusion.
+    </p>
+    <p>
+      Across 400 synthetic spots in a separate batch the mean absolute B fraction error was 2.7 percentage points.
+      The control section had 20 unclassified spots out of 369, with mean relative residual 0.681.
+      Single-cell ground truth is unavailable.
+    </p>
+  </details>
+  <details class="readme">
+    <summary>Inputs and example sources</summary>
+    <p>
+      Raw counts are divided by library size and multiplied by 10,000. We invert ln(1 + CP10K).
+      We average by cell type within samples, then weight samples equally. Relative expression only
+      compares genes across stromal states. Capture and sorting may change cell counts.
+    </p>
+    <p>
+      Shared markers support mixture estimation. Individual genes and marker estimates do not
+      constrain cell positions. Optional inputs change initial B/T share, relative stromal ligand
+      levels and CCR7 ligand weights. Additional cell labels can remain in the reference
+      without simulating them.
+    </p>
+    <p>
+      <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173778">GSE173778</a>  · Lopez et al.
+      control scRNA and PBS Visium　
+      <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112903">GSE112903</a>  · Rodda et al.
+      stromal averages　 <a href="https://doi.org/10.5281/zenodo.15871881">Sheridan et al. Xenium</a>  · day 42
+      after immunization, comparison only
+    </p>
+  </details>
+</section>
+<dialog id="loader7">
+  <div class="caption">
+    <h2>Add data</h2>
+    <button id="close7" class="flat" aria-label="Close"><i data-icon="close"></i></button>
+  </div>
+  <div id="drop7" tabindex="0" role="button">
+    <i data-icon="upload"></i><strong id="fileName">Choose or drop a file</strong
+    ><span>UTF-8 CSV · TSV · .gz</span>
+  </div>
+  <p id="reader7">
+    Use a row per cell, spot or cell type. The converter supports
+    H5AD and 10x files.
+  </p>
+  <div id="fileOptions" hidden>
+    <div class="dgrid">
+      <label>Dataset name<input type="text" id="dName" maxlength="90" /></label
+      ><label>Data type<select id="dKind"></select></label
+      ><label>Expression units<select id="dNorm"></select></label>
+      <label
+        >Species<select id="dSpecies">
+          <option value="mouse">Mouse</option>
+          <option value="other">Other · view only</option>
+        </select></label
+      >
+      <label id="unitTool"
+        >Coordinate units<select id="dUnit">
+          <option value="um">µm</option>
+          <option value="px">Pixels</option>
+          <option value="native">Native coordinates</option>
+        </select></label
+      >
+    </div>
+    <div class="caption">
+      <h3>Map columns</h3>
+      <small id="fileCount"></small>
+    </div>
+    <div id="fields7" class="dgrid"></div>
+    <label class="geneList">Gene columns, comma separated<textarea id="geneList" rows="3"></textarea></label>
+    <div id="validate7"></div>
+  </div>
+  <div class="caption">
+    <button id="sample7">Spatial example ↓</button
+    ><button id="confirm7" class="primary" disabled>Add dataset</button>
+  </div>
+</dialog>
+<dialog id="export7">
+  <div class="caption">
+    <h2>Export section</h2>
+    <button id="closeOut" class="flat">Close</button>
+  </div>
+  <div id="outOptions"></div>
+  <p>Files can include cell values and source IDs. Research data stays in the browser.</p>
+</dialog>
+<input hidden type="file" id="pick7" accept=".tsv,.csv,.txt,.gz" />
+<input hidden type="file" id="projectFile" accept=".json" />
+<div role="status" id="toast7" hidden></div>

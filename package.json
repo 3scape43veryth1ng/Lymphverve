@@ -1,0 +1,58 @@
+{
+  "name": "lymphverve",
+  "version": "10.0.0",
+  "description": "Spatial, mechanical and signaling simulation of the mouse lymph node",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build-organ.js --network",
+    "start": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "build:mouse": "node build-mouse.js",
+    "examples:mouse": "node mouse/batch.js",
+    "test:mouse": "node --test tests/mouse.test.js",
+    "build:follicle": "node build-follicle.js",
+    "test:follicle": "node --test tests/follicle.test.js",
+    "build:interaction": "node build-interaction.js",
+    "test:interaction": "node --test tests/interaction.test.js",
+    "build:naive": "node build-naive.js",
+    "test:naive": "node --test tests/naive.test.js",
+    "build:boundary": "node build-boundary.js",
+    "test:boundary": "node --test tests/boundary.test.js",
+    "build:atlas": "node build-atlas.js",
+    "test:atlas": "node --test tests/atlas.test.js",
+    "audit:atlas": "node atlas/audit.js 301",
+    "replay:atlas": "node atlas/demo.js",
+    "audit:seeds": "node atlas/sensitivity.js",
+    "build:study": "node build-organ.js --study",
+    "build:organ": "node build-organ.js",
+    "test:organ": "node --test tests/organ.test.js",
+    "audit:organ": "node organ/audit.js",
+    "check:physics": "node organ/limits.js",
+    "build:network": "node build-organ.js --network",
+    "test:network": "node --test tests/network.test.js",
+    "research:network": "node v10/assays.js",
+    "build:classic": "node build.js",
+    "compare:network": "node v10/compare.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/3scape43veryth1ng/Lymphverve.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/3scape43veryth1ng/Lymphverve/issues"
+  },
+  "homepage": "https://github.com/3scape43veryth1ng/Lymphverve#readme",
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.94.0"
+  },
+  "author": "Hyeonjun Jeon (KAIST)",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

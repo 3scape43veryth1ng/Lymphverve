@@ -1,0 +1,14 @@
+{
+  "kind": "individual",
+  "animal": "synthetic-example",
+  "site": "illustrative node",
+  "registration": "synthetic centered coordinate system, no measured animal",
+  "unit": "um",
+  "length": 252,
+  "strength": 0.25,
+  "sigma": 14,
+  "spots": [
+    {"xyz": [-28, -18, 0], "signals": {"CCL19": 2.0, "permeability": 0.85}},
+    {"xyz": [12, 34, 0], "signals": {"CCL19": 1.0, "permeability": 1.15}}
+  ]
+}

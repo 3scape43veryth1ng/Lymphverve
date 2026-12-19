@@ -1,0 +1,4 @@
+numpy>=1.24
+scipy>=1.10
+# Browser test and PDF rendering only
+playwright>=1.40

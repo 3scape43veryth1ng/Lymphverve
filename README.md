@@ -1,0 +1,57 @@
+# Lymphverve
+
+**Lymphverve was created by Hyeonjun Jeon (KAIST).**
+
+Lymphverve is an interactive mouse lymph node model. It asks whether mixed naïve B and T cells can develop separate, persistent B-rich regions in response to tissue geometry, fluid flow, stromal remodeling and local signals. The emergence experiment starts without a B or T zone map, a prescribed number of follicles or mature FDC clusters.
+
+This is research software. The anatomy is generated, the rate constants are partly hypothetical, and a detected cluster is an operational endpoint. The software has no clinical use.
+
+## Run locally
+
+Install Git and Node.js 24 LTS with npm. Node.js 22.12 or newer supports the required JSON import syntax.
+
+```sh
+git clone https://github.com/3scape43veryth1ng/Lymphverve.git
+cd Lymphverve
+npm ci
+npm run build
+npm test
+```
+
+Open **Lymphverve-Network.html** in a current Chromium browser. The file contains the UI, workers, fonts and built-in references. No local server, GPU or data upload is required. For a clean clone the optional trained RNA model, candidate catalog, MD summary and experiment recordings start empty. See [Research guide](NETWORK.md) to reproduce them locally.
+
+Windows users can set the project folder when cloning in PowerShell.
+
+```powershell
+git clone https://github.com/3scape43veryth1ng/Lymphverve.git "D:\2_\Lymphverve"
+Set-Location "D:\2_\Lymphverve"
+npm ci
+npm run build
+```
+
+On macOS the corresponding clone command is `git clone https://github.com/3scape43veryth1ng/Lymphverve.git ~/Projects/Lymphverve`. Run npm from the cloned directory. Use `git pull --ff-only` to update a clean working copy, then reinstall and rebuild if dependencies changed. Keep personal inputs in `private/`. Never publish an HTML bundle or session file containing restricted data.
+
+## First experiment
+
+1. In **3D model**, pause the run. Rotate with a drag, zoom with the wheel and select a single cell. Turn on the FRC network and inspect a soluble field.
+2. In **Signaling**, select the cell or a nearby endothelial patch. Compare local concentration, receptor occupancy, effective response and downstream variables. The evidence table explains which rules are active.
+3. Keep **Emergence**, **Baseline** and zero antigen for a naïve experiment. Set an FRC seed, placement seed and motion seed independently. Use **Apply and restart**. A crossed seed uses a different initialization procedure from the single seed on the 3D page.
+4. Inspect the **2D section** next to a mouse PBS Visium reference. Change the plane, depth, thickness and hexagon pitch. The tissue and section have independent coordinate systems.
+5. In **Data integration**, map labels and inspect proposed weights before starting a data-informed run. Open **Kinome** to inspect curated mouse proteins and available Cα structures.
+
+## Research and source layout
+
+- [NETWORK.md](NETWORK.md) covers model assumptions, evidence, data formats, commands and interpretation.
+- [THIRD_PARTY.md](THIRD_PARTY.md) identifies external assets, terms and source records.
+- `v10/` contains the extensible reaction engine, tissue coupling, English dashboard, optional RNA and molecular calculations, and paired experiment analysis.
+- `organ/`, `atlas/`, `boundary/`, `naive/`, `mouse/`, `interaction/`, `follicle/` and `study/` contain the shared physical, analysis and visualization code. `src/` and `scripts/` retain the original prototype. Start with `v10/app.js` for the browser or `v10/experiment.js` for a batch.
+- The source for older editions is included for study and modification. Some historical screens and tests preserve the original Korean strings. Historical builds can require separately generated archives. Tests that read an absent legacy archive report an explicit skip. The supported release is the English network build.
+- `tests/` includes physical invariants, evidence and timing checks, atlas conversion, browser interactions and reproducibility checks.
+
+## Reuse and credit
+
+You may use, modify, distribute, host and sell Lymphverve, including in closed-source applications, under the [Lymphverve Attribution License 1.0](LICENSE). The license requires creator credit for uses and for shared results. Keep the license and original credit, identify modifications separately and include this line in products, publications, figures, datasets and presentations using Lymphverve.
+
+> Lymphverve was created by Hyeonjun Jeon (KAIST).
+
+For private use, retain the credit in the software or internal project records. Use [CITATION.cff](CITATION.cff) to cite the software and record the commit, parameters, inputs and seeds. The custom license has no OSI certification. The affiliation identifies the creator and implies no institutional endorsement. External materials retain their own terms.

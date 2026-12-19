@@ -1,0 +1,5 @@
+cell_type,sample,Cxcl13,Ccl19,Ccl21a
+Ccl19hi TRC,synthetic,0.15,1,0.8
+Ccl19lo TRC,synthetic,0.25,0.4,0.9
+MRC,synthetic,0.7,0.3,0.2
+FDC,synthetic,1,0.2,0.1

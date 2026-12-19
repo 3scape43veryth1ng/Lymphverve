@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b121e">
+<title>Lymphverve · 림프절 시뮬레이터</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke="#52dfd3" stroke-width="1.7" stroke-linejoin="round"><path d="M5 11 17 4 30 11 30 25 17 32 5 25Z M5 11 18 18 30 11 M17 32 18 18 17 4 M5 25 18 18 30 25"/></g><g fill="#6ff9df"><circle cx="17" cy="4" r="3.3"/><circle cx="5" cy="11" r="3"/><circle cx="30" cy="11" r="3.5"/><circle cx="5" cy="25" r="3.5"/><circle cx="30" cy="25" r="3"/><circle cx="17" cy="32" r="3.3"/><circle cx="18" cy="18" r="4.5" stroke="#0b121e" stroke-width="1.5"/></g></svg>Lymphverve</div>
+ <nav id="tabs">
+  <button class="active" data-tab="sim"><i i="Box"></i>시뮬레이션</button>
+  <button data-tab="compare"><i i="ChartNoAxesCombined"></i>실험 비교</button>
+  <button data-tab="data"><i i="Database"></i>데이터 및 모델</button>
+ </nav>
+ <div class="actions"><span class="status"><b class="dot"></b><span id="state">실행 중</span></span><button id="info" title="사용 안내" class="icon"><i i="CircleHelp"></i></button><button class="outline" id="save"><i i="Download"></i><span>내보내기</span></button></div>
+</header>
+<main>
+ <aside id="left">
+  <section>
+    <div class="heading"><h3><i i="Layers"></i>표시 레이어</h3><button class="icon" title="단면과 표시 설정" id="slice"><i i="SlidersHorizontal"></i></button></div>
+    <div id="layers"></div>
+  </section>
+  <section id="physical">
+    <div class="heading"><h3><i i="SlidersHorizontal"></i>물리 조건</h3><button class="icon" title="물리 조건 초기화" id="default"><i i="RotateCcw"></i></button></div>
+    <div id="sliders"></div>
+    <button class="textBtn" id="advanced"><i i="Settings2"></i>고급 설정<i i="ChevronRight"></i></button>
+  </section>
+  <section>
+    <div class="heading"><h3><i i="ChartPie"></i>세포 구성</h3><span class="mono" id="count"></span></div>
+    <div id="legend"></div>
+  </section>
+ </aside>
+ <article id="center">
+  <div id="stage">
+    <canvas id="volume" aria-label="회전하고 확대할 수 있는 가상 림프절. 세포를 선택하면 상세 정보가 표시됩니다."></canvas>
+    <div id="modes">
+      <button class="active" data-m="0"><i i="ScatterChart"></i>세포 유형</button><button data-m="1"><i i="Waves"></i>유체·농도</button><button data-m="2"><i i="Activity"></i>신호 활성</button><button data-m="3"><i i="Dna"></i>유전자 발현</button>
+    </div>
+    <div id="meta"><span class="live"></span><span id="modelTitle">사람 림프절</span><span id="modelDetail">가상 3D 모델</span></div>
+    <div id="fieldKey" hidden></div>
+    <div id="tools">
+      <button id="home" title="시점 초기화"><i i="Scan"></i></button><button id="plus" title="확대"><i i="Plus"></i></button><button id="minus" title="축소"><i i="Minus"></i></button><button id="full" title="넓게 보기"><i i="Maximize2"></i></button>
+    </div>
+    <div id="hint"><i i="Mouse"></i>드래그 회전<span>·</span>스크롤 확대<span>·</span>클릭 선택</div>
+    <div id="tip" hidden></div>
+    <button id="mobileL" class="mobile" title="설정"><i i="SlidersHorizontal"></i></button>
+    <button id="mobileR" class="mobile" title="세포 분석"><i i="ScanSearch"></i></button>
+  </div>
+  <div id="transport">
+    <div class="controls"><button id="restart" title="같은 시드로 재시작"><i i="RotateCcw"></i></button><button id="play" title="재생 또는 일시 정지 (Space)"><i i="Pause"></i></button><button id="step" title="2초 진행"><i i="StepForward"></i></button></div>
+    <div id="clock"><span>시뮬레이션 시간</span><b class="mono" id="time">00:00:00</b></div>
+    <div id="trace"><div>평균 ERK 활성<b class="mono" id="mean"></b></div><svg viewBox="0 0 220 24" preserveAspectRatio="none" id="meanLine"></svg></div>
+    <div class="select"><select id="speed" aria-label="재생 배속"><option value="1">1×</option><option value="4">4×</option><option value="10" selected>10×</option><option value="30">30×</option><option value="60">60×</option></select><i i="ChevronDown"></i></div>
+  </div>
+ </article>
+ <aside id="right">
+  <section id="summary">
+   <div class="heading"><h3><i i="ScanSearch"></i>세포 분석</h3><div class="arrows"><button class="icon" id="prev" title="이전 세포"><i i="ChevronLeft"></i></button><button id="next" class="icon" title="다음 세포"><i i="ChevronRight"></i></button></div></div>
+   <div class="cell"><canvas id="avatar" width="160" height="160"></canvas><div><h2 id="cellTitle"></h2><button id="find" title="세포 번호로 찾기"><span class="mono" id="id"></span><i i="Search"></i></button></div><button id="target" title="선택 세포 확대"><i i="LocateFixed"></i></button></div>
+   <div id="position" class="lines"></div>
+  </section>
+  <section>
+   <div class="heading"><h3><i i="Activity"></i>세포 내 신호</h3><button class="icon" id="sigInfo" title="신호 모델 및 구조"><i i="Info"></i></button></div>
+   <div id="signals"></div>
+   <button class="textBtn" id="protein"><i i="Network"></i>AlphaFold 구조 보기<i i="ChevronRight"></i></button>
+  </section>
+  <section id="genePanel">
+   <div class="heading"><h3><i i="Dna"></i>유전자 발현 추정</h3><span class="badge">MLP</span></div>
+   <div id="rna"></div>
+   <p class="note" id="note">주변 세포 조성 기반 · 구역 평균 log1p</p>
+   <button class="textBtn" id="allGene">전체 유전자 보기<i i="ChevronRight"></i></button>
+  </section>
+ </aside>
+</main>
+<div id="shade" hidden></div>
+<dialog id="dialog"><div class="dlgTop"><h2 id="dlgTitle"></h2><button class="icon" id="close" title="닫기"><i i="X"></i></button></div><div id="body"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<input type="file" id="file" accept=".json,.csv" hidden>
+<script>/*JS*/</script>
+<!-- NOTICES -->
+</body></html>

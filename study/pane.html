@@ -1,0 +1,92 @@
+<section id="factors" hidden>
+  <div class="title9">
+    <div><small>마우스 림프절　/　무항원　/　252 µm</small>
+      <h1>소포 경계와 시드 비교</h1>
+    </div>
+    <div class="actions9"><button id="example9">302 · 340분 보기</button><button id="results9">결과 CSV ↓</button><button class="primary" id="launch9">이 조건으로 3D 시작 ↗</button></div>
+  </div>
+  <p id="wait9" role="status">기록을 여는 중입니다.</p>
+  <div id="suite9" hidden>
+    <div class="recipe9">
+      <label>실험<select id="cohort9"><option value="native">원본 · 운동 교환</option><option value="fixed">시드 독립 교차</option><option value="test">기전 대조</option></select></label>
+      <label id="single9">원본 시드<select id="orig9"><option>301</option><option selected>302</option></select></label>
+      <label id="farm9" hidden>FRC<select id="F9"><option>301</option><option selected>302</option></select></label>
+      <label id="parm9" hidden>세포 배치<select id="P9"><option>301</option><option selected>302</option></select></label>
+      <label id="marm9">운동<select id="M9"><option>301</option><option selected>302</option></select></label>
+      <label id="test9" hidden>조건<select id="condition9"></select></label>
+      <div class="actions9 cut9"><button id="plane9" class="sel">XY 단면</button><button id="vol9">3D 회전</button></div><label>B세포 기준<select id="cut9"><option>65%</option><option selected>70%</option><option>75%</option></select></label>
+    </div>
+    <div class="maps9">
+      <article>
+        <h2><span class="dot9 all9"></span>전체 관측점<span class="count9" id="alln9"></span></h2>
+        <canvas id="canvas90" width="960" height="570" aria-label="기존 관측 범위로 본 조직"></canvas>
+        <div class="metric9" id="stats90"></div>
+      </article>
+      <article>
+        <h2><span class="dot9 in9"></span>실질 관측점<span class="count9" id="maskn9"></span></h2>
+        <canvas id="canvas91" width="960" height="570" aria-label="림프구가 들어갈 수 있는 실질에서 관측한 조직"></canvas>
+        <div class="metric9" id="stats91"></div>
+      </article>
+      <article class="inspect9">
+        <h2>선택 관측점 <span class="count9" id="where9"></span></h2>
+        <div id="read9"></div>
+        <div id="local9"></div>
+        <div id="frcview9" class="line9" hidden><label><input type="checkbox" id="frc9" checked/> FRC 연결망</label><button id="reset9">시점 복원</button></div>
+        <div class="z9" id="zcontrol9">
+          <label for="z9">절편 높이 <output id="zval9"></output></label>
+          <input id="z9" min="-60" max="60" step="12" type="range" value="36"/>
+        </div>
+        <div class="legend9">
+          <div><i></i> T 우세 <span></span> B 우세</div>
+          <p id="legend3d9" hidden>보라색 큰 점은 기준을 넘은 관측점입니다. 초록색은 FRC 연결망, 주황색은 FDC 유사 세포입니다.</p><p id="legend2d9">밝은 테두리는 기준을 넘은 지점입니다. B세포가 50개 미만이면 어둡게 표시합니다. 실질에서 제외한 곳은 오른쪽에 점으로 남깁니다.</p>
+        </div>
+        <button id="probe9">302의 340분 관측점 선택</button>
+      </article>
+    </div>
+    <div class="track9">
+      <div class="line9"><div><strong id="time9"></strong><span id="fine9"></span></div><div class="actions9"><button id="back9" title="이전 시점">‹</button><button id="forward9" title="다음 시점">›</button><button id="end9">6시간</button></div></div>
+      <input type="range" id="timebar9" min="0" step="1" aria-label="저장된 시점 선택"/>
+      <div class="labels9"><span>0분</span><span id="maxT9"></span></div>
+      <div class="line9 charthead9"><b>두 중심 사이의 B세포 비율</b><div><span class="dot9 all9"></span>전체　<span class="dot9 in9"></span>실질</div></div>
+      <svg id="chart9" viewBox="0 0 1040 137" role="img" aria-label="두 고밀도 중심을 잇는 경로에서 가장 낮은 B세포 비율의 최댓값"></svg>
+      <p>B세포 비율이 75% 이상인 두 큰 영역을 잇는 경로마다 최저 비율을 구해 그중 가장 높은 값을 표시했습니다. 가로 점선 이상이면 두 곳은 선택 기준에서 이어집니다. 두 중심을 정할 수 없는 구간은 비워 둡니다.</p>
+    </div>
+    <div class="note9" id="interpret9"></div>
+    <details class="method9" id="paired9" hidden>
+      <summary>한 변수씩 지도 비교　·　301과 302의 같은 위치 보기</summary>
+      <div class="pairChoice9">
+        <label>바꿀 변수<select id="pairFactor9"><option value="F">FRC 망</option><option value="P">세포 배치</option><option value="M">운동</option></select></label>
+        <label>범위<select id="pairView9"><option value="tissue">실질</option><option value="original">전체</option></select></label>
+        <label><input type="checkbox" id="abFrc9" checked>FRC 연결망</label>
+        <span id="hold9"></span>
+      </div>
+      <div class="pairGrid9">
+        <article><h3><b id="abtitle90"></b><span id="abstat90"></span></h3><canvas id="abmap90" width="960" height="570" aria-label="시드 301 비교 단면"></canvas><p id="abpoint90"></p></article>
+        <article><h3><b id="abtitle91"></b><span id="abstat91"></span></h3><canvas id="abmap91" width="960" height="570" aria-label="시드 302 비교 단면"></canvas><p id="abpoint91"></p></article>
+      </div>
+      <p id="abdiff9"></p>
+      <p>위에서 선택한 시간, 단면 높이와 B세포 기준을 공유합니다. 지도 위를 눌러 같은 지점의 반경 32 µm 안을 비교합니다. 연결망 그림에는 단면에서 위아래 12 µm 안의 기질세포와 그 사이 섬유만 그렸습니다. 판정은 조직 전체를 사용합니다.</p>
+    </details>
+    <details class="method9 audit9" id="auditDetails9">
+      <summary id="reason9">판정 근거</summary>
+      <div id="audit9"></div>
+      <p>밀집 영역을 크기순으로 정렬합니다. 내부는 영역 중심에서 80%의 관측점을 포함하는 구이며 최소 반경은 32 µm입니다. 주위와의 차이는 구 내부 B세포 비율에서 외곽 띠의 비율을 뺀 값입니다. 쌍을 추적할 때는 10분 간격으로 비교합니다.</p>
+    </details>
+    <div class="summary9">
+      <div>
+        <h2>6시간 시점의 연속 유지 시간</h2>
+        <p>행을 누르면 같은 궤적의 두 판정과 지도를 불러옵니다. 120분 이상인 값은 색으로 표시합니다.</p>
+      </div>
+      <select id="table9" aria-label="표의 실험 집합"><option value="fixed">시드 독립 교차</option><option value="native">원본 · 운동 교환</option><option value="test">기전 대조</option></select>
+    </div>
+    <div class="matrix9" id="matrix9"></div>
+    <details class="method9">
+      <summary>관측과 실험 설계 읽기</summary>
+      <p>각 지도는 종축 Y를 가로로 놓은 XY 관측면입니다. 각 칸은 세포 크기와 무관한 12 µm 간격의 관측점이며 반경 32 µm 구의 B/(B+T)를 표시합니다. 선택 지점의 반경 32 µm 안에 들어오는 모든 섬유와 기질세포를 셉니다. FDC 유사 세포는 FRC에 포함됩니다. 칸을 누르면 두 지도에 같은 위치가 표시됩니다. 영역 수와 유지 시간은 3차원 전체에서 계산합니다.</p>
+      <p>전체 관측점은 기존 피막 안 1,795곳입니다. 추가 분석에서는 모형상 림프구가 접근할 수 있는 실질의 1,269곳으로 중심을 제한했습니다. 둘 모두 같은 세포 좌표와 농도장을 사용합니다. 실질 조건은 결과를 본 뒤 추가한 민감도 검사입니다.</p>
+      <p>14점 이상이 연결된 밀집 영역에서 크기, 형상, 주변과의 대비를 확인하고 FDC 유사 세포가 있는 두 후보를 추적합니다. 10분마다 중첩률과 이동을 확인합니다. 합류, 분기, 후보 탈락 등으로 연속성이 끊어집니다. 0분은 첫 검출도 포함합니다.</p>
+      <p>원본에서는 두 시드의 세포 수, 반지름, 출입 난수가 다릅니다. 독립 교차는 세포 4,653개, FRC 123개, 연결 492개와 크기·출입 시드 301을 공유합니다. FRC 두 배치와 겹치는 비기질세포는 가까운 빈자리로 한 번 옮겼습니다. 기전 대조는 세포 배치와 운동을 301로 고정한 모형 내 실험입니다.</p>
+      <p>저장된 시간을 움직이면 기록만 바뀝니다. ‘이 조건으로 3D 시작’은 선택한 입력으로 0분부터 새 계산을 시작합니다. 판정 문턱은 이 화면의 분석에만 쓰입니다. 3D에서는 70%를 사용합니다.</p>
+    </details>
+  </div>
+</section>

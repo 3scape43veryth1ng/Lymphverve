@@ -1,0 +1,51 @@
+{
+  "cfg": {
+    "period": 10
+  },
+  "extension": {
+    "evidence": {
+      "example": [
+        "mouse LN",
+        null,
+        "Software test of an additional soluble species, no biological calibration"
+      ]
+    },
+    "signals": [
+      {
+        "id": "TestCue",
+        "mode": "soluble",
+        "D": 14,
+        "decay": 0.01,
+        "from": {
+          "FRC": 0.02
+        },
+        "matrix": [
+          0.001,
+          0.003,
+          2
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "TestCue/ExampleR",
+        "ligand": "TestCue",
+        "receptor": [
+          "ExampleR"
+        ],
+        "to": [
+          "T",
+          "B"
+        ],
+        "kd": 0.2,
+        "taxis": 0.035,
+        "effects": {
+          "ERK": 0.1,
+          "Reporter": 0.6
+        },
+        "source": "example",
+        "explore": true
+      }
+    ]
+  }
+}

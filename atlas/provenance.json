@@ -1,0 +1,89 @@
+{
+  "scRNA": {
+    "url": "https://raw.githubusercontent.com/diegommcc/SpatialDDLSdata/9e60e67ccb42da479d274b57d60563f5c8301447/data/MouseDLN.SCE.rda",
+    "sha256": "2ee90618363f57965908942badec86c5f8769cf4590e0fde6eb781c335ee7a76",
+    "subset": "MS=False and doublet_predictions=0",
+    "cells": 7235,
+    "batches": {
+      "batch2": 4600,
+      "batch3": 2635
+    }
+  },
+  "Visium": {
+    "url": "https://raw.githubusercontent.com/diegommcc/SpatialDDLSdata/9e60e67ccb42da479d274b57d60563f5c8301447/data/MouseDLN.ST.rda",
+    "sha256": "f41437afa01b5216fefcd2c68f96b687cb3f7a848eed153d333662b457f779ed",
+    "section": "PBS",
+    "n": 369,
+    "high": 93,
+    "rim": 90,
+    "pitch": 172.02616080119907,
+    "neighbors": 1030,
+    "lag_r": 0.9398226564981578,
+    "components": {
+      "0.65": [
+        82,
+        37,
+        6,
+        3,
+        1
+      ],
+      "0.7": [
+        32,
+        30,
+        22,
+        18,
+        6,
+        3
+      ],
+      "0.75": [
+        28,
+        25,
+        16,
+        16,
+        3,
+        2,
+        2,
+        1
+      ],
+      "0.8": [
+        23,
+        19,
+        15,
+        7,
+        4,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "0.85": [
+        15,
+        14,
+        7,
+        6,
+        6,
+        4,
+        3,
+        1
+      ]
+    },
+    "weights": {
+      "Ccl19": 0.5289913690993365,
+      "Ccl21a": 0.4710086309006634
+    }
+  },
+  "Xenium": {
+    "url": "https://raw.githubusercontent.com/rnabioco/antigen-exchange/99d011c2ab14ce24282083ee42f07ab529456a68/results/geo/xenium_metadata.tsv.gz",
+    "sha256": "8c90023e25f6c6166a5d1617c73437096018242f4eccd93ae323242ca7ffc732",
+    "sample": "section 1, A, 42 day",
+    "n": 88480
+  },
+  "Rodda": {
+    "accession": "GSE112903",
+    "source": [
+      "https://raw.githubusercontent.com/rnabioco/antigen-tracking/ecf998a923d455a1fcb25464415a3b78230885c8/ref/ref_lymphnodestromal.rda",
+      "e9a78f836408cae69d953f199af78f9c40ef10b1f7e85dd681b2f73ec6728ee4"
+    ]
+  }
+}

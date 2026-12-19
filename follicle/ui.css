@@ -1,0 +1,230 @@
+#quick {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0d242cf7;
+  color: #72efda;
+  border: 1px solid #235855;
+  white-space: nowrap;
+  font-size: 12px;
+  z-index: 1;
+  padding: 7px 13px;
+}
+#quick:hover {
+  background: #215353;
+}
+#tabs .study {
+  color: #6fddca;
+}
+#fieldKey:has(.fdckey) {
+  width: auto;
+  min-width: 155px;
+  line-height: 1.9;
+}
+#scanShow {
+  font-size: 11px;
+  padding: 5px;
+  margin-top: 6px;
+}
+#tissueStats .row:nth-child(2) span:last-child {
+  font-size: 11px;
+}
+#detail .heat {
+  display: inline-block;
+  text-align: center;
+  border-radius: 4px;
+  padding: 5px 6px;
+  color: #dfefef;
+}
+#detail h4 {
+  margin-top: 14px;
+}
+.tabScroll {
+  overflow: auto;
+  margin: 12px 0 16px;
+}
+.tabScroll > table {
+  white-space: nowrap;
+}
+.readouts,
+#views {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 13px 0;
+}
+.readouts div,
+#views div {
+  border: 1px solid #263649;
+  border-radius: 9px;
+  background: #101e2f;
+  color: #aec0d6;
+  font-size: 12px;
+  padding: 12px;
+}
+.readouts strong {
+  display: block;
+  color: #5ce6d3;
+  font: 19px var(--mono);
+  margin-top: 5px;
+}
+#views div {
+  position: relative;
+  background: radial-gradient(ellipse at center, #0f2032, #08121d);
+  padding: 0;
+}
+#views canvas {
+  width: 100%;
+  display: block;
+}
+#views span {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+}
+#rotateViews {
+  width: 112px;
+}
+#auditBody {
+  margin-bottom: 10px;
+}
+#body select {
+  max-width: 100%;
+}
+#modes button {
+  padding: 0 8px;
+}
+@media (max-width: 1370px) {
+  #modes svg {
+    display: none;
+  }
+}
+@media (max-width: 1170px) {
+  #modes button {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 1040px) {
+  nav {
+    gap: 9px;
+  }
+  #modes button {
+    padding: 0 4px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .readouts {
+    gap: 4px;
+  }
+  .readouts div {
+    font-size: 10px;
+    padding: 6px;
+  }
+  .readouts strong {
+    font-size: 13px;
+  }
+  #views {
+    gap: 3px;
+  }
+  #views span {
+    top: 2px;
+    left: 4px;
+    font-size: 9px;
+  }
+  #tabs {
+    gap: 3px;
+  }
+  #tabs button {
+    font-size: 12px;
+  }
+  #tabs .study svg {
+    display: none;
+  }
+  #quick {
+    bottom: 40px;
+  }
+  #modes button {
+    font-size: 11px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 550px) {
+  #tabs svg {
+    display: none;
+  }
+  #tabs button {
+    padding: 0 4px;
+  }
+  #modes {
+    width: 315px;
+  }
+  #quick {
+    font-size: 11px;
+  }
+  #fieldKey:has(.fdckey) {
+    font-size: 10px;
+    min-width: 130px;
+    top: 140px;
+    padding: 4px 8px;
+  }
+}
+#wherePlot {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.18fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  background: #091622;
+  border: 1px solid #293a4a;
+  border-radius: 10px;
+}
+#wherePlot svg {
+  display: block;
+  width: 100%;
+  max-height: 232px;
+}
+.radial {
+  padding: 10px 24px 10px 0;
+  font: 11px var(--mono);
+  color: #9bb4c7;
+}
+.radial > div:not(:last-child) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 11px;
+}
+.radial b {
+  position: relative;
+  background: #294152;
+  height: 1px;
+  display: block;
+  flex: 1;
+}
+.radial em {
+  position: absolute;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  top: -5px;
+  margin-left: -5px;
+  box-shadow: 0 0 0 1px #0b1723;
+}
+@media (max-width: 570px) {
+  #wherePlot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .radial {
+    grid-column: 1/-1;
+    padding: 8px 27px;
+  }
+  .dlgTabs {
+    gap: 5px;
+  }
+  .dlgTabs button {
+    padding: 7px 9px;
+  }
+}

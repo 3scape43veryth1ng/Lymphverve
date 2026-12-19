@@ -1,0 +1,72 @@
+{
+  "sha256": "a59ff058feeb9874100004a43e6d1d4e7e3839b6617310cb5a0ae4afb2ab4fe4",
+  "file": "s41590-022-01272-5.pdf",
+  "panel": "Fig 2b, Day 0 DAPI",
+  "scaleBarPt": 6.375,
+  "umPerPixel": 0.9366514456218185,
+  "rows": [
+    {
+      "sigma": 1.0,
+      "radius": 1,
+      "n": 231,
+      "areaDensity": 26330.309520978513,
+      "nearest": 4.188832607267668
+    },
+    {
+      "sigma": 1.0,
+      "radius": 2,
+      "n": 188,
+      "areaDensity": 21428.9964932639,
+      "nearest": 4.683257228109092
+    },
+    {
+      "sigma": 1.0,
+      "radius": 3,
+      "n": 142,
+      "areaDensity": 16185.731393848266,
+      "nearest": 5.298500710458965
+    },
+    {
+      "sigma": 1.2,
+      "radius": 1,
+      "n": 204,
+      "areaDensity": 23252.740875669337,
+      "nearest": 4.683257228109092
+    },
+    {
+      "sigma": 1.2,
+      "radius": 2,
+      "n": 164,
+      "areaDensity": 18693.379919655745,
+      "nearest": 4.776003998660543
+    },
+    {
+      "sigma": 1.2,
+      "radius": 3,
+      "n": 123,
+      "areaDensity": 14020.034939741807,
+      "nearest": 5.923903883708588
+    },
+    {
+      "sigma": 1.4,
+      "radius": 1,
+      "n": 164,
+      "areaDensity": 18693.379919655745,
+      "nearest": 4.683257228109092
+    },
+    {
+      "sigma": 1.4,
+      "radius": 2,
+      "n": 142,
+      "areaDensity": 16185.731393848266,
+      "nearest": 5.044022401514274
+    },
+    {
+      "sigma": 1.4,
+      "radius": 3,
+      "n": 108,
+      "areaDensity": 12310.274581236708,
+      "nearest": 5.997495573487582
+    }
+  ]
+}

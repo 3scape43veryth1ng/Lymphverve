@@ -1,0 +1,21 @@
+# Third-party materials
+
+Lymphverve was created by Hyeonjun Jeon (KAIST).
+
+The project license applies to original code and documentation. The credits and licenses below apply separately to the external materials. An open repository does not change the terms for data obtained elsewhere. Check upstream terms before distributing a bundle with additional inputs.
+
+## Distributed references
+
+- **SpatialDDLSdata 0.1.0** by Diego Mañanes, Carlos Torroja and Fatima Sanchez-Cabo. The [pinned package](https://github.com/diegommcc/SpatialDDLSdata/tree/9e60e67ccb42da479d274b57d60563f5c8301447) declares GPL-3. [License text](licenses/SpatialDDLSdata-GPL-3.txt). The processed GSE173778 examples are independent data files under those terms. In 2026 Lymphverve selected control singlets, the PBS section and selected genes, and computed cell type statistics. The editable tables are in `atlas/examples/sc_mouse.csv` and `visium_pbs.csv`. Source URLs and checksums are in `atlas/provenance.json`. Use `atlas/references.py`, `v10/reference.py` and `organ/references.py` to inspect the transformations. RNA summaries in the priors, stromal references and kinase tables are derived data.
+- **Rodda et al., GSE112903**. Nine stromal profiles exported from the RNA Bioscience Initiative [antigen-tracking reference](https://github.com/rnabioco/antigen-tracking/tree/ecf998a923d455a1fcb25464415a3b78230885c8/ref). The example is a reduced, reformatted expression table. See [MIT notice](licenses/Rodda-MIT.txt).
+- **prokvis2 authors**. Mouse kinase identifiers and classification, filtered and joined to RNA summaries. Pinned revision `78dca01324353f3ea59f1654bf8b473c8e82c182` in [prokvis2](https://github.com/yasche/prokvis2). See [MIT notice](organ/KINOME-LICENSE.md). The accession list is an inventory and does not imply complete structures.
+- **AlphaFold Protein Structure Database**, Google DeepMind and EMBL-EBI. Models supplied under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [AlphaFold DB](https://alphafold.ebi.ac.uk/) and [Varadi et al.](https://doi.org/10.1093/nar/gkad1011). Coordinate extraction by Lymphverve retains Cα positions, amino acids and confidence for the mouse viewer. Models are predictions and were simplified. `organ/models.csv` records identifiers, source URLs and checksums, including the public peptide_fragments mirror. `data/af.json` contains separate prototype structures, identified in `data/sources.json`. No endorsement is implied.
+- **Prototype spatial summaries**. The original human reference uses published tables from Aida Khaleghi, qkrvlfg123 and Qasim Hussain, with source links and checksums in `data/sources.json` and notices in [NOTICE.txt](NOTICE.txt). The original histology image is excluded from the public source set.
+- **Lucide, Inter and IBM Plex Mono**. See [NOTICE.txt](NOTICE.txt) for the icon and font license texts. npm build tools and dependencies retain their upstream terms, recorded in `package-lock.json`.
+
+## Inputs retrieved or supplied separately
+
+- [CellChatDB.mouse](https://github.com/jinworks/CellChat), [LIANA 2.1.2](https://pypi.org/project/liana/2.1.2/), the included OmniPath mouse consensus resource, and [sigora](https://github.com/cran/sigora) mouse Reactome pathway annotations have distinct upstream terms. The scripts pin resources and generate a local review table. No raw database or compiled candidate catalog is shipped in the Git repository. Review source-specific rights before redistribution or commercial use.
+- [Sheridan et al. Xenium data](https://github.com/rnabioco/antigen-exchange) and earlier packing studies inform aggregate model checks. The per-cell Xenium file is omitted. Observations after immunization are comparison data only.
+- The experimental AlphaFold Kinome score table is optional and must be obtained separately from its provider. RNA, predicted coordinates and predicted site scores are different data products.
+- OpenMM, numerical Python packages and optional browser test dependencies are installed separately. See `v10/requirements.txt` and the respective project licenses. No third-party paper PDFs, user-supplied datasets, trained models or unpublished simulation archives are distributed in this source release.

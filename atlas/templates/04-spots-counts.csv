@@ -1,0 +1,6 @@
+id,sample,pxl_col_in_fullres,pxl_row_in_fullres,total,Cd79a,Ms4a1,Cd3d,Trac
+s01,synthetic,100,100,8500,40,17,6,3
+s02,synthetic,200,100,9600,22,10,15,13
+s03,synthetic,300,100,8000,3,0,55,45
+s04,synthetic,150,186.6,9000,19,11,15,20
+s05,synthetic,250,186.6,7400,6,5,19,14

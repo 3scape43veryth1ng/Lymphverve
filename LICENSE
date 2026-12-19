@@ -1,0 +1,59 @@
+Lymphverve Attribution License 1.0
+
+Copyright (c) 2026 Hyeonjun Jeon
+Lymphverve was created by Hyeonjun Jeon (KAIST).
+
+1. Permission
+
+You may use, study, copy, modify, combine, publish, distribute, sublicense,
+host and sell the original Lymphverve software and documentation, and your
+adaptations, for any purpose, including commercial use, without charge or
+a requirement to disclose your source code. This permission is subject to
+the following attribution conditions.
+
+2. Required credit
+
+Use the following credit, in legible form and without removing or replacing
+the creator's name or affiliation.
+
+    Lymphverve was created by Hyeonjun Jeon (KAIST).
+
+a. For every use, retain the credit and this license in your copy of the
+   software or in the accompanying documentation. For private work without
+   a distributed copy, retain the credit in the software or internal
+   project records. Private work need not be made public.
+
+b. Include the credit, copyright notice and this license with distributed
+   source code, binaries, substantial portions and derivatives. Preserve
+   this obligation in any sublicense. Identify modifications and their
+   authors separately from the original creator.
+
+c. For an application or hosted service using Lymphverve, display the
+   credit prominently in the interface, an easily accessible About or
+   Credits view, or, for a noninteractive service, its documentation.
+
+d. When sharing or publishing results produced using Lymphverve or a
+   derivative, including articles, preprints, presentations, reports,
+   visualizations, datasets and standalone figures, include the credit
+   in the work or an accompanying caption, methods section,
+   acknowledgments, citation or metadata. A single credit is enough for
+   a work distributed as one unit. Include it again when distributing a
+   component separately. This condition does not transfer ownership of
+   results or input data to the software creator.
+
+3. Scope
+
+The affiliation identifies the original creator. This license grants no
+right to imply endorsement by the creator or KAIST or to use institutional
+logos. Third-party software, fonts, models, datasets and other materials
+remain under their respective terms. See THIRD_PARTY.md and NOTICE.txt.
+Nothing here limits rights that apply without permission under applicable
+law.
+
+4. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHORS
+AND COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM USE OF OR DEALINGS IN THE SOFTWARE.

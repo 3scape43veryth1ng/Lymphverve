@@ -1,0 +1,38 @@
+{
+  "cells.csv": {
+    "url": "https://raw.githubusercontent.com/AidaKhaleghi/lymph-node-spatial/54a2c685d3de177bad255ef51dcce2ae5312be9e/results/04_cell_abundance_q05.csv",
+    "sha256": "59ae507c407b5623a767f13f8414456b48be4e31534967fbd08961ad98b145d5"
+  },
+  "labels.csv": {
+    "url": "https://raw.githubusercontent.com/qkrvlfg123/visium-lymph-node-spatial/bfec1868086b5a399095f22f5a17d24798263ef9/results/cluster_labels.csv",
+    "sha256": "540e7defedbdaa9a370026a6ef6a46fb3d7c1f966ea491aca6363e384903a997"
+  },
+  "genes.csv": {
+    "url": "https://raw.githubusercontent.com/qkrvlfg123/visium-lymph-node-spatial/bfec1868086b5a399095f22f5a17d24798263ef9/results/known_marker_means.csv",
+    "sha256": "d3638f245a8922f9b2f1f8194e61c86e77276bc5cf45183330de3ad578ccea7b"
+  },
+  "lymph.csv": {
+    "url": "https://raw.githubusercontent.com/Qasim-Hussain-Code/Spatial_Transcriptomics_Atlas/d7078a21cad848af5b15620d2f421b51a696d98f/data/Human_Lymph_Node/spatial/tissue_positions_list.csv",
+    "sha256": "32e0c92dc99f25f66e7512f7078b28ba2988198ea4d1d2a1c4f58ca429cde334"
+  },
+  "he.png": {
+    "url": "https://raw.githubusercontent.com/Qasim-Hussain-Code/Spatial_Transcriptomics_Atlas/d7078a21cad848af5b15620d2f421b51a696d98f/data/Human_Lymph_Node/spatial/tissue_lowres_image.png",
+    "sha256": "865a53d96a897b1144b58277a9b08d83375eea38182be9f03b9d31e02b6eda93"
+  },
+  "scale.json": {
+    "url": "https://raw.githubusercontent.com/Qasim-Hussain-Code/Spatial_Transcriptomics_Atlas/d7078a21cad848af5b15620d2f421b51a696d98f/data/Human_Lymph_Node/spatial/scalefactors_json.json",
+    "sha256": "616cf555325b5fa5a5a0a7b31c86cad56dde48987875949caae71022531ec159"
+  },
+  "P28482.cif": {
+    "url": "https://raw.githubusercontent.com/thompgt/alphafold-explorer/f4080714c1ed525cc8a58c6d980b467277d0523d/data/structures/AF-P28482-F1.cif",
+    "sha256": "0e5d9f586dc2f0c24a9e13b2bff016bf55b5a09634d3669df025aba8e7643105"
+  },
+  "P31749.cif": {
+    "url": "https://raw.githubusercontent.com/thompgt/alphafold-explorer/f4080714c1ed525cc8a58c6d980b467277d0523d/data/structures/AF-P31749-F1.cif",
+    "sha256": "871f70703ab1fe973dab600109d7c4ca42b86d23d4f42c4026126619e6ad5377"
+  },
+  "P06239.cif": {
+    "url": "https://raw.githubusercontent.com/thompgt/alphafold-explorer/f4080714c1ed525cc8a58c6d980b467277d0523d/data/structures/AF-P06239-F1.cif",
+    "sha256": "8c887941850fe85264e1c6f0172c7d498f84542908f345adaae5cf7e9835e1fb"
+  }
+}

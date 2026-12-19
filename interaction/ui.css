@@ -1,0 +1,150 @@
+.circuit {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #0a1523;
+  border-radius: 12px;
+  padding: 15px 20px;
+  text-align: center;
+}
+.circuit > div {
+  background: #241f3a;
+  padding: 12px 5px;
+  border: 1px solid #68548c;
+  color: #c9b0ff;
+  border-radius: 9px;
+}
+.circuit > div:last-child {
+  background: #0d292c;
+  color: #69ebd9;
+  border-color: #326a69;
+}
+.circuit b {
+  display: block;
+  font-size: 14px;
+}
+.circuit span,
+.circuit section {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #afc4d9;
+}
+#labBody .jump {
+  width: auto;
+  padding: 2px 0;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #77e6d3;
+}
+#labBody h4 {
+  margin: 16px 0 8px;
+}
+#labBody th,
+#labBody td {
+  padding: 7px 9px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#labBody tr:nth-child(2) {
+  background: #122935;
+}
+#pairBtn {
+  font-size: 11px;
+  padding: 6px 2px;
+}
+#jumpPair {
+  font-size: 11px;
+  padding: 4px;
+}
+#cellTitle {
+  font-size: 15px;
+}
+#modes svg {
+  display: none;
+}
+#modes button {
+  font-size: 12px;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+#quick {
+  padding: 7px 13px;
+}
+#fieldKey:has(.fdckey) {
+  min-width: 148px;
+  font-size: 12px;
+}
+#labBody details p b {
+  color: #90ece2;
+}
+@media (max-width: 1330px) {
+  #modes button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 1150px) {
+  #modes button {
+    padding: 0 4px;
+    font-size: 10px;
+  }
+  #modes {
+    max-width: 96%;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+  }
+  #fieldKey {
+    top: 106px;
+  }
+}
+@media (max-width: 900px) {
+  #modes {
+    max-width: 96%;
+    width: max-content;
+  }
+  #modes button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 620px) {
+  #modes {
+    max-width: 94%;
+    width: 344px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #modes button {
+    padding: 0 3px;
+    font-size: 11px;
+    justify-content: center;
+  }
+  #fieldKey:has(.fdckey) {
+    top: 134px;
+    min-width: auto;
+    font-size: 10px;
+    line-height: 1.65;
+  }
+  .circuit {
+    padding: 10px;
+    gap: 5px;
+  }
+  .circuit > div {
+    padding: 6px 2px;
+  }
+  .circuit b {
+    font-size: 11px;
+  }
+  .circuit span,
+  .circuit section {
+    font-size: 10px;
+  }
+  #tabs button {
+    font-size: 11px;
+  }
+  #quick {
+    bottom: 39px;
+  }
+}

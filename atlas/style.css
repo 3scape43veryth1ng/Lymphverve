@@ -1,0 +1,773 @@
+:root {
+  color-scheme: dark;
+}
+:root body {
+  background: #0a121c;
+  --bg: #111e2c;
+  --edge: #263849;
+  --mut: #9eafc1;
+  --teal: #66e3c8;
+}
+svg.lucide {
+  vertical-align: middle;
+  flex: none;
+}
+:is(#slice, #sources, dialog) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+:is(#slice, #sources, dialog) h1 {
+  letter-spacing: -1.1px;
+  font-size: clamp(24px, 2.1vw, 31px);
+}
+:is(#slice, #sources, dialog) h3 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+:is(#slice, #sources, dialog) h2 {
+  font-size: 16px;
+  line-height: 1.45;
+}
+:is(#slice, #sources, dialog) p {
+  font-size: 13px;
+  line-height: 1.68;
+}
+.ahead,
+.ribbon,
+.srow,
+.act,
+.mapTop,
+.caption,
+.factors,
+.key7,
+.mapFoot,
+.tinyline,
+.under,
+.gradient7,
+.modeBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ahead,
+.caption,
+.mapTop,
+.mapFoot,
+.tinyline,
+.under {
+  justify-content: space-between;
+}
+.ahead {
+  margin: 0 0 18px;
+}
+.act {
+  gap: 7px;
+}
+.ahead .act button,
+#run7 {
+  min-height: 38px;
+  padding-inline: 15px;
+}
+
+.ribbon,
+.card,
+#sTimeline,
+.readme {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.ribbon {
+  gap: clamp(12px, 1.55vw, 23px);
+  padding: 13px 17px;
+  margin-bottom: 16px;
+}
+.ribbon > label,
+.ribbon > .modeBox label,
+.ribbon > div:not(.modeBox) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+.ribbon label,
+.ribbon .field,
+#sources label,
+dialog label {
+  color: #adbed1;
+  font-size: 12px;
+}
+.ribbon label[for='sDepth'] {
+  justify-content: space-between;
+}
+.ribbon .depthBox {
+  min-width: 145px;
+  flex: 1;
+  max-width: 310px;
+}
+.ribbon .depthBox input {
+  min-height: 32px;
+}
+#depthLabel,
+#blendVal {
+  color: var(--teal);
+  font: 12px Plex;
+}
+.switch,
+.withUnit {
+  background: #0b1622;
+  border: 1px solid #2b4054;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  min-height: 34px;
+}
+#slice .switch button {
+  background: transparent;
+  color: var(--mut);
+  padding: 2px 11px;
+  border-color: transparent;
+  min-height: 27px;
+  font: 12px Plex;
+  border-radius: 5px;
+  min-width: 34px;
+}
+#slice .switch button.on {
+  background: #1c4748;
+  color: #72eed1;
+}
+.withUnit {
+  font-family: Plex;
+  color: var(--mut);
+  padding-right: 9px;
+  gap: 4px;
+}
+.withUnit input[type='number'] {
+  padding: 1px 0 1px 7px;
+  width: 55px;
+  min-height: 25px;
+  color: #fff;
+  border: none;
+  background: none;
+  font: 13px Plex;
+}
+.withUnit #targetPitch {
+  width: 76px;
+}
+:is(.modeBox, #sources, #loader7) select,
+#loader7 input[type='text'],
+#loader7 textarea {
+  font-size: 13px;
+  color: #e0ecf7;
+  background: #0c1724;
+}
+.modeBox {
+  margin-left: auto;
+}
+.modeBox select {
+  max-width: 170px;
+}
+#resetSlice {
+  align-self: flex-end;
+  padding-inline: 9px;
+}
+.duo,
+.collection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.duo > *,
+.collection > * {
+  min-width: 0;
+}
+.mapBox {
+  min-width: 0;
+  border-color: #2a3e51;
+}
+.mapTop {
+  padding: 14px 18px;
+  min-height: 72px;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.mapTop h2 {
+  font-weight: 600;
+  max-width: 23ch;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mapTop > div {
+  min-width: 0;
+}
+.mapTop select {
+  width: 39%;
+  max-width: 220px;
+  font-size: 12px;
+  color: #c5d5e6;
+  cursor: pointer;
+  padding-left: 10px;
+}
+.tag7 {
+  display: block;
+  font: 10.5px Plex;
+  color: #65cfc1;
+  letter-spacing: 1.1px;
+  margin-bottom: 3px;
+}
+.mapBox + .mapBox .tag7 {
+  color: #cbb4ff;
+}
+.mapBody {
+  background-color: #0a1420;
+  background-image: radial-gradient(#1e3042 0.8px, transparent 0.9px);
+  background-size: 18px 18px;
+  position: relative;
+  border-block: 1px solid #243548;
+}
+.sPlot {
+  display: block;
+  width: 100%;
+  height: clamp(310px, 40vh, 485px);
+  cursor: crosshair;
+  touch-action: none;
+}
+.sPlot:active {
+  cursor: grabbing;
+}
+.zooms {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  right: 11px;
+  top: 11px;
+  gap: 4px;
+}
+#slice .zooms button {
+  min-height: 28px;
+  width: 29px;
+  padding: 0;
+  background: #122132db;
+  color: #c1d4e4;
+}
+#slice .zooms button:hover {
+  background: #255163;
+}
+#mini {
+  position: absolute;
+  width: 110px;
+  height: 88px;
+  left: 8px;
+  top: 7px;
+  background: #0a1724af;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.pin {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  color: var(--teal);
+  background: #112231;
+  padding: 5px;
+  border-radius: 5px;
+}
+.mapFoot {
+  font-size: 12px;
+  color: #aabed2;
+  padding: 11px 18px;
+  line-height: 1.5;
+}
+.mapFoot b {
+  font: 14px Plex;
+  color: #ecf6ff;
+}
+.under,
+.tinyline {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--mut);
+}
+.under {
+  margin: 14px 3px;
+}
+.key7 {
+  font-size: 12px;
+  gap: 6px 15px;
+  color: #c1d0e1;
+}
+.key7 span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.key7 i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.key7 b {
+  color: #f2f7ff;
+  font-weight: 550;
+}
+.gradient7 b {
+  font:
+    12px Inter,
+    sans-serif;
+}
+.gradient7 span {
+  width: 180px;
+  height: 8px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #1e395f, #33b3bf, #ffd971);
+}
+.gradient7 .bt7 {
+  background: linear-gradient(to right, #38dcbe, #3e567b, #bd89ff);
+}
+#sTimeline {
+  padding: 12px 17px;
+}
+#sTime {
+  color: var(--teal);
+  font: 18px Plex;
+}
+#sTimeSlider {
+  min-width: 90px;
+  flex: 1;
+}
+#sPlay {
+  width: 35px;
+  border: 0;
+  background: var(--teal);
+  color: #082627;
+  font-size: 16px;
+}
+#s3d {
+  margin-left: 15px;
+}
+#targetUnit {
+  white-space: nowrap;
+}
+.srow button.flat,
+button.flat {
+  background: none;
+  color: #c8d7e6;
+  border-color: transparent;
+  padding: 4px;
+}
+#s3d:hover,
+.flat:hover {
+  color: var(--teal);
+}
+.tinyline {
+  margin: 7px 0 0;
+}
+#notice7 {
+  margin: 12px 2px;
+  color: #b0c1d2;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.card {
+  padding: 18px 19px;
+}
+.inspect .coord {
+  font: 12px Plex;
+  color: var(--mut);
+  padding-right: 12px;
+}
+.stack7 {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 14px 0 10px;
+}
+.inspect > p:first-of-type {
+  margin-top: 9px;
+}
+#slice .inspect p {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.readme {
+  margin-top: 16px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #c1d4e3;
+}
+summary {
+  cursor: pointer;
+}
+.readme p {
+  margin-top: 8px;
+}
+.collection {
+  grid-template-columns: minmax(315px, 0.83fr) minmax(0, 1.17fr);
+}
+.dataList p,
+#mapInfo,
+#library,
+.runConfig .caption p {
+  margin: 5px 0;
+}
+#library {
+  max-height: 355px;
+  overflow: auto;
+  margin-block: 11px 15px;
+  display: grid;
+  gap: 6px;
+}
+.sourceRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #0d1926;
+  padding: 7px 12px;
+}
+.sourceRow.picked {
+  background: #133037;
+  border-color: #386665;
+}
+#sources .sourceRow button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: #e4edf6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1;
+}
+.sourceRow button strong,
+.sourceRow button span {
+  display: block;
+}
+.sourceRow button span {
+  color: var(--mut);
+  font-size: 11.5px;
+  margin-top: 3px;
+}
+#sources .sourceRow button:hover {
+  color: var(--teal);
+}
+#sources .scroll {
+  max-height: 325px;
+  overflow: auto;
+}
+#sources th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: #cce2f3;
+}
+#sources td {
+  padding: 8px 13px;
+  font-size: 12px;
+}
+#sources td select {
+  min-height: 28px;
+  max-width: 176px;
+  padding: 4px;
+  font-size: 12px;
+}
+#mapInfo {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+#mapInfo strong {
+  font-size: 13px;
+}
+#mapInfo p,
+.hint7 {
+  font-size: 12px;
+}
+.hint7 {
+  padding: 12px;
+}
+#dropSource:enabled {
+  color: #ffae98;
+}
+.runConfig {
+  margin-top: 16px;
+}
+.factors {
+  margin-top: 14px;
+  gap: 12px 22px;
+}
+.factors input[type='checkbox'],
+.sourceRow input[type='checkbox'] {
+  width: 15px;
+}
+.grow {
+  margin-left: auto;
+}
+.grow output {
+  min-width: 42px;
+}
+#jobInfo,
+#reader7 {
+  margin-top: 11px;
+  font-size: 12px;
+  color: var(--teal);
+  line-height: 1.65;
+}
+dialog {
+  color: #eaf4ff;
+  border: 1px solid #3a5368;
+  border-radius: 16px;
+  background: #101e2e;
+  max-height: 92dvh;
+  max-width: 94vw;
+  width: 680px;
+  box-shadow: 0 14px 65px #0008;
+  padding: 22px;
+}
+dialog::backdrop {
+  background: #030a11b5;
+  backdrop-filter: blur(4px);
+}
+#drop7 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  border: 1px dashed #4f8d92;
+  background: #0f2a32;
+  color: #a9f3e1;
+  border-radius: 10px;
+  padding: 21px 14px;
+  margin-top: 17px;
+}
+#drop7 span {
+  font: 11px Plex;
+  color: #92bbc0;
+}
+#loader7 .caption:last-child {
+  margin-top: 20px;
+}
+.dgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.dgrid label,
+.geneList {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+#loader7 textarea {
+  width: 100%;
+  border: 1px solid #2e4559;
+  border-radius: 8px;
+  padding: 8px;
+  resize: vertical;
+}
+#toast7 {
+  padding: 12px 16px;
+  max-width: min(93vw, 700px);
+  border: 1px solid #4a7e7b;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  color: #beffed;
+  background: #183c44;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 8px 28px #030c13c0;
+}
+.problem {
+  color: #ffb49f !important;
+}
+#outOptions h3 {
+  margin: 18px 0 10px;
+}
+#outOptions button {
+  margin: 0 7px 8px 0;
+}
+#outOptions hr {
+  border: 0;
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 1130px) {
+  #mini {
+    width: 72px;
+    height: 58px;
+  }
+  .mapTop {
+    padding-inline: 12px;
+  }
+  .ribbon {
+    gap: 12px;
+  }
+  .duo {
+    gap: 12px;
+  }
+  .mapTop h2 {
+    max-width: 19ch;
+  }
+  .ribbon .depthBox {
+    max-width: 230px;
+  }
+  .sPlot {
+    height: clamp(295px, 34vh, 372px);
+  }
+  .bar {
+    gap: 4px;
+  }
+  .bar nav {
+    gap: 2px;
+  }
+}
+@media (max-width: 960px) {
+  .bar > small {
+    display: none;
+  }
+  .collection {
+    grid-template-columns: 1fr;
+  }
+  .mapTop select {
+    width: 42%;
+  }
+  .mapTop h2 {
+    font-size: 14px !important;
+  }
+  .modeBox {
+    margin-left: 0;
+  }
+  #mini {
+    height: 45px;
+    width: 55px;
+  }
+  .mapFoot {
+    padding-inline: 10px;
+  }
+  .grow {
+    margin: 0;
+  }
+}
+@media (max-width: 785px) {
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  .dgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sPlot {
+    height: 320px;
+  }
+  .srow {
+    gap: 5px;
+  }
+  #s3d {
+    margin: 0;
+  }
+  .ribbon .depthBox {
+    min-width: 135px;
+  }
+  .mapTop h2 {
+    max-width: 38vw;
+  }
+  .bar nav {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    flex-basis: 100%;
+    padding-top: 4px;
+  }
+  .bar button {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .ribbon {
+    padding: 11px 13px;
+  }
+  .mapTop {
+    padding-block: 10px;
+    min-height: 60px;
+  }
+  .act {
+    gap: 6px;
+  }
+  .ribbon .depthBox {
+    max-width: none;
+  }
+  .mapFoot {
+    gap: 6px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .ribbon #resetSlice {
+    margin-left: auto;
+  }
+  .srow .flat {
+    min-width: 23px;
+  }
+  #sTimeline {
+    padding: 10px 12px;
+  }
+  .srow #s3d {
+    font-size: 12px;
+  }
+  #sTimeSlider {
+    min-width: 80px;
+  }
+  .zooms {
+    top: 6px;
+    right: 6px;
+  }
+  .under {
+    gap: 4px;
+  }
+  .mapBody {
+    overflow: hidden;
+  }
+  .sPlot {
+    height: clamp(245px, 67vw, 325px);
+  }
+}
+
+.mapFoot,
+.caption,
+.key7,
+.tinyline {
+  overflow-wrap: anywhere;
+}
+#nativeTool,
+#geneTool {
+  min-width: 0;
+}
+.modeBox {
+  max-width: 100%;
+}
+.mapTop h2 {
+  max-width: 100%;
+}
+#fields7 select {
+  min-width: 0;
+  width: 100%;
+}

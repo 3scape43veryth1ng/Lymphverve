@@ -1,0 +1,10 @@
+id,sample,cell_type,x_um,y_um
+c1,example,B cells,5,2
+c2,example,T cells,8,2
+c3,example,Fibroblasts,15,9
+c4,example,B cells,17,0
+c5,example,T cells,21,2
+c6,example,T cells,9,16
+c1,replicate,Naive B cells,2,2
+c2,replicate,CD4 T cells,9,9
+c3,replicate,CD8 T cells,18,3

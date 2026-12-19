@@ -1,0 +1,150 @@
+<section id="organ">
+  <aside class="o8 left8">
+    <div>
+      <h2>
+        <i data-icon="layers"></i>Layers
+        <button class="q8" id="defaults8" title="Reset layers"><i data-icon="reset"></i></button>
+      </h2>
+      <div id="layers8"></div>
+      <label class="split8" for="cut8">Cutaway<output id="cutTxt">0%</output></label>
+      <input
+        type="range"
+        id="cut8"
+        min="-0.8"
+        max="1"
+        step=".01"
+        value="1"
+        aria-label="Cutaway depth"
+      />
+    </div>
+    <div>
+      <h2>
+        <i data-icon="sliders"></i>Physical conditions
+        <button id="zero8" class="q8" title="Reset conditions"><i data-icon="reset"></i></button>
+      </h2>
+      <div id="controls8"></div>
+      <details>
+        <summary>More parameters</summary>
+        <div id="more8"></div>
+      </details>
+    </div>
+    <div>
+      <h2><i data-icon="hex"></i>Cell composition <output id="tot8"></output></h2>
+      <div id="counts8"></div>
+      <p id="mass8"></p>
+    </div>
+  </aside>
+  <div class="board8">
+    <div class="window8" id="window8">
+      <canvas id="canvas8" aria-label="3D mouse lymph node model"></canvas>
+      <div id="modes8">
+        <button data-paint="cell" class="sel">Cell type</button>
+        <button data-paint="anatomy">Anatomy</button><button data-paint="flow">Flow speed</button
+        ><button data-paint="cx">CXCL13</button><button data-paint="stress">FRC tension</button
+        ><button data-paint="erk">ERK</button>
+      </div>
+      <div class="cap8">
+        <strong><span class="lamp8"></span> Mouse lymph node</strong> <span id="size8">Building tissue</span>
+        <div id="scale8" hidden><span>Low</span><b></b><span id="max8">High</span></div>
+      </div>
+      <div id="zoom8">
+        <button title="Reset camera" id="home8"><i data-icon="reset"></i></button>
+        <button title="Zoom in" id="magnify8"><i data-icon="plus"></i></button>
+        <button title="Zoom out" id="shrink8"><i data-icon="minus"></i></button>
+        <button title="Expand" id="wide8"><i data-icon="fit"></i></button>
+      </div>
+      <span class="hint8">Drag to rotate · Scroll to zoom · Click to select</span>
+      <div id="busy8" role="status">Computing tissue and flow</div>
+    </div>
+    <div class="play8">
+      <button title="Restart with current settings" id="restart8" class="q8"><i data-icon="reset"></i></button>
+      <button id="go8" class="primary" aria-label="Play or pause">▶</button>
+      <button title="Advance one step" id="step8" class="q8">▷│</button>
+      <div class="tm8">Model time<strong id="clock8">00:00:00</strong></div>
+      <div id="mean8">
+        Mean ERK　<output id="avg8"></output><canvas height="28" id="eChart8"></canvas>
+      </div>
+      <select id="rate8" aria-label="Playback rate">
+        <option value="2">2×</option>
+        <option value="10" selected>10×</option>
+        <option value="40">40×</option>
+        <option value="160">160×</option>
+      </select>
+    </div>
+    <div class="setup8">
+      <label
+        >Timeline<select id="archive8">
+          <option value="live">Live</option>
+          <option value="0">Initial</option>
+          <option value="1">3 h</option>
+          <option value="2">6 h</option>
+        </select></label
+      >
+      <label
+        >Placement<select id="init8">
+          <option value="access">HEV path</option>
+          <option value="shuffle">Reassign B/T</option>
+          <option value="uniform">Random</option>
+        </select></label
+      >
+      <label
+        >Long axis<select id="length8">
+          <option value="252">252 µm</option>
+          <option value="350">350 µm</option>
+          <option value="1000">1 mm · coarse</option>
+        </select></label
+      >
+      <label>Seed<input type="number" min="1" step="1" max="2147483647" id="seed8" value="301" /></label>
+      <button class="primary" id="new8">New run</button>
+      <button id="slice8"><i data-icon="hex"></i> 2D section</button>
+    </div>
+  </div>
+  <aside class="o8 right8">
+    <div>
+      <h2>
+        <i data-icon="grid"></i>Cell inspector
+        <span
+          ><button class="q8" id="prev8" title="Previous cell"><i data-icon="back"></i></button
+          ><button class="q8" id="next8" title="Next cell"><i data-icon="forward"></i></button
+        ></span>
+      </h2>
+      <div id="type8">
+        <canvas id="profile8" width="104" height="104"></canvas>
+        <div><b id="title8"></b><small id="id8"></small></div>
+      </div>
+      <div id="detail8"></div>
+    </div>
+    <div>
+      <h2>Intracellular signals <small>Relative activity</small></h2>
+      <div id="signals8"></div>
+      <button class="link8" id="openMol8">Kinome and structures <i data-icon="arrow"></i></button>
+    </div>
+    <div>
+      <h2>Lymph flow <small>µm³/s</small></h2>
+      <div id="flows8"></div>
+      <details>
+        <summary>Local concentration · relative</summary>
+        <div id="concs8"></div>
+      </details>
+    </div>
+    <div>
+      <h2>Tissue mechanics <small id="net8"></small></h2>
+      <div id="mech8"></div>
+      <p id="fol8"></p>
+      <button id="audit8" class="link8">Placement and conservation <i data-icon="arrow"></i></button>
+    </div>
+  </aside>
+</section>
+<section id="molecular" hidden></section>
+<section id="evidence8" hidden></section>
+<dialog id="exports8">
+  <div class="split8">
+    <h2>Export model state</h2>
+    <button id="close8">Close</button>
+  </div>
+  <p id="which8"></p>
+  <div id="exportOptions8"></div>
+  <p>
+    Export the current physical state. Gene expression, phosphorylation and follicles are model estimates.
+  </p>
+</dialog>

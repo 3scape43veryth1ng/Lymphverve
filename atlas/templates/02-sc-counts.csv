@@ -1,0 +1,5 @@
+id,sample,cell_type,total,Cd79a,Ms4a1,Cd3d,Trac
+c01,donor_A,B,1000,10,2,0,0
+c02,donor_A,B,2000,13,6,0,0
+c03,donor_A,T,2500,0,0,13,11
+c04,donor_A,T,800,0,0,5,4

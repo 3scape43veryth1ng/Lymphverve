@@ -1,0 +1,158 @@
+#modes button {
+  padding: 0 10px;
+  font-size: 12px;
+  gap: 6px;
+}
+#trace {
+  cursor: pointer;
+}
+#trace:hover {
+  color: var(--cyan);
+}
+#trace .mono {
+  font-size: 12px;
+}
+#tissueStats .row span:last-child {
+  font: 12px var(--mono);
+}
+#tissueStats .row:first-child span:last-child {
+  color: var(--cyan);
+}
+#tissueStats .row:nth-child(2) span:last-child {
+  color: #f6bc79;
+}
+#more {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 24px;
+}
+#body h4 .badge {
+  margin-right: 8px;
+}
+#body details {
+  border-top: 1px solid #273649;
+  padding: 12px 0;
+}
+#body details summary {
+  cursor: pointer;
+  color: #d8e4f0;
+  line-height: 1.7;
+}
+#body summary span {
+  color: #60dfce;
+  margin-right: 9px;
+  font-family: var(--mono);
+}
+#body details p {
+  padding-left: 27px;
+}
+#body details p:last-child {
+  margin-bottom: 0;
+}
+#body .panel a {
+  overflow-wrap: anywhere;
+}
+#body .chips {
+  margin: 10px 0 17px;
+}
+#body .bigVal {
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--cyan);
+}
+#body small {
+  font-size: 11px;
+  color: #8da3c0;
+}
+#body .chip {
+  border: 1px solid #2e4257;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+#body .chip:hover {
+  background: #193746;
+  color: var(--cyan);
+}
+#hint {
+  font-size: 11px;
+}
+#mobileR {
+  z-index: 3;
+}
+@media (max-width: 1240px) {
+  #modes button {
+    padding: 0 8px;
+  }
+  #modes svg {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  #modes button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) {
+  #modes {
+    max-width: calc(100% - 18px);
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 348px;
+  }
+  #modes button {
+    font-size: 11px;
+    padding: 0 7px;
+  }
+  #more {
+    grid-template-columns: 1fr;
+  }
+  #meta {
+    top: 102px;
+  }
+  .mobile {
+    top: 98px;
+  }
+  #fieldKey {
+    top: 141px;
+  }
+}
+@media (max-height: 785px) and (min-width: 901px) {
+  #tissueStats {
+    gap: 5px;
+  }
+}
+.distBar {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  background: #223246;
+  border-radius: 3px;
+}
+.distBar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+.distBar::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 15%;
+  width: 1px;
+  background: #a2b7cd;
+}
+#conditional,
+#nullPanel,
+#spatialChart {
+  overflow-x: auto;
+}
+@media (max-width: 650px) {
+  #body th,
+  #body td {
+    font-size: 10px;
+    padding: 7px 3px;
+  }
+}

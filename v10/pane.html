@@ -1,0 +1,219 @@
+<section id="net10" hidden>
+  <div class="ahead">
+    <div>
+      <small class="eyebrow10">LYMPHVERVE　/　10　　MOUSE LYMPH NODE</small>
+      <h1>Signaling and lymphatic response</h1>
+      <p id="context10" aria-live="polite">Initializing model</p>
+    </div>
+    <div class="act">
+      <button id="download10">Export state JSON</button
+      ><button id="back10" class="primary">Back to 3D</button>
+    </div>
+  </div>
+  <div class="tiles10" id="metrics10"></div>
+  <div class="layout10">
+    <div class="card setup10">
+      <h2>Experiment settings</h2>
+      <label
+        >Spatial model<select id="space10">
+          <option value="emergence">Emergence</option>
+          <option value="pbs">Population · PBS section</option>
+          <option value="individual">Individual · registered</option>
+        </select></label
+      >
+      <label
+        >Evidence<select id="evidence10">
+          <option value="baseline">Baseline</option>
+          <option value="explore">Include hypotheses</option>
+        </select></label
+      >
+      <div class="banks10">
+        <label
+          >FRC<select id="frc10">
+            <option value="">Default</option>
+            <option>301</option>
+            <option>302</option>
+          </select></label
+        >
+        <label
+          >Placement<select id="place10">
+            <option>301</option>
+            <option>302</option>
+          </select></label
+        >
+        <label
+          >Motion<input id="motion10" type="number" min="1" max="2147483647" placeholder="Default"
+        /></label>
+      </div>
+      <p>An FRC seed uses the 252 µm HEV experiment. Leave it blank to use the 3D seed.</p>
+      <div class="tune10" id="tune10"></div>
+      <label
+        >Intracellular update<select id="period10">
+          <option value="20">20 s</option>
+          <option value="10">10 s</option>
+          <option value="2">2 s</option>
+        </select></label
+      >
+      <label><input id="organizer10" type="checkbox" /> LTi/LTo organizer history</label>
+      <label><input id="mobility10" type="checkbox" /> Structure-based diffusion delay</label>
+      <p id="proteinCount10"></p>
+      <details>
+        <summary>Add data or rules</summary>
+        <p>
+          Load registered sections, expression priors, reactions or trained RNA models as JSON. All
+          calculations run locally.
+        </p>
+        <label
+          ><input id="learned10" type="checkbox" /> Feed paired RNA predictions into later
+          responses</label
+        >
+        <input id="file10" type="file" accept=".json" multiple />
+        <div class="act">
+          <button id="sample10">Get rule example</button><button id="clear10">Clear inputs</button>
+        </div>
+        <p id="files10"></p>
+      </details>
+      <p id="error10" role="alert"></p>
+      <button id="run10" class="primary">Apply and restart</button>
+    </div>
+    <div class="stack10">
+      <div class="card">
+        <div class="split8">
+          <h2 id="which10">Selected cell signals</h2>
+          <select id="target10" aria-label="Inspect">
+            <option value="cell">Selected cell</option>
+            <option value="LEC">Nearest lymphatic endothelium</option>
+            <option value="BEC">Nearest blood endothelium</option>
+            <option value="Pericyte">Nearest pericyte</option>
+          </select>
+        </div>
+        <p id="tissue10"></p>
+        <div id="trace10" class="scroll10"></div>
+        <p>
+          Inputs represent relative concentrations, contacts or tension. Occupancy accounts for
+          receptor competition. Response also depends on available surface receptors and cell
+          sensitivity.
+        </p>
+        <div id="program10"></div>
+      </div>
+      <div class="card">
+        <div class="split8">
+          <h2>Gene expression estimates</h2>
+          <button id="exportRNA10">Export all CSV</button>
+        </div>
+        <p id="fit10"></p>
+        <input
+          type="search"
+          id="gene10"
+          aria-label="Search genes"
+          placeholder="Find a gene, e.g. Cd3d, Ms4a1 or Ifng"
+        />
+        <div id="pred10" class="scroll10"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card bottom10">
+    <div class="split8">
+      <h2>Reactions and evidence</h2>
+      <input
+        id="find10"
+        type="search"
+        aria-label="Search pathways"
+        placeholder="Ligand, receptor or target"
+      />
+    </div>
+    <p>
+      Even baseline rates need calibration. Only active reactions affect the simulation. RNA
+      detection alone cannot activate a CellChatDB candidate.
+    </p>
+    <div id="audit10" class="scroll10"></div>
+  </div>
+  <div class="card bottom10">
+    <div class="split8">
+      <h2>Candidates for review</h2>
+      <div class="act">
+        <input
+          type="search"
+          id="candidate10"
+          aria-label="Search candidates"
+          placeholder="Vegfc, Flt4, STAT"
+        />
+        <select id="filter10">
+          <option value="both">Complex match + RNA</option>
+          <option value="rna">RNA detected</option>
+          <option value="all">All</option>
+        </select>
+        <button id="candidateSave10">Export matches</button>
+      </div>
+    </div>
+    <p id="candidateNote10"></p>
+    <div id="candidateRows10" class="scroll10"></div>
+    <p>
+      CellChatDB.mouse and LIANA mouseconsensus are matched by gene symbol. Reactome lists pathways
+      containing any component. Matches do not establish secretion, contact or causality in one
+      animal.
+    </p>
+  </div>
+  <div class="card bottom10">
+    <div class="split8">
+      <h2>Crossed seed experiment</h2>
+      <button id="pairsCSV10">10 min data CSV</button>
+    </div>
+    <div id="pairs10">
+      <p>
+        Compare two runs by changing one seed. F controls the FRC network, P the initial cell
+        placement and M the motion.
+      </p>
+      <div class="sync10">
+        <select id="region10" aria-label="3D observation region">
+          <option value="tissue">Parenchyma</option>
+          <option value="all">Whole volume</option>
+        </select>
+        <input
+          id="hour10"
+          type="range"
+          aria-label="Comparison time"
+          min="0"
+          max="6"
+          step="1"
+          value="6"
+        /><output id="hourValue10"></output>
+      </div>
+      <div class="pair10">
+        <div>
+          <select id="before10" aria-label="Left experiment"></select
+          ><canvas
+            id="hexMap0"
+            width="640"
+            height="548"
+            aria-label="Left B/T hexagonal section"
+          ></canvas>
+          <div class="split8"><span id="hexMeta0"></span><strong id="hexCount0"></strong></div>
+          <div class="timeline10" id="timeline0"></div>
+        </div>
+        <div>
+          <select id="after10" aria-label="Right experiment"></select
+          ><canvas
+            id="hexMap1"
+            width="640"
+            height="548"
+            aria-label="Right B/T hexagonal section"
+          ></canvas>
+          <div class="split8"><span id="hexMeta1"></span><strong id="hexCount1"></strong></div>
+          <div class="timeline10" id="timeline1"></div>
+        </div>
+      </div>
+      <p>
+        <b style="color: #39e2cc">● T cells</b>　<b style="color: #b597ff">● B cells</b>　Central XY
+        section, 24 µm thick, 9 µm pitch. Brighter bins contain more lymphocytes. The bars below
+        track continuous 3D persistence every 10 minutes. Teal indicates ≥120 minutes.
+      </p>
+    </div>
+    <div id="study10" class="scroll10"></div>
+    <p>
+      Scaled 252 µm model. Every 10 minutes we track distinct FDC-associated peaks with ≥70% B
+      cells. Differences between masks show sensitivity to the observation region. In vivo stability
+      remains untested.
+    </p>
+  </div>
+</section>

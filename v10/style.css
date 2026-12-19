@@ -1,0 +1,371 @@
+#net10 {
+  max-width: 1440px;
+  margin: auto;
+  padding-block: 12px 40px;
+}
+#net10 h1 {
+  margin: 0.45em 0 0.25em;
+  font-size: 25px;
+}
+#net10 h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+#net10 p {
+  font-size: 13px;
+  color: var(--mut);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#net10 select,
+#net10 input {
+  background: #0a1523;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid #2c4056;
+  border-radius: 6px;
+  color: #edf7ff;
+}
+.eyebrow10 {
+  font: 600 11px Plex;
+  color: var(--teal);
+  letter-spacing: 0.05em;
+}
+.layout10 {
+  display: grid;
+  grid-template-columns: minmax(270px, 300px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.tiles10 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.tiles10 > div {
+  background: linear-gradient(110deg, #132337, #101c2b);
+  border: 1px solid #253a51;
+  padding: 16px 18px;
+  border-radius: 10px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.tiles10 b {
+  display: block;
+  font: 500 22px Plex;
+  margin-top: 7px;
+  color: var(--teal);
+}
+.stack10 {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#net10 .card {
+  border: 1px solid #29394a;
+  padding: 20px;
+  border-radius: 12px;
+  background: #101c29;
+  min-width: 0;
+}
+.banks10 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+#net10 label,
+#net10 summary {
+  font-size: 13px;
+  color: #c4d6e6;
+  display: block;
+  margin: 14px 0 7px;
+}
+#net10 summary {
+  color: var(--teal);
+  cursor: pointer;
+  display: list-item;
+}
+#net10 label select,
+.banks10 input,
+#file10,
+#run10 {
+  width: 100%;
+  margin-top: 7px;
+}
+#tune10 output {
+  float: right;
+  font-family: Plex;
+  color: var(--teal);
+}
+#tune10 input {
+  padding: 0;
+  margin: 10px 0 0;
+  width: 100%;
+}
+#net10 #error10 {
+  color: #ffaf94;
+}
+.scroll10 {
+  overflow: auto;
+  max-height: 365px;
+  scrollbar-color: #304863 #0d1622;
+}
+#net10 table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#net10 th,
+#net10 td {
+  text-align: left;
+  border-bottom: 1px solid #243444;
+  padding: 10px 11px;
+}
+#net10 th {
+  color: #9eafc5;
+  position: sticky;
+  top: 0;
+  background: #0c1622;
+  z-index: 1;
+}
+#net10 td:first-child {
+  color: #a8ebdf;
+}
+#net10 a {
+  color: #97c7ff;
+}
+#net10 .split8 {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#net10 #gene10 {
+  width: 100%;
+}
+#program10 {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#program10 span {
+  font: 12px Plex;
+  color: #b5ccdc;
+  padding: 6px 8px;
+  background: #1a2b40;
+  border-radius: 5px;
+}
+#program10 b {
+  color: #6ee1cd;
+}
+#net10 .bottom10 {
+  margin-top: 16px;
+}
+#pred10 {
+  max-height: 235px;
+}
+#trace10 td i {
+  display: inline-block;
+  width: 55px;
+  vertical-align: middle;
+  height: 4px;
+  margin-left: 8px;
+  background: #263851;
+}
+#trace10 td i b {
+  background: #55d8c3;
+  height: 100%;
+  display: block;
+}
+#open10 {
+  color: #65e6d0;
+}
+#overview10 {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a5b8ce;
+}
+#field10 {
+  width: 100%;
+  margin-top: 5px;
+  min-height: 30px;
+  font-size: 12px;
+}
+#net10 .act {
+  flex-wrap: wrap;
+}
+#net10 .setup10 .act button {
+  margin-top: 8px;
+  font-size: 12px;
+}
+header nav {
+  overflow: auto;
+}
+@media (max-width: 940px) {
+  .layout10 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiles10 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tiles10 > div {
+    padding: 12px;
+  }
+  .tiles10 b {
+    font-size: 18px;
+  }
+  #net10 .card {
+    padding: 14px;
+  }
+  #net10 h1 {
+    font-size: 22px;
+  }
+  .banks10 label {
+    min-width: 0;
+  }
+}
+.pair10,
+.sync10 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.sync10 {
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  align-items: center;
+  margin: 16px 0;
+}
+#net10 .sync10 input {
+  width: 100%;
+  padding: 0;
+}
+.pair10 > div {
+  border-radius: 8px;
+  border: 1px solid #253a51;
+  background: #091420;
+  padding: 14px;
+}
+.pair10 select {
+  width: 100%;
+}
+.pair10 canvas {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+.pair10 .split8 {
+  color: var(--mut);
+  font-size: 13px;
+}
+.pair10 strong {
+  font: 600 20px Plex;
+}
+.timeline10 {
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  height: 66px;
+  border-bottom: 1px solid #40576c;
+}
+.timeline10 i {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+}
+@media (max-width: 680px) {
+  .pair10 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pair10 canvas {
+    max-height: 230px;
+  }
+}
+#sources .factors:has(#apply8) label,
+#slice #s3d {
+  display: none;
+}
+header strong .brand10 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  letter-spacing: 0;
+}
+header .brand10 b {
+  font:
+    700 18px Inter,
+    sans-serif;
+  color: #edf5fc;
+  letter-spacing: -0.5px;
+}
+.brand10 em {
+  background: none;
+  display: inline;
+  letter-spacing: 0;
+  color: var(--teal);
+  font:
+    12px Plex,
+    monospace;
+}
+#credit10 {
+  display: block;
+  font:
+    11px Inter,
+    sans-serif;
+  color: #a6bacd;
+  background: transparent;
+  border: 0;
+  min-height: auto;
+  padding: 0;
+  text-align: left;
+}
+#credit10:hover,
+#credit10:focus-visible {
+  color: var(--teal);
+  text-decoration: underline;
+}
+#about10 {
+  max-height: 82dvh;
+  width: min(630px, 93vw);
+  padding: 24px;
+  border: 1px solid #344d62;
+  border-radius: 14px;
+  background: #101e2f;
+  color: #e1eef9;
+}
+#about10 form {
+  float: right;
+}
+#about10 pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.6 Inter,
+    sans-serif;
+  color: #c2d6e4;
+}
+#about10::backdrop {
+  background: #02080fba;
+}
+#about10 a {
+  color: var(--teal);
+}
+@media (max-width: 560px) {
+  header .brand10 b {
+    font-size: 16px;
+  }
+  #credit10 {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 440px) {
+  header nav button {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  header nav {
+    justify-content: space-between;
+  }
+}

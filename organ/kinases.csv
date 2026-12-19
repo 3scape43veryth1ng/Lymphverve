@@ -1,0 +1,548 @@
+gene,accession,group,family,name,B,T,DC
+Akt1,P31750,AGC,Akt,RAC-alpha serine/threonine-protein kinase,0.24216,0.278797,0.443799
+Akt2,Q60823,AGC,Akt,RAC-beta serine/threonine-protein kinase,0.256011,0.31933,0.222541
+Akt3,Q9WUA6,AGC,Akt,RAC-gamma serine/threonine-protein kinase,0.302966,0.099302,0.204319
+Cit,P49025,AGC,DMPK,Citron Rho-interacting kinase,0.019056,0.010424,0.076019
+Dmpk,P54265,AGC,DMPK,Myotonin-protein kinase,0.006732,0.0,0.004102
+Cdc42bpg,Q80UW5,AGC,DMPK,Serine/threonine-protein kinase MRCK gamma,0.012654,0.011841,0.065798
+Cdc42bpa,Q3UU96,AGC,DMPK,Serine/threonine-protein kinase MRCK alpha,,,
+Cdc42bpb,Q7TT50,AGC,DMPK,Serine/threonine-protein kinase MRCK beta,0.005395,0.011701,0.218895
+Rock1,P70335,AGC,DMPK,Rho-associated protein kinase 1,1.962455,1.726112,1.545444
+Rock2,P70336,AGC,DMPK,Rho-associated protein kinase 2,1.01374,0.572514,1.080794
+Grk2,Q99MK8,AGC,GRK,Beta-adrenergic receptor kinase 1,,,
+Grk3,Q3UYH7,AGC,GRK,G protein-coupled receptor kinase 3,,,
+Grk4,O70291,AGC,GRK,G protein-coupled receptor kinase 4,0.021407,0.030171,0.024443
+Grk5,Q8VEB1,AGC,GRK,G protein-coupled receptor kinase 5,0.03046,0.013042,0.048756
+Grk6,O70293,AGC,GRK,G protein-coupled receptor kinase 6,1.601271,1.184269,0.29184
+Grk1,Q9WVL4,AGC,GRK,Rhodopsin kinase GRK1,,,
+Mast1,Q9R1L5,AGC,MAST,Microtubule-associated serine/threonine-protein kinase 1,0.014795,0.009123,0.002404
+Mast2,Q60592,AGC,MAST,Microtubule-associated serine/threonine-protein kinase 2,0.064865,0.036101,0.23068
+Mast3,Q3U214,AGC,MAST,Microtubule-associated serine/threonine-protein kinase 3,0.3662,0.328417,0.169467
+Mast4,Q811L6,AGC,MAST,Microtubule-associated serine/threonine-protein kinase 4,0.982993,0.216649,0.227189
+Mastl,Q8C0P0,AGC,MAST,Serine/threonine-protein kinase greatwall,0.037201,0.022558,0.0456
+Lats1,Q8BYR2,AGC,NDR,Serine/threonine-protein kinase LATS1,0.187611,0.170284,0.220171
+Lats2,Q7TSJ6,AGC,NDR,Serine/threonine-protein kinase LATS2,0.466194,0.244428,0.153216
+Stk38,Q91VJ4,AGC,NDR,Serine/threonine-protein kinase 38,1.011186,2.136321,1.268435
+Stk38l,Q7TSE6,AGC,NDR,Serine/threonine-protein kinase 38-like,0.036882,0.04075,0.109391
+Pdpk1,Q9Z2A0,AGC,PDK1,3-phosphoinositide-dependent protein kinase 1,0.398418,0.446891,0.463275
+Prkaca,P05132,AGC,PKA,cAMP-dependent protein kinase catalytic subunit alpha,0.170739,0.178277,0.151968
+Prkacb,P68181,AGC,PKA,cAMP-dependent protein kinase catalytic subunit beta,0.633964,1.03908,0.460984
+Prkx,Q922R0,AGC,PKA,cAMP-dependent protein kinase catalytic subunit PRKX,0.145958,0.21998,0.373478
+Prkca,P20444,AGC,PKC,Protein kinase C alpha type,0.148839,0.332186,0.154146
+Prkcb,P68404,AGC,PKC,Protein kinase C beta type,2.043603,0.531749,0.679154
+Prkcg,P63318,AGC,PKC,Protein kinase C gamma type,0.003434,0.000915,0.033705
+Prkcd,P28867,AGC,PKC,Protein kinase C delta type,1.036178,0.196691,1.935071
+Prkcq,Q02111,AGC,PKC,Protein kinase C theta type,0.021532,1.527151,0.050465
+Prkce,P16054,AGC,PKC,Protein kinase C epsilon type,0.459248,0.089471,0.141365
+Prkch,P23298,AGC,PKC,Protein kinase C eta type,0.015194,1.028303,0.128717
+Prkci,Q62074,AGC,PKC,Protein kinase C iota type,0.056387,0.03865,0.090933
+Prkcz,Q02956,AGC,PKC,Protein kinase C zeta type,0.087632,0.182464,0.069975
+Prkg1,P0C605,AGC,PKG,cGMP-dependent protein kinase 1,,,
+Prkg2,Q61410,AGC,PKG,cGMP-dependent protein kinase 2,,,
+Pkn1,P70268,AGC,PKN,Serine/threonine-protein kinase N1,1.108698,1.057258,0.808033
+Pkn2,Q8BWW9,AGC,PKN,Serine/threonine-protein kinase N2,0.771519,0.753882,0.625947
+Pkn3,Q8K045,AGC,PKN,Serine/threonine-protein kinase N3,0.001281,0.001264,0.018945
+Rps6ka5,Q8C050,AGC,RSK,Ribosomal protein S6 kinase alpha-5,0.34246,0.086449,0.329933
+Rps6ka4,Q9Z2B9,AGC,RSK,Ribosomal protein S6 kinase alpha-4,0.001942,0.003509,0.00282
+Rps6kb1,Q8BSK8,AGC,RSK,Ribosomal protein S6 kinase beta-1,0.695846,0.672014,0.430178
+Rps6kb2,Q9Z1M4,AGC,RSK,Ribosomal protein S6 kinase beta-2,0.163325,0.12811,0.179647
+Rps6ka1,P18653,AGC,RSK,Ribosomal protein S6 kinase alpha-1,0.225738,0.515503,0.704067
+Rps6ka3,P18654,AGC,RSK,Ribosomal protein S6 kinase alpha-3,0.334601,0.5943,0.448616
+Rps6ka2,Q9WUT3,AGC,RSK,Ribosomal protein S6 kinase alpha-2,0.006813,0.01045,0.013288
+Rps6ka6,Q7TPS0,AGC,RSK,Ribosomal protein S6 kinase alpha-6,,,
+Rps6kc1,Q8BLK9,AGC,RSKL,Ribosomal protein S6 kinase delta-1,0.024139,0.019172,0.117358
+Rps6kl1,Q8R2S1,AGC,RSKL,Ribosomal protein S6 kinase-like 1,,,
+Rskr,Q5SYL1,AGC,RSKR,Ribosomal protein S6 kinase-related protein,,,
+Sgk1,Q9WVC6,AGC,SGK,Serine/threonine-protein kinase Sgk1,0.139389,0.466012,0.112172
+Sgk2,Q9QZS5,AGC,SGK,Serine/threonine-protein kinase Sgk2,,,
+Sgk3,Q9ERE3,AGC,SGK,Serine/threonine-protein kinase Sgk3,0.460372,0.250776,0.619275
+Stk32a,Q8BGW6,AGC,YANK,Serine/threonine-protein kinase 32A,,,
+Stk32b,Q9JJX8,AGC,YANK,Serine/threonine-protein kinase 32B,,,
+Stk32c,Q8QZV4,AGC,YANK,Serine/threonine-protein kinase 32C,0.0,0.003398,0.073174
+Coq8a,Q60936,Atypical,ABC1,"Atypical kinase COQ8A, mitochondrial",,,
+Coq8b,Q566J8,Atypical,ABC1,"Atypical kinase COQ8B, mitochondrial",,,
+Adck1,Q9D0L4,Atypical,ABC1,AarF domain-containing protein kinase 1,0.08065,0.083708,0.105345
+Adck2,Q6NSR3,Atypical,ABC1,Uncharacterized aarF domain-containing protein kinase 2,0.138733,0.153492,0.211901
+Adck5,Q80V03,Atypical,ABC1,Uncharacterized aarF domain-containing protein kinase 5,0.059956,0.0797,0.095218
+Alpk1,Q9CXB8,Atypical,Alpha,Alpha-protein kinase 1,0.000819,0.00341,0.037932
+Alpk2,Q91ZB0,Atypical,Alpha,Alpha-protein kinase 2,0.054921,0.010116,0.057101
+Alpk3,Q924C5,Atypical,Alpha,Alpha-protein kinase 3,,,
+Trpm7,Q923J1,Atypical,Alpha,Transient receptor potential cation channel subfamily M member 7,0.443654,0.577518,0.792699
+Trpm6,Q8CIR4,Atypical,Alpha,Transient receptor potential cation channel subfamily M member 6,0.0,0.005673,0.0
+Eef2k,O08796,Atypical,Alpha,Eukaryotic elongation factor 2 kinase,0.043255,0.082319,0.064633
+Baz1a,O88379,Atypical,BAZ,Bromodomain adjacent to zinc finger domain protein 1A,1.888538,0.662388,0.890904
+Baz1b,Q9Z277,Atypical,BAZ,Tyrosine-protein kinase BAZ1B,0.836274,0.606256,0.822729
+Abr,Q5SSL4,Atypical,BCR,Active breakpoint cluster region-related protein,0.092025,0.202746,0.314937
+Bcr,Q6PAJ1,Atypical,BCR,Breakpoint cluster region protein,0.071514,0.057314,0.13036
+Blvra,Q9CY64,Atypical,BLVRA,Biliverdin reductase A,0.172125,0.227012,0.214243
+Brd2,Q7JJ13,Atypical,BRD,Bromodomain-containing protein 2,1.796338,1.416243,1.212925
+Brd3,Q8K2F0,Atypical,BRD,Bromodomain-containing protein 3,0.608915,0.374205,0.447408
+Brd4,Q9ESU6,Atypical,BRD,Bromodomain-containing protein 4,1.09228,0.958981,1.073197
+Brdt,Q91Y44,Atypical,BRD,Bromodomain testis-specific protein,0.007756,0.024455,0.006553
+Cert1,Q9EQG9,Atypical,Col4A3BP,Ceramide transfer protein,,,
+Fastk,Q9JIX9,Atypical,FAST,Fas-activated serine/threonine kinase,0.23043,0.218323,0.219899
+Stk19,Q9JHN8,Atypical,G11,Inactive serine/threonine-protein kinase 19,0.170691,0.203632,0.465221
+Gtf2f1,Q3THK3,Atypical,GTF2F1,General transcription factor IIF subunit 1,0.3553,0.300688,0.30393
+Bckdk,O55028,Atypical,PDHK,Branched-chain alpha-ketoacid dehydrogenase kinase,0.205332,0.186194,0.309352
+Pdk1,Q8BFP9,Atypical,PDHK,"[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 1, mitochondrial",0.327119,1.152571,0.165901
+Pdk2,Q9JK42,Atypical,PDHK,"[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 2, mitochondrial",0.025183,0.035053,0.060692
+Pdk3,Q922H2,Atypical,PDHK,"[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 3, mitochondrial",0.102126,0.103002,0.316554
+Pdk4,O70571,Atypical,PDHK,"[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 4, mitochondrial",,,
+Atm,Q62388,Atypical,PIKK,Serine-protein kinase ATM,0.336308,0.34757,0.131947
+Atr,Q9JKK8,Atypical,PIKK,Serine/threonine-protein kinase ATR,0.401763,0.348693,0.486442
+Prkdc,P97313,Atypical,PIKK,DNA-dependent protein kinase catalytic subunit,0.16851,0.178642,0.146431
+Mtor,Q9JLN9,Atypical,PIKK,Serine/threonine-protein kinase mTOR,0.12013,0.083461,0.096465
+Smg1,Q8BKX6,Atypical,PIKK,Serine/threonine-protein kinase SMG1,1.268004,1.057464,1.117169
+Trrap,Q80YV3,Atypical,PIKK,Transformation/transcription domain-associated protein,0.395694,0.364136,0.401483
+Riok1,Q922Q2,Atypical,RIO,Serine/threonine-protein kinase RIO1,0.68022,0.634909,0.398251
+Riok2,Q9CQS5,Atypical,RIO,Serine/threonine-protein kinase RIO2,,,
+Riok3,Q9DBU3,Atypical,RIO,Serine/threonine-protein kinase RIO3,0.86477,0.769266,1.445962
+Taf1,Q80UV9,Atypical,TAF1,Transcription initiation factor TFIID subunit 1,0.413787,0.288072,0.356371
+Trim66,Q924W6,Atypical,TIF1,Tripartite motif-containing protein 66,,,
+Trim24,Q64127,Atypical,TIF1,Transcription intermediary factor 1-alpha,0.364348,0.207592,0.923399
+Trim28,Q62318,Atypical,TIF1,Transcription intermediary factor 1-beta,0.43834,0.463547,0.465319
+Trim33,Q99PP7,Atypical,TIF1,E3 ubiquitin-protein ligase TRIM33,0.453699,0.406494,0.472959
+Camkv,Q3UHL1,CAMK,CAMK-Unique,CaM kinase-like vesicle-associated protein,,,
+Camk1d,Q8BW96,CAMK,CAMK1,Calcium/calmodulin-dependent protein kinase type 1D,0.353744,0.304314,0.416177
+Camk1g,Q91VB2,CAMK,CAMK1,Calcium/calmodulin-dependent protein kinase type 1G,,,
+Camk1,Q91YS8,CAMK,CAMK1,Calcium/calmodulin-dependent protein kinase type 1,0.007777,0.006111,0.03707
+Pnck,Q9QYK9,CAMK,CAMK1,Calcium/calmodulin-dependent protein kinase type 1B,0.000162,0.003829,0.050583
+Camk4,P08414,CAMK,CAMK1,Calcium/calmodulin-dependent protein kinase type IV,0.003114,0.325,0.003509
+Camk2a,P11798,CAMK,CAMK2,Calcium/calmodulin-dependent protein kinase type II subunit alpha,0.009516,0.007623,0.050618
+Camk2b,P28652,CAMK,CAMK2,Calcium/calmodulin-dependent protein kinase type II subunit beta,0.02537,0.052757,0.0107
+Camk2d,Q6PHZ2,CAMK,CAMK2,Calcium/calmodulin-dependent protein kinase type II subunit delta,2.78659,0.99992,0.435282
+Camk2g,Q923T9,CAMK,CAMK2,Calcium/calmodulin-dependent protein kinase type II subunit gamma,0.089716,0.275227,0.180184
+Prkaa1,Q5EG47,CAMK,CAMKL,5'-AMP-activated protein kinase catalytic subunit alpha-1,0.115821,0.141584,0.145374
+Prkaa2,Q8BRK8,CAMK,CAMKL,5'-AMP-activated protein kinase catalytic subunit alpha-2,,,
+Brsk1,Q5RJI5,CAMK,CAMKL,Serine/threonine-protein kinase BRSK1,,,
+Brsk2,Q69Z98,CAMK,CAMKL,Serine/threonine-protein kinase BRSK2,0.002317,0.004059,0.0
+Chek1,O35280,CAMK,CAMKL,Serine/threonine-protein kinase Chk1,0.00189,0.010367,0.007225
+Hunk,O88866,CAMK,CAMKL,Hormonally up-regulated neu tumor-associated kinase,,,
+Stk11,Q9WTK7,CAMK,CAMKL,Serine/threonine-protein kinase STK11,0.496098,0.350914,0.409053
+Mark1,Q8VHJ5,CAMK,CAMKL,Serine/threonine-protein kinase MARK1,,,
+Mark2,Q05512,CAMK,CAMKL,Serine/threonine-protein kinase MARK2,0.914395,1.077682,0.584889
+Mark3,Q03141,CAMK,CAMKL,MAP/microtubule affinity-regulating kinase 3,0.689429,0.55652,0.631888
+Mark4,Q8CIP4,CAMK,CAMKL,MAP/microtubule affinity-regulating kinase 4,0.103021,0.103271,0.125055
+Gm4922,Q8C0N0,CAMK,CAMKL,Sperm motility kinase Z,,,
+Gm7358,A0A087WSA6,CAMK,CAMKL,non-specific serine/threonine protein kinase,,,
+Smok3b,C0HKC9,CAMK,CAMKL,Sperm motility kinase 3B,,,
+Smok3a,C0HKC8,CAMK,CAMKL,Sperm motility kinase 3A,,,
+Smok3c,A0A087WSF2,CAMK,CAMKL,non-specific serine/threonine protein kinase,,,
+Smok2b,Q9QYZ3,CAMK,CAMKL,Sperm motility kinase 2B,,,
+Smok2a,Q9QYZ6,CAMK,CAMKL,Sperm motility kinase 2A,,,
+Smoktcr,A2KF29,CAMK,CAMKL,Sperm motility kinase Tcr mutant form,,,
+Stk-ps2,Q8C0V7,CAMK,CAMKL,Putative sperm motility kinase W,,,
+Gm4567,Q3UTA8,CAMK,CAMKL,Predicted gene 10668,,,
+Gm5890,A0A140LI04,CAMK,CAMKL,Predicted gene 5890,,,
+4921509C19Rik,Q8C0X8,CAMK,CAMKL,Sperm motility kinase X,,,
+Gm14151,A2AQX6,CAMK,CAMKL,Predicted gene 14147,,,
+Melk,Q61846,CAMK,CAMKL,Maternal embryonic leucine zipper kinase,0.005523,0.001974,0.073961
+Nim1k,Q8BHI9,CAMK,CAMKL,Serine/threonine-protein kinase NIM1,0.002896,0.028661,0.028727
+Nuak1,Q641K5,CAMK,CAMKL,NUAK family SNF1-like kinase 1,0.006353,0.002948,0.355359
+Nuak2,Q8BZN4,CAMK,CAMKL,NUAK family SNF1-like kinase 2,0.435343,0.016714,0.48622
+Pask,Q8CEE6,CAMK,CAMKL,PAS domain-containing serine/threonine-protein kinase,0.000705,0.002849,0.002396
+Sik2,Q8CFH6,CAMK,CAMKL,Serine/threonine-protein kinase SIK2,0.165882,0.206707,0.482584
+Sik3,Q6P4S6,CAMK,CAMKL,Serine/threonine-protein kinase SIK3,0.135617,0.194763,0.282621
+Sik1,Q60670,CAMK,CAMKL,Serine/threonine-protein kinase SIK1,0.549855,0.224252,0.311349
+Snrk,Q8VDU5,CAMK,CAMKL,SNF-related serine/threonine-protein kinase,0.272056,0.469076,0.409903
+Cask,O70589,CAMK,CASK,Peripheral plasma membrane protein CASK,0.005642,0.009013,0.212436
+Dapk1,Q80YE7,CAMK,DAPK,Death-associated protein kinase 1,0.002288,0.029482,0.09056
+Dapk2,Q8VDF3,CAMK,DAPK,Death-associated protein kinase 2,0.000533,0.029312,0.015845
+Dapk3,O54784,CAMK,DAPK,Death-associated protein kinase 3,0.381689,0.316554,0.262046
+Stk17b,Q8BG48,CAMK,DAPK,Serine/threonine-protein kinase 17B,8.471994,4.4529,1.764082
+Dclk1,Q9JLM8,CAMK,DCAMKL,Serine/threonine-protein kinase DCLK1,0.002408,0.000918,0.092342
+Dclk2,Q6PGN3,CAMK,DCAMKL,Serine/threonine-protein kinase DCLK2,0.121219,0.012471,0.023018
+Dclk3,Q8BWQ5,CAMK,DCAMKL,Serine/threonine-protein kinase DCLK3,,,
+Mapkapk2,P49138,CAMK,MAPKAPK,MAP kinase-activated protein kinase 2,0.440221,0.256984,0.695408
+Mapkapk3,Q3UMW7,CAMK,MAPKAPK,MAP kinase-activated protein kinase 3,0.098514,0.162198,0.115011
+Mapkapk5,O54992,CAMK,MAPKAPK,MAP kinase-activated protein kinase 5,0.009934,0.004873,0.006894
+Mknk1,O08605,CAMK,MAPKAPK,MAP kinase-interacting serine/threonine-protein kinase 1,0.11326,0.125495,0.347891
+Mknk2,Q8CDB0,CAMK,MAPKAPK,MAP kinase-interacting serine/threonine-protein kinase 2,1.312555,0.73086,1.051061
+Mylk4,Q5SUV5,CAMK,MLCK,Myosin light chain kinase family member 4,,,
+Mylk3,Q3UIZ8,CAMK,MLCK,Myosin light chain kinase 3,,,
+Mylk2,Q8VCR8,CAMK,MLCK,"Myosin light chain kinase 2, skeletal/cardiac muscle",,,
+Mylk,Q6PDN3,CAMK,MLCK,"Myosin light chain kinase, smooth muscle",0.001654,0.0,0.03277
+Phkg1,P07934,CAMK,PHK,"Phosphorylase b kinase gamma catalytic chain, skeletal muscle/heart isoform",0.013088,0.011598,0.015375
+Phkg2,Q9DB30,CAMK,PHK,"Phosphorylase b kinase gamma catalytic chain, liver/testis isoform",0.320433,0.347611,0.483455
+Pim1,P06803,CAMK,PIM,Serine/threonine-protein kinase pim-1,1.087053,1.285156,2.952803
+Pim2,Q62070,CAMK,PIM,Serine/threonine-protein kinase pim-2,0.121829,0.309536,0.092814
+Pim3,P58750,CAMK,PIM,Serine/threonine-protein kinase pim-3,0.310777,0.159201,0.112619
+Prkd1,Q62101,CAMK,PKD,Serine/threonine-protein kinase D1,,,
+Prkd2,Q8BZ03,CAMK,PKD,Serine/threonine-protein kinase D2,0.984109,0.800805,0.141116
+Prkd3,Q8K1Y2,CAMK,PKD,Serine/threonine-protein kinase D3,0.246418,0.342331,0.232931
+Pskh1,Q91YA2,CAMK,PSK,Serine/threonine-protein kinase H1,0.090415,0.10259,0.133165
+Chek2,Q9Z265,CAMK,RAD53,Serine/threonine-protein kinase Chk2,0.050074,0.029517,0.04494
+Stk33,Q924X7,CAMK,STK33,Serine/threonine-protein kinase 33,,,
+Stk40,Q7TNL3,CAMK,SgK495,Serine/threonine-protein kinase 40,0.220108,0.191035,0.228394
+Tssk6,Q925K9,CAMK,TSSK,Testis-specific serine/threonine-protein kinase 6,0.003659,0.005641,0.006473
+Tssk1,Q61241,CAMK,TSSK,Testis-specific serine/threonine-protein kinase 1,,,
+Tssk2,O54863,CAMK,TSSK,Testis-specific serine/threonine-protein kinase 2,,,
+Tssk3,Q9D2E1,CAMK,TSSK,Testis-specific serine/threonine-protein kinase 3,,,
+Tssk4,Q9D411,CAMK,TSSK,Testis-specific serine/threonine-protein kinase 4,0.005967,0.008781,0.011089
+Tssk5,Q8C1R0,CAMK,TSSK,Testis-specific serine/threonine-protein kinase 5,,,
+Trib1,Q8K4K4,CAMK,Trbl,Tribbles homolog 1,0.047688,0.047266,0.687276
+Trib2,Q8K4K3,CAMK,Trbl,Tribbles homolog 2,0.338908,0.686745,0.033959
+Trib3,Q8K4K2,CAMK,Trbl,Tribbles homolog 3,0.00316,0.011378,0.0
+Obscn,A2AAJ9,CAMK,Trio,Obscurin,0.000438,0.0,0.078567
+Speg,Q62407,CAMK,Trio,Striated muscle-specific serine/threonine-protein kinase,,,
+Kalrn,A2CG49,CAMK,Trio,Kalirin,0.017393,0.002699,0.012211
+Trio,Q0KL02,CAMK,Trio,Triple functional domain protein,0.16071,0.123566,0.701757
+Csnk1a1,Q8BK63,CK1,CK1,Casein kinase I isoform alpha,1.804571,2.056849,2.12523
+Csnk1d,Q9DC28,CK1,CK1,Casein kinase I isoform delta,0.402391,0.426242,0.553329
+Csnk1e,Q9JMK2,CK1,CK1,Casein kinase I isoform epsilon,0.166898,0.160818,0.312039
+Csnk1g1,Q8BTH8,CK1,CK1,Casein kinase I isoform gamma-1,0.36612,0.449756,0.874047
+Csnk1g2,Q8BVP5,CK1,CK1,Casein kinase I isoform gamma-2,0.663333,0.679916,0.453057
+Csnk1g3,Q8C4X2,CK1,CK1,Casein kinase I isoform gamma-3,1.230952,0.404709,0.499064
+Ttbk1,Q6PCN3,CK1,TTBK,Tau-tubulin kinase 1,,,
+Ttbk2,Q3UVR3,CK1,TTBK,Tau-tubulin kinase 2,0.028742,0.020737,0.078594
+Vrk1,Q80X41,CK1,VRK,Serine/threonine-protein kinase VRK1,0.442074,0.397563,0.630204
+Vrk2,Q8BN21,CK1,VRK,Serine/threonine-protein kinase VRK2,0.289943,0.238412,1.035239
+Vrk3,Q8K3G5,CK1,VRK,Serine/threonine-protein kinase VRK3,0.359222,0.377542,0.336037
+Cdk20,Q9JHU3,CMGC,CDK,Cyclin-dependent kinase 20,0.011574,0.029864,0.03134
+Cdk1,P11440,CMGC,CDK,Cyclin-dependent kinase 1,0.009675,0.013836,0.159532
+Cdk10,Q3UMM4,CMGC,CDK,Cyclin-dependent kinase 10,0.091539,0.087498,0.057434
+Cdk11b,P24788,CMGC,CDK,Cyclin-dependent kinase 11B,0.988822,0.738924,0.606675
+Cdk2,P97377,CMGC,CDK,Cyclin-dependent kinase 2,0.180823,0.076733,0.151604
+Cdk4,P30285,CMGC,CDK,Cyclin-dependent kinase 4,0.548405,0.702366,0.514174
+Cdk6,Q64261,CMGC,CDK,Cyclin-dependent kinase 6,0.301168,0.325835,0.450538
+Cdk5,P49615,CMGC,CDK,Cyclin-dependent kinase 5,0.135793,0.115332,0.232044
+Cdk7,Q03147,CMGC,CDK,Cyclin-dependent kinase 7,0.209999,0.220327,0.142294
+Cdk19,Q8BWD8,CMGC,CDK,Cyclin-dependent kinase 19,0.464474,0.273774,0.303491
+Cdk8,Q8R3L8,CMGC,CDK,Cyclin-dependent kinase 8,0.275969,0.280002,0.298816
+Cdk9,Q99J95,CMGC,CDK,Cyclin-dependent kinase 9,0.731825,0.565271,0.660746
+Cdk13,Q69ZA1,CMGC,CDK,Cyclin-dependent kinase 13,0.959519,0.581029,0.98409
+Cdk12,Q14AX6,CMGC,CDK,Cyclin-dependent kinase 12,1.197001,1.012748,1.329447
+Cdk16,Q04735,CMGC,CDK,Cyclin-dependent kinase 16,0.09192,0.084388,0.12761
+Cdk17,Q8K0D0,CMGC,CDK,Cyclin-dependent kinase 17,0.359804,0.43739,0.532351
+Cdk18,Q04899,CMGC,CDK,Cyclin-dependent kinase 18,,,
+Cdk14,O35495,CMGC,CDK,Cyclin-dependent kinase 14,0.002551,0.000385,0.459458
+Cdk15,Q3V3A1,CMGC,CDK,Cyclin-dependent kinase 15,,,
+Cdkl1,Q8CEQ0,CMGC,CDKL,Cyclin-dependent kinase-like 1,0.078199,0.001024,0.001446
+Cdkl2,Q9QUK0,CMGC,CDKL,Cyclin-dependent kinase-like 2,0.004273,0.005003,0.001747
+Cdkl3,Q8BLF2,CMGC,CDKL,Cyclin-dependent kinase-like 3,0.071895,0.03899,0.014476
+Cdkl4,Q3TZA2,CMGC,CDKL,Cyclin-dependent kinase-like 4,0.003744,0.007364,0.002257
+Cdkl5,Q3UTQ8,CMGC,CDKL,Cyclin-dependent kinase-like 5,0.031874,0.01035,0.040579
+Csnk2a1,Q60737,CMGC,CK2,Casein kinase II subunit alpha,1.445063,1.288199,1.212913
+Csnk2a2,O54833,CMGC,CK2,Casein kinase II subunit alpha',0.27957,0.231437,0.331628
+Clk1,P22518,CMGC,CLK,Dual specificity protein kinase CLK1,4.277763,3.159066,2.473929
+Clk2,O35491,CMGC,CLK,Dual specificity protein kinase CLK2,0.264403,0.206042,0.213672
+Clk3,O35492,CMGC,CLK,Dual specificity protein kinase CLK3,0.339791,0.35611,0.357564
+Clk4,O35493,CMGC,CLK,Dual specificity protein kinase CLK4,1.029651,0.742456,0.751828
+Dyrk1a,Q61214,CMGC,DYRK,Dual specificity tyrosine-phosphorylation-regulated kinase 1A,0.49559,0.429848,0.482046
+Dyrk1b,Q9Z188,CMGC,DYRK,Dual specificity tyrosine-phosphorylation-regulated kinase 1B,0.044309,0.048178,0.103784
+Dyrk2,Q5U4C9,CMGC,DYRK,Dual specificity tyrosine-phosphorylation-regulated kinase 2,0.423784,0.702619,0.28549
+Dyrk3,Q922Y0,CMGC,DYRK,Dual specificity tyrosine-phosphorylation-regulated kinase 3,0.015423,0.004533,0.025073
+Dyrk4,Q8BI55,CMGC,DYRK,Dual specificity tyrosine-phosphorylation-regulated kinase 4,0.006381,0.013117,0.002087
+Hipk1,O88904,CMGC,DYRK,Homeodomain-interacting protein kinase 1,0.891378,0.773073,0.523182
+Hipk2,Q9QZR5,CMGC,DYRK,Homeodomain-interacting protein kinase 2,0.269285,0.252349,0.39056
+Hipk3,Q9ERH7,CMGC,DYRK,Homeodomain-interacting protein kinase 3,0.224679,0.203486,0.39441
+Hipk4,Q3V016,CMGC,DYRK,Homeodomain-interacting protein kinase 4,,,
+Prpf4b,Q61136,CMGC,DYRK,Serine/threonine-protein kinase PRP4 homolog,1.486585,1.285741,1.052231
+Gsk3a,Q2NL51,CMGC,GSK,Glycogen synthase kinase-3 alpha,0.461443,0.482819,0.430069
+Gsk3b,Q9WV60,CMGC,GSK,Glycogen synthase kinase-3 beta,0.993701,1.24596,0.978516
+Mapk3,Q63844,CMGC,MAPK,Mitogen-activated protein kinase 3,0.300658,0.22871,0.782155
+Mapk1,P63085,CMGC,MAPK,Mitogen-activated protein kinase 1,0.821165,0.812233,0.915727
+Mapk6,Q61532,CMGC,MAPK,Mitogen-activated protein kinase 6,0.177898,0.157732,0.11769
+Mapk4,Q6P5G0,CMGC,MAPK,Mitogen-activated protein kinase 4,,,
+Mapk7,Q9WVS8,CMGC,MAPK,Mitogen-activated protein kinase 7,0.048931,0.049294,0.167347
+Mapk15,Q80Y86,CMGC,MAPK,Mitogen-activated protein kinase 15,,,
+Mapk8,Q91Y86,CMGC,MAPK,Mitogen-activated protein kinase 8,0.196627,0.207588,0.339564
+Mapk9,Q9WTU6,CMGC,MAPK,Mitogen-activated protein kinase 9,0.183333,0.187056,0.197878
+Mapk10,Q61831,CMGC,MAPK,Mitogen-activated protein kinase 10,,,
+Nlk,O54949,CMGC,MAPK,Serine/threonine-protein kinase NLK,0.197317,0.568681,0.377444
+Mapk14,P47811,CMGC,MAPK,Mitogen-activated protein kinase 14,0.287601,0.296498,0.21564
+Mapk11,Q9WUI1,CMGC,MAPK,Mitogen-activated protein kinase 11,0.233828,0.056422,0.028157
+Mapk13,Q9Z1B7,CMGC,MAPK,Mitogen-activated protein kinase 13,0.000562,0.0,0.032186
+Mapk12,O08911,CMGC,MAPK,Mitogen-activated protein kinase 12,0.068944,0.012506,0.005208
+Cilk1,Q9JKV2,CMGC,RCK,Serine/threonine-protein kinase ICK,,,
+Mak,Q04859,CMGC,RCK,Serine/threonine-protein kinase MAK,,,
+Mok,Q9WVS4,CMGC,RCK,MAPK/MAK/MRK overlapping kinase,,,
+Srpk3,Q9Z0G2,CMGC,SRPK,SRSF protein kinase 3,0.666089,0.005805,0.018573
+Srpk1,O70551,CMGC,SRPK,SRSF protein kinase 1,0.753946,2.252225,0.760334
+Srpk2,O54781,CMGC,SRPK,SRSF protein kinase 2,1.047475,1.586544,0.349353
+Nme1,P15532,NDK,NDK,Nucleoside diphosphate kinase A,1.742128,2.166297,0.994768
+Nme2,Q01768,NDK,NDK,Nucleoside diphosphate kinase B,4.80911,7.950021,4.19913
+Nme3,Q9WV85,NDK,NDK,Nucleoside diphosphate kinase 3,0.03184,0.025695,0.0327
+Nme4,Q9WV84,NDK,NDK,"Nucleoside diphosphate kinase, mitochondrial",0.008175,0.134528,0.032523
+Nme5,Q99MH5,NDK,NDK,Nucleoside diphosphate kinase homolog 5,,,
+Nme6,O88425,NDK,NDK,Nucleoside diphosphate kinase 6,0.04872,0.03086,0.021994
+Nme7,Q9QXL8,NDK,NDK,Nucleoside diphosphate kinase homolog 7,0.067601,0.099725,0.11591
+Nme8,Q715T0,NDK,NDK,Thioredoxin domain-containing protein 3,,,
+Nme9,A0A1L1SUL6,NDK,NDK,Thioredoxin domain-containing protein 6,,,
+Aurka,P97477,Other,Aur,Aurora kinase A,0.013846,0.006153,0.010194
+Aurkb,O70126,Other,Aur,Aurora kinase B,0.030117,0.004647,0.091228
+Aurkc,O88445,Other,Aur,Aurora kinase C,,,
+Bub1,O08901,Other,BUB,Mitotic checkpoint serine/threonine-protein kinase BUB1,0.0018,0.001086,0.015502
+Bub1b,Q9Z1S0,Other,BUB,Mitotic checkpoint serine/threonine-protein kinase BUB1 beta,0.031556,0.010933,0.04921
+Trp53rkb,Q99PW4,Other,Bud32,EKC/KEOPS complex subunit Tp53rkb,0.141866,0.098121,0.070869
+Camkk1,Q8VBY2,Other,CAMKK,Calcium/calmodulin-dependent protein kinase kinase 1,0.010991,0.017719,0.0
+Camkk2,Q8C078,Other,CAMKK,Calcium/calmodulin-dependent protein kinase kinase 2,0.365019,0.166015,0.554204
+Cdc7,Q9Z0H0,Other,CDC7,Cell division cycle 7-related protein kinase,0.070101,0.067604,0.059098
+Dstyk,Q6XUX1,Other,Dusty,Dual serine/threonine and tyrosine protein kinase,0.158365,0.096571,0.463455
+Haspin,Q9Z0R0,Other,Haspin,Serine/threonine-protein kinase haspin,,,
+Chuk,Q60680,Other,IKK,Inhibitor of nuclear factor kappa-B kinase subunit alpha,0.449218,0.253703,0.539827
+Ikbkb,O88351,Other,IKK,Inhibitor of nuclear factor kappa-B kinase subunit beta,1.704408,1.21125,2.49925
+Ikbke,Q9R0T8,Other,IKK,Inhibitor of nuclear factor kappa-B kinase subunit epsilon,0.051638,0.524519,0.094417
+Tbk1,Q9WUN2,Other,IKK,Serine/threonine-protein kinase TBK1,0.404912,0.290189,0.42087
+Ern1,Q9EQY0,Other,IRE,Serine/threonine-protein kinase/endoribonuclease IRE1,0.014766,0.035408,0.094626
+Ern2,Q9Z2E3,Other,IRE,Serine/threonine-protein kinase/endoribonuclease IRE2,,,
+Uhmk1,P97343,Other,KIS,Serine/threonine-protein kinase Kist,0.414356,0.299285,0.679728
+Mos,P00536,Other,MOS,Proto-oncogene serine/threonine-protein kinase mos,,,
+Aak1,Q3UHJ0,Other,NAK,AP2-associated protein kinase 1,0.249047,0.778896,0.179845
+Bmp2k,Q91Z96,Other,NAK,BMP-2-inducible protein kinase,1.33175,0.148637,5.474615
+Gak,Q99KY4,Other,NAK,Cyclin-G-associated kinase,0.315021,0.389334,0.356154
+Stk16,O88697,Other,NAK,Serine/threonine-protein kinase 16,0.212569,0.261892,0.228142
+Nek1,P51954,Other,NEK,Serine/threonine-protein kinase Nek1,0.0695,0.060488,0.102749
+Nek3,Q9R0A5,Other,NEK,Serine/threonine-protein kinase Nek3,0.019635,0.024327,0.006613
+Nek5,Q7TSC3,Other,NEK,Serine/threonine-protein kinase Nek5,,,
+Nek10,Q3UGM2,Other,NEK,Serine/threonine-protein kinase Nek10,,,
+Nek11,Q8C0Q4,Other,NEK,Serine/threonine-protein kinase Nek11,,,
+Nek2,O35942,Other,NEK,Serine/threonine-protein kinase Nek2,0.004666,0.002395,0.00674
+Nek4,Q9Z1J2,Other,NEK,Serine/threonine-protein kinase Nek4,0.034539,0.021336,0.041481
+Nek6,Q9ES70,Other,NEK,Serine/threonine-protein kinase Nek6,0.016707,0.007878,0.642853
+Nek7,Q9ES74,Other,NEK,Serine/threonine-protein kinase Nek7,0.87042,0.616318,0.838184
+Nek8,Q91ZR4,Other,NEK,Serine/threonine-protein kinase Nek8,0.112167,0.064628,0.055823
+Nek9,Q8K1R7,Other,NEK,Serine/threonine-protein kinase Nek9,0.250988,0.184344,0.263593
+Sbk1,Q8QZX0,Other,NKF1,Serine/threonine-protein kinase SBK1,0.587074,0.122214,0.063517
+Sbk2,P0C5K1,Other,NKF1,Serine/threonine-protein kinase SBK2,,,
+Sbk3,P0C5K0,Other,NKF1,Uncharacterized serine/threonine-protein kinase SBK3,,,
+Pink1,Q99MQ3,Other,NKF2,"Serine/threonine-protein kinase PINK1, mitochondrial",0.244396,0.272319,0.230658
+Prag1,Q571I4,Other,NKF3,Inactive tyrosine-protein kinase PRAG1,,,
+Peak1,Q69Z38,Other,NKF3,Inactive tyrosine-protein kinase PEAK1,0.252777,0.590247,0.78765
+Stk35,Q80ZW0,Other,NKF4,Serine/threonine-protein kinase 35,0.044166,0.030141,0.074353
+Pdik1l,Q8QZR7,Other,NKF4,Serine/threonine-protein kinase PDIK1L,0.154416,0.131996,0.206384
+Tex14,Q7M6U3,Other,NKF5,Inactive serine/threonine-protein kinase TEX14,0.001845,0.003496,0.002394
+Arhgap33os,A0A571BD42,Other,NKF5,"Rho GTPase activating protein 33, opposite strand",,,
+Nrbp1,Q99J45,Other,NRBP,Nuclear receptor-binding protein,0.687507,0.528456,0.584723
+Nrbp2,Q91V36,Other,NRBP,Nuclear receptor-binding protein 2,,,
+Rnasel,Q05921,Other,Other-Unique,2-5A-dependent ribonuclease,0.109524,0.30875,0.135397
+Pomk,Q3TUA9,Other,Other-Unique,Protein O-mannose kinase,0.031516,0.026805,0.035787
+Stk31,Q99MW1,Other,Other-Unique,Serine/threonine-protein kinase 31,,,
+Pan3,Q640Q5,Other,PAN3,PAN2-PAN3 deadenylation complex subunit Pan3,1.160967,1.016369,1.574754
+Eif2ak4,Q9QZ05,Other,PEK,eIF-2-alpha kinase GCN2,0.118959,0.031468,0.097096
+Eif2ak1,Q9Z2R9,Other,PEK,Eukaryotic translation initiation factor 2-alpha kinase 1,0.30259,0.219781,0.196153
+Eif2ak3,Q9Z2B5,Other,PEK,Eukaryotic translation initiation factor 2-alpha kinase 3,0.269438,0.056089,0.135817
+Eif2ak2,Q03963,Other,PEK,"Interferon-induced, double-stranded RNA-activated protein kinase",0.356425,0.2939,0.286983
+Plk1,Q07832,Other,PLK,Serine/threonine-protein kinase PLK1,0.00282,0.003947,0.0
+Plk2,P53351,Other,PLK,Serine/threonine-protein kinase PLK2,0.577953,0.040854,0.191618
+Plk3,Q60806,Other,PLK,Serine/threonine-protein kinase PLK3,0.04977,0.075121,0.020538
+Plk5,Q4FZD7,Other,PLK,Inactive serine/threonine-protein kinase PLK5,,,
+Plk4,Q64702,Other,PLK,Serine/threonine-protein kinase PLK4,0.102595,0.065607,0.179133
+Scyl1,Q9EQC5,Other,SCY1,N-terminal kinase-like protein,0.156473,0.145971,0.170522
+Scyl2,Q8CFE4,Other,SCY1,SCY1-like protein 2,0.133092,0.15202,0.263479
+Scyl3,Q9DBQ7,Other,SCY1,Protein-associating with the carboxyl-terminal domain of ezrin,0.163784,0.166247,0.144563
+Stkld1,Q80YS9,Other,SgK071,Serine/threonine kinase-like domain-containing protein STKLD1,,,
+Pkdcc,Q5RJI4,Other,SgK493,Extracellular tyrosine-protein kinase PKDCC,0.000305,0.002158,0.097256
+Pxk,Q8BX57,Other,Slob,PX domain-containing protein kinase-like protein,2.588158,0.307602,0.259222
+Tbck,Q8BM85,Other,TBCK,TBC domain-containing protein kinase-like protein,0.314846,0.255959,0.282896
+Tlk1,Q8C0V0,Other,TLK,Serine/threonine-protein kinase tousled-like 1,0.650632,0.613002,0.447169
+Tlk2,O55047,Other,TLK,Serine/threonine-protein kinase tousled-like 2,0.339883,0.28761,0.313912
+Pbk,Q9JJ78,Other,TOPK,Lymphokine-activated killer T-cell-originated protein kinase,0.001952,0.0,0.04914
+Ttk,P35761,Other,TTK,Dual specificity protein kinase TTK,0.003365,0.000837,0.009775
+Stk36,Q69ZM6,Other,ULK,Serine/threonine-protein kinase 36,,,
+Ulk1,O70405,Other,ULK,Serine/threonine-protein kinase ULK1,0.051193,0.082804,0.164333
+Ulk2,Q9QY01,Other,ULK,Serine/threonine-protein kinase ULK2,0.153872,0.139916,0.136601
+Ulk3,Q3U3Q1,Other,ULK,Serine/threonine-protein kinase ULK3,0.154741,0.09612,0.124156
+Ulk4,Q3V129,Other,ULK,Serine/threonine-protein kinase ULK4,0.095876,0.073906,0.131661
+Pik3r4,Q8VD65,Other,VPS15,Phosphoinositide 3-kinase regulatory subunit 4,0.337327,0.110927,0.161927
+Pkmyt1,Q9ESG9,Other,WEE,Membrane-associated tyrosine- and threonine-specific cdc2-inhibitory kinase,0.074562,0.059867,0.05371
+Wee1,P47810,Other,WEE,Wee1-like protein kinase,0.027097,0.013391,0.104891
+Wee2,Q66JT0,Other,WEE,Wee1-like protein kinase 2,,,
+Wnk1,P83741,Other,WNK,Serine/threonine-protein kinase WNK1,2.153168,2.535994,6.157603
+Wnk2,Q3UH66,Other,WNK,Serine/threonine-protein kinase WNK2,,,
+Wnk3,Q80XP9,Other,WNK,Serine/threonine-protein kinase WNK3,,,
+Wnk4,Q80UE6,Other,WNK,Serine/threonine-protein kinase WNK4,0.001185,0.000594,0.003504
+Gask1a,Q3UY90,PKL,FJ,Golgi-associated kinase 1A,,,
+Gask1b,Q3UPI1,PKL,FJ,Golgi-associated kinase 1B,,,
+Fam20a,Q8CID3,PKL,FJ,Pseudokinase FAM20A,,,
+Fam20b,Q8VCS3,PKL,FJ,Glycosaminoglycan xylosylkinase,0.138272,0.096998,0.148614
+Fam20c,Q5MJS3,PKL,FJ,Extracellular serine/threonine protein kinase FAM20C,0.001821,0.000704,0.015044
+Fjx1,Q8BQB4,PKL,FJ,Four-jointed box protein 1,,,
+Npr1,P18293,RGC,RGC,Atrial natriuretic peptide receptor 1,,,
+Npr2,Q6VVW5,RGC,RGC,Atrial natriuretic peptide receptor 2,0.001217,0.0,0.06224
+Gucy2e,P52785,RGC,RGC,Retinal guanylyl cyclase 1,,,
+Gucy2f,Q5SDA5,RGC,RGC,Retinal guanylyl cyclase 2,,,
+Gucy2d,A0A0U1RPR8,RGC,RGC,Guanylate cyclase D,,,
+Gucy2c,Q3UWA6,RGC,RGC,Guanylyl cyclase C,,,
+Gucy2g,Q6TL19,RGC,RGC,Guanylate cyclase 2G,,,
+Map3k8,Q07174,STE,STE-Unique,Mitogen-activated protein kinase kinase kinase 8,0.370708,0.139538,0.486659
+Map3k14,Q9WUL6,STE,STE-Unique,Mitogen-activated protein kinase kinase kinase 14,0.356844,0.250029,0.709002
+Map3k5,O35099,STE,STE11,Mitogen-activated protein kinase kinase kinase 5,0.225955,0.103642,0.240433
+Map3k6,Q9WTR2,STE,STE11,Mitogen-activated protein kinase kinase kinase 6,,,
+Map3k15,A2AQW0,STE,STE11,Mitogen-activated protein kinase kinase kinase 15,0.004503,0.004336,0.005502
+Map3k1,P53349,STE,STE11,Mitogen-activated protein kinase kinase kinase 1,1.793955,0.581022,0.990403
+Map3k19,E9Q3S4,STE,STE11,Mitogen-activated protein kinase kinase kinase 19,0.045351,0.000433,0.016954
+Map3k2,Q61083,STE,STE11,Mitogen-activated protein kinase kinase kinase 2,0.398966,0.38178,0.399484
+Map3k3,Q61084,STE,STE11,Mitogen-activated protein kinase kinase kinase 3,0.199699,0.258548,0.255731
+Map3k4,O08648,STE,STE11,Mitogen-activated protein kinase kinase kinase 4,0.213974,0.174173,0.16724
+Oxsr1,Q6P9R2,STE,STE20,Serine/threonine-protein kinase OSR1,0.169328,0.163427,0.171884
+Stk39,Q9Z1W9,STE,STE20,STE20/SPS1-related proline-alanine-rich protein kinase,0.003867,0.137526,0.023914
+Map4k2,Q61161,STE,STE20,Mitogen-activated protein kinase kinase kinase kinase 2,0.676302,0.587676,0.176053
+Map4k1,P70218,STE,STE20,Mitogen-activated protein kinase kinase kinase kinase 1,0.865405,0.275508,0.345937
+Map4k5,Q8BPM2,STE,STE20,Mitogen-activated protein kinase kinase kinase kinase 5,0.154953,0.044616,0.165284
+Map4k3,Q99JP0,STE,STE20,Mitogen-activated protein kinase kinase kinase kinase 3,0.050646,0.033595,0.116931
+Map4k4,P97820,STE,STE20,Mitogen-activated protein kinase kinase kinase kinase 4,1.249798,2.214393,3.579668
+Mink1,Q9JM52,STE,STE20,Misshapen-like kinase 1,0.128127,0.244114,0.585853
+Nrk,Q9R0G8,STE,STE20,Nik-related protein kinase,,,
+Tnik,P83510,STE,STE20,Traf2 and NCK-interacting protein kinase,0.181177,0.994498,0.014382
+Stk4,Q9JI11,STE,STE20,Serine/threonine-protein kinase 4,1.445388,1.918888,2.072372
+Stk3,Q9JI10,STE,STE20,Serine/threonine-protein kinase 3,0.040072,0.034077,0.165055
+Myo3a,Q8K3H5,STE,STE20,Myosin-IIIa,,,
+Myo3b,Q1EG27,STE,STE20,Myosin-IIIb,0.002198,0.01349,0.003504
+Pak1,O88643,STE,STE20,Serine/threonine-protein kinase PAK 1,0.005172,0.022858,0.554408
+Pak2,Q8CIN4,STE,STE20,Serine/threonine-protein kinase PAK 2,1.765373,2.156403,1.354311
+Pak3,Q61036,STE,STE20,Serine/threonine-protein kinase PAK 3,,,
+Pak4,Q8BTW9,STE,STE20,Serine/threonine-protein kinase PAK 4,0.048802,0.036035,0.115199
+Pak5,Q8C015,STE,STE20,Serine/threonine-protein kinase PAK 5,,,
+Pak6,Q3ULB5,STE,STE20,Serine/threonine-protein kinase PAK 6,,,
+Stk10,O55098,STE,STE20,Serine/threonine-protein kinase 10,0.790558,0.892616,0.16057
+Slk,O54988,STE,STE20,STE20-like serine/threonine-protein kinase,0.248521,0.325051,0.638793
+Strada,Q3UUJ4,STE,STE20,STE20-related kinase adapter protein alpha,0.285067,0.194555,0.214284
+Stradb,Q8K4T3,STE,STE20,STE20-related kinase adapter protein beta,0.152569,0.059283,0.08459
+Taok1,Q5F2E8,STE,STE20,Serine/threonine-protein kinase TAO1,0.683351,0.642067,1.116698
+Taok2,Q6ZQ29,STE,STE20,Serine/threonine-protein kinase TAO2,0.334307,0.258829,0.400526
+Taok3,Q8BYC6,STE,STE20,Serine/threonine-protein kinase TAO3,0.963912,0.669679,1.582822
+Stk24,Q99KH8,STE,STE20,Serine/threonine-protein kinase 24,1.564405,1.299048,0.793206
+Stk26,Q99JT2,STE,STE20,Serine/threonine-protein kinase 26,0.288586,0.405512,0.069439
+Stk25,Q9Z2W1,STE,STE20,Serine/threonine-protein kinase 25,0.176965,0.19095,0.221444
+Map2k1,P31938,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 1,0.755391,0.349194,0.493612
+Map2k2,Q63932,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 2,1.011592,0.881612,0.923663
+Map2k3,O09110,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 3,0.179745,0.169261,0.20108
+Map2k6,P70236,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 6,0.071856,0.063047,0.054421
+Map2k4,P47809,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 4,0.186679,0.14699,0.237818
+Map2k5,Q9WVS7,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 5,0.163187,0.148029,0.135446
+Map2k7,Q8CE90,STE,STE7,Dual specificity mitogen-activated protein kinase kinase 7,0.309249,0.337286,0.291041
+Alk,P97793,TK,ALK,ALK tyrosine kinase receptor,,,
+Ltk,P08923,TK,ALK,Leukocyte tyrosine kinase receptor,0.031592,0.00024,0.012598
+Abl1,P00520,TK,Abl,Tyrosine-protein kinase ABL1,0.193203,0.138316,0.204322
+Abl2,Q4JIM5,TK,Abl,Tyrosine-protein kinase ABL2,0.284674,0.17697,0.142949
+Tnk2,O54967,TK,Ack,Activated CDC42 kinase 1,0.223154,0.160433,0.057649
+Tnk1,Q99ML2,TK,Ack,Non-receptor tyrosine-protein kinase TNK1,,,
+Axl,Q00993,TK,Axl,Tyrosine-protein kinase receptor UFO,0.006635,0.020295,0.079834
+Mertk,Q60805,TK,Axl,Tyrosine-protein kinase Mer,0.0,0.000504,0.009246
+Tyro3,P55144,TK,Axl,Tyrosine-protein kinase receptor TYRO3,0.000493,0.007404,0.019599
+Ptk7,Q8BKG3,TK,CCK4,Inactive tyrosine-protein kinase 7,,,
+Csk,P41241,TK,Csk,Tyrosine-protein kinase CSK,2.5904,1.355494,0.880607
+Matk,P41242,TK,Csk,Megakaryocyte-associated tyrosine-protein kinase,0.074337,0.166559,0.185351
+Ddr1,Q03146,TK,DDR,Epithelial discoidin domain-containing receptor 1,0.000495,0.023233,0.251345
+Ddr2,Q62371,TK,DDR,Discoidin domain-containing receptor 2,,,
+Egfr,Q01279,TK,EGFR,Epidermal growth factor receptor,0.0,0.000825,0.033985
+Erbb2,P70424,TK,EGFR,Receptor tyrosine-protein kinase erbB-2,0.0,0.001176,0.01464
+Erbb3,Q61526,TK,EGFR,Receptor tyrosine-protein kinase erbB-3,0.014561,0.017034,0.055454
+Erbb4,Q61527,TK,EGFR,Receptor tyrosine-protein kinase erbB-4,,,
+Epha6,Q62413,TK,Eph,Ephrin type-A receptor 6,,,
+Epha1,Q60750,TK,Eph,Ephrin type-A receptor 1,,,
+Epha10,Q8BYG9,TK,Eph,Ephrin type-A receptor 10,,,
+Epha2,Q03145,TK,Eph,Ephrin type-A receptor 2,0.004372,0.000704,0.088281
+Epha3,P29319,TK,Eph,Ephrin type-A receptor 3,,,
+Epha4,Q03137,TK,Eph,Ephrin type-A receptor 4,,,
+Epha5,Q60629,TK,Eph,Ephrin type-A receptor 5,,,
+Epha7,Q61772,TK,Eph,Ephrin type-A receptor 7,,,
+Epha8,O09127,TK,Eph,Ephrin type-A receptor 8,,,
+Ephb1,Q8CBF3,TK,Eph,Ephrin type-B receptor 1,,,
+Ephb2,P54763,TK,Eph,Ephrin type-B receptor 2,,,
+Ephb3,P54754,TK,Eph,Ephrin type-B receptor 3,,,
+Ephb4,P54761,TK,Eph,Ephrin type-B receptor 4,,,
+Ephb6,O08644,TK,Eph,Ephrin type-B receptor 6,0.000655,0.061663,0.003181
+Ptk2,P34152,TK,FAK,Focal adhesion kinase 1,0.062422,0.046628,0.172696
+Ptk2b,Q9QVP9,TK,FAK,Protein-tyrosine kinase 2-beta,1.427222,0.66177,0.798753
+Fgfr1,P16092,TK,FGFR,Fibroblast growth factor receptor 1,0.000475,0.006398,0.206649
+Fgfr2,P21803,TK,FGFR,Fibroblast growth factor receptor 2,,,
+Fgfr3,Q61851,TK,FGFR,Fibroblast growth factor receptor 3,,,
+Fgfr4,Q03142,TK,FGFR,Fibroblast growth factor receptor 4,,,
+Fer,P70451,TK,Fer,Tyrosine-protein kinase Fer,0.007839,0.00148,0.037423
+Fes,P16879,TK,Fer,Tyrosine-protein kinase Fes/Fps,0.06092,0.009357,0.367103
+Igf1r,Q60751,TK,InsR,Insulin-like growth factor 1 receptor,0.039463,0.209858,0.470261
+Insr,P15208,TK,InsR,Insulin receptor,0.169592,0.128866,0.429174
+Insrr,Q9WTL4,TK,InsR,Insulin receptor-related protein,,,
+Jak1,P52332,TK,Jak,Tyrosine-protein kinase JAK1,3.41809,4.240713,1.384423
+Jak2,Q62120,TK,Jak,Tyrosine-protein kinase JAK2,0.324413,0.32194,1.850976
+Jak3,Q62137,TK,Jak,Tyrosine-protein kinase JAK3,0.150276,0.154576,0.093838
+Tyk2,Q9R117,TK,Jak,Non-receptor tyrosine-protein kinase TYK2,0.203521,0.219121,1.035097
+Aatk,Q80YE4,TK,Lmr,Serine/threonine-protein kinase LMTK1,0.0,0.000313,0.0
+Lmtk2,Q3TYD6,TK,Lmr,Serine/threonine-protein kinase LMTK2,0.155051,0.096718,0.136097
+Lmtk3,Q5XJV6,TK,Lmr,Serine/threonine-protein kinase LMTK3,0.009677,0.010364,0.026334
+Met,P16056,TK,Met,Hepatocyte growth factor receptor,0.0,0.0,0.065333
+Mst1r,Q62190,TK,Met,Macrophage-stimulating protein receptor,,,
+Musk,Q61006,TK,Musk,"Muscle, skeletal receptor tyrosine-protein kinase",,,
+Flt3,Q00342,TK,PDGFR,Receptor-type tyrosine-protein kinase FLT3,0.039038,0.001506,1.958077
+Csf1r,P09581,TK,PDGFR,Macrophage colony-stimulating factor 1 receptor,0.004799,0.006031,0.252415
+Kit,P05532,TK,PDGFR,Mast/stem cell growth factor receptor Kit,0.00374,0.023619,0.271109
+Pdgfra,P26618,TK,PDGFR,Platelet-derived growth factor receptor alpha,,,
+Pdgfrb,P05622,TK,PDGFR,Platelet-derived growth factor receptor beta,,,
+Ret,P35546,TK,Ret,Proto-oncogene tyrosine-protein kinase receptor Ret,,,
+Ror1,Q9Z139,TK,Ror,Inactive tyrosine-protein kinase transmembrane receptor ROR1,,,
+Ror2,Q9Z138,TK,Ror,Tyrosine-protein kinase transmembrane receptor ROR2,,,
+Ryk,Q01887,TK,Ryk,Tyrosine-protein kinase RYK,0.003154,0.015005,0.023944
+Ros1,Q78DX7,TK,Sev,Proto-oncogene tyrosine-protein kinase ROS,,,
+Frk,Q922K9,TK,Src,Tyrosine-protein kinase FRK,,,
+Ptk6,Q64434,TK,Src,Protein-tyrosine kinase 6,0.00204,0.0,0.003397
+Srms,Q62270,TK,Src,Tyrosine-protein kinase Srms,0.007997,0.00041,0.0
+Fgr,P14234,TK,Src,Tyrosine-protein kinase Fgr,0.144636,0.021014,0.685538
+Fyn,P39688,TK,Src,Tyrosine-protein kinase Fyn,0.253374,1.49285,1.058562
+Src,P05480,TK,Src,Proto-oncogene tyrosine-protein kinase Src,0.001342,0.011285,0.178503
+Yes1,Q04736,TK,Src,Tyrosine-protein kinase Yes,0.025813,0.043219,0.367663
+Blk,P16277,TK,Src,Tyrosine-protein kinase Blk,1.212428,0.037014,0.023905
+Hck,P08103,TK,Src,Tyrosine-protein kinase HCK,0.346803,0.00409,0.713765
+Lck,P06240,TK,Src,Proto-oncogene tyrosine-protein kinase LCK,0.235067,4.148972,0.170436
+Lyn,P25911,TK,Src,Tyrosine-protein kinase Lyn,1.993241,0.02407,0.953588
+Syk,P48025,TK,Syk,Tyrosine-protein kinase SYK,2.951108,0.030952,0.828443
+Zap70,P43404,TK,Syk,Tyrosine-protein kinase ZAP-70,0.024271,0.936747,0.014819
+Styk1,Q6J9G1,TK,TK-Unique,Tyrosine-protein kinase STYK1,0.000477,0.004286,0.0
+Bmx,P97504,TK,Tec,Cytoplasmic tyrosine-protein kinase BMX,0.000362,0.0,0.0
+Btk,P35991,TK,Tec,Tyrosine-protein kinase BTK,1.029474,0.010128,0.256222
+Itk,Q03526,TK,Tec,Tyrosine-protein kinase ITK/TSK,0.048931,2.158509,0.060353
+Tec,P24604,TK,Tec,Tyrosine-protein kinase Tec,0.908564,0.184978,0.419314
+Txk,P42682,TK,Tec,Tyrosine-protein kinase TXK,0.247766,3.225675,0.094914
+Tie1,Q06806,TK,Tie,Tyrosine-protein kinase receptor Tie-1,,,
+Tek,Q02858,TK,Tie,Angiopoietin-1 receptor,,,
+Ntrk1,Q3UFB7,TK,Trk,High affinity nerve growth factor receptor,,,
+Ntrk2,P15209,TK,Trk,BDNF/NT-3 growth factors receptor,,,
+Ntrk3,Q6VNS1,TK,Trk,NT-3 growth factor receptor,0.002241,0.179632,0.001081
+Flt1,P35969,TK,VEGFR,Vascular endothelial growth factor receptor 1,0.002932,0.002704,0.046366
+Flt4,P35917,TK,VEGFR,Vascular endothelial growth factor receptor 3,,,
+Kdr,P35918,TK,VEGFR,Vascular endothelial growth factor receptor 2,0.000953,0.000304,0.425784
+Irak1,Q62406,TKL,IRAK,Interleukin-1 receptor-associated kinase 1,0.612983,0.463357,0.805392
+Irak2,Q8CFA1,TKL,IRAK,Interleukin-1 receptor-associated kinase-like 2,0.313826,0.059846,0.138481
+Irak3,Q8K4B2,TKL,IRAK,Interleukin-1 receptor-associated kinase 3,0.207776,0.014014,0.045138
+Irak4,Q8R4K2,TKL,IRAK,Interleukin-1 receptor-associated kinase 4,0.193565,0.152091,0.332651
+Limk1,P53668,TKL,LISK,LIM domain kinase 1,0.049253,0.113758,0.074987
+Limk2,O54785,TKL,LISK,LIM domain kinase 2,0.158482,0.213899,0.160525
+Tesk1,O70146,TKL,LISK,Dual specificity testis-specific protein kinase 1,0.27506,0.157914,0.19458
+Tesk2,Q8VCT9,TKL,LISK,Dual specificity testis-specific protein kinase 2,0.039229,0.02048,0.054154
+Lrrk1,Q3UHC2,TKL,LRRK,Leucine-rich repeat serine/threonine-protein kinase 1,0.298535,0.066409,3.122638
+Lrrk2,Q5S006,TKL,LRRK,Leucine-rich repeat serine/threonine-protein kinase 2,1.074116,0.009925,0.269179
+Tnni3k,Q5GIG6,TKL,MLK,Serine/threonine-protein kinase TNNI3K,,,
+Ilk,O55222,TKL,MLK,Integrin-linked protein kinase,0.297801,0.473564,0.471316
+Map3k12,Q60700,TKL,MLK,Mitogen-activated protein kinase kinase kinase 12,0.069044,0.073063,0.057121
+Map3k13,Q1HKZ5,TKL,MLK,Mitogen-activated protein kinase kinase kinase 13,,,
+Map3k9,Q3U1V8,TKL,MLK,Mitogen-activated protein kinase kinase kinase 9,0.053491,0.006752,0.032203
+Map3k10,Q66L42,TKL,MLK,Mitogen-activated protein kinase kinase kinase 10,0.06933,0.06428,0.104311
+Map3k11,Q80XI6,TKL,MLK,Mitogen-activated protein kinase kinase kinase 11,0.169414,0.142941,0.202445
+Map3k21,Q8VDG6,TKL,MLK,Mitogen-activated protein kinase kinase kinase 21,,,
+Map3k7,Q62073,TKL,MLK,Mitogen-activated protein kinase kinase kinase 7,0.199843,0.179493,0.246491
+Map3k20,Q9ESL4,TKL,MLK,Mitogen-activated protein kinase kinase kinase 20,,,
+Ksr1,Q61097,TKL,RAF,Kinase suppressor of Ras 1,0.053587,0.05778,0.16684
+Ksr2,Q3UVC0,TKL,RAF,Kinase suppressor of Ras 2,0.003755,0.047897,0.003895
+Araf,P04627,TKL,RAF,Serine/threonine-protein kinase A-Raf,0.50425,0.458444,0.585636
+Braf,P28028,TKL,RAF,Serine/threonine-protein kinase B-raf,0.312023,0.255866,0.46391
+Raf1,Q99N57,TKL,RAF,RAF proto-oncogene serine/threonine-protein kinase,0.539427,0.508049,0.419067
+Ripk4,Q9ERK0,TKL,RIPK,Receptor-interacting serine/threonine-protein kinase 4,,,
+Ripk1,Q60855,TKL,RIPK,Receptor-interacting serine/threonine-protein kinase 1,0.244611,0.341679,0.428906
+Ripk2,P58801,TKL,RIPK,Receptor-interacting serine/threonine-protein kinase 2,0.146286,0.089225,0.047478
+Ripk3,Q9QZL0,TKL,RIPK,Receptor-interacting serine/threonine-protein kinase 3,0.117434,0.155808,0.097164
+Ankk1,Q8BZ25,TKL,RIPK,Ankyrin repeat and protein kinase domain-containing protein 1,,,
+Acvrl1,Q61288,TKL,STKR,Serine/threonine-protein kinase receptor R3,0.006919,0.115203,0.106612
+Acvr1,P37172,TKL,STKR,Activin receptor type-1,0.000305,0.00264,0.06857
+Acvr1b,Q61271,TKL,STKR,Activin receptor type-1B,0.07465,0.090675,0.076182
+Acvr1c,Q8K348,TKL,STKR,Activin receptor type-1C,,,
+Bmpr1a,P36895,TKL,STKR,Bone morphogenetic protein receptor type-1A,0.000228,0.021426,0.015444
+Bmpr1b,P36898,TKL,STKR,Bone morphogenetic protein receptor type-1B,,,
+Tgfbr1,Q64729,TKL,STKR,TGF-beta receptor type-1,0.171809,0.180413,0.260663
+Acvr2a,P27038,TKL,STKR,Activin receptor type-2A,0.025751,0.023739,0.104457
+Acvr2b,P27040,TKL,STKR,Activin receptor type-2B,0.000423,0.00333,0.114357
+Bmpr2,O35607,TKL,STKR,Bone morphogenetic protein receptor type-2,0.020747,0.057852,0.440103
+Amhr2,Q8K592,TKL,STKR,Anti-Muellerian hormone type-2 receptor,,,
+Tgfbr2,Q62312,TKL,STKR,TGF-beta receptor type-2,1.228526,1.070257,0.241838
+Mlkl,Q9D2Y4,TKL,TKL-Unique,Mixed lineage kinase domain-like protein,0.002553,0.003748,0.022688
+Ttn,A2ASS6,CAMK,MLCK,Titin,0.001746,0.081606,0.062504

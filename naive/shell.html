@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lymphverve 05 · 정상 마우스 림프절</title><style>/*CSS*/</style></head>
+<body>
+<header><div class="brand"><svg viewBox="-20 -20 40 40" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 -16L14 -8V8L0 16L-14 8V-8Z M0 -16L-4 2L14 8 M-14 -8L-4 2L0 16 M-4 2L14 -8 M-4 2L-14 8"/><g fill="currentColor"><circle cy="-16" r="3"/><circle cx="-14" cy="8" r="3"/><circle cx="14" cy="8" r="3"/><circle cx="-4" cy="2" r="4"/></g></svg>Lymphverve <small>05</small></div>
+<nav><button class="on" id="live">3D 실험실</button><button id="study">검증 결과</button><button id="method">연구 근거</button></nav><button id="export">내보내기 ↓</button></header>
+<main>
+<aside class="setup">
+<h4>실험 조건 <span class="chip">MOUSE</span></h4>
+<label>시나리오<select id="arm"></select></label>
+<div id="explain"></div>
+<label>밀도 추정 자료<select id="source"><option value="m_">정상 마우스 · Day 0</option><option value="">Xenium · 11개 시야</option></select></label>
+<div class="duo"><label>난수 시드<select id="seed"></select></label><label>자극 시점<select id="timing"><option value="240">4시간</option><option value="120">2시간</option><option value="360">6시간</option></select></label></div>
+<button class="primary full" id="restart">이 조건으로 새로 시작</button>
+<p id="pending"></p>
+<section><h4>실행 중인 조직</h4><div id="stats"></div></section>
+<section><h4>표시 레이어</h4>
+<label class="toggle"><input checked type="checkbox" id="showNet">FRC 그물망</label>
+<label class="toggle"><input checked type="checkbox" id="showRegion">소포 후보 경계</label>
+<label class="toggle"><input type="checkbox" id="showPath">선택한 세포 이동 경로</label>
+<label class="toggle"><input type="checkbox" id="showFlow">유체 방향</label>
+<button id="assay" class="full">소포 검출 기록 ↗</button>
+</section>
+</aside>
+<article>
+<div class="status"><div><div class="eyebrow" id="phase">항원 자극 전</div><h2 id="name">미경험 림프구의 공간 분리</h2></div><div class="ticker"><div id="time">00:00</div><small>모형 시간 · 시 / 분</small></div></div>
+<div class="view" id="scene">
+<canvas id="view" aria-label="회전과 확대가 가능한 마우스 림프절 조직의 3차원 세포 분포"></canvas>
+<div class="modes" id="modes"><button data-mode="0" class="on">세포</button><button data-mode="1">FRC</button><button data-mode="2">CXCL13</button><button data-mode="3">항원</button><button data-mode="4">활성·분화</button></div>
+<div id="legend"></div>
+<div class="tools"><button id="plus" aria-label="확대">+</button><button id="minus" aria-label="축소">−</button><button id="reset" aria-label="시점 초기화">⌂</button></div>
+<div id="slicing"><span>절단면</span><input id="cut" aria-label="절단면" type="range" min="-85" max="100" value="100"><span id="cutLabel">전체</span></div>
+<div id="busy">세포를 배치하고 있습니다</div>
+</div>
+<footer><div class="flex between"><div class="flex"><button id="play" class="primary" aria-label="재생">▶</button><button id="step">+1분</button><select id="speed" aria-label="재생 속도"><option value="1">1분씩</option><option value="4" selected>4분씩</option><option value="12">12분씩</option></select></div>
+<div class="flex"><button id="pre">4시간까지</button><button id="finish">10시간까지</button><button id="rewind" aria-label="실행 초기화">↺</button></div></div>
+<div class="line"><div id="progress"></div><b id="tick"></b></div><div class="ruler"><span>0 h</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 h</span></div>
+</footer>
+</article>
+<aside class="inspect">
+<h4>소포 형성 <small id="scan">10분 간격</small></h4>
+<div class="metrics"><div><span>지속 후보</span><strong id="persist">0</strong></div><div><span>B 이웃 초과</span><strong id="excess">0.0</strong></div></div>
+<div id="curve"></div>
+<div class="note" id="formation"></div>
+<section><h4>항원 반응 <small>세포 수</small></h4>
+<div id="response"></div><button id="responders" class="full">반응 세포 찾기 ↗</button></section>
+<section><h4>개별 세포 <button class="link" id="clear">선택 해제</button></h4>
+<div id="cell"></div></section>
+<button class="full" id="compare">대조 실험과 추가 검증 ↗</button>
+</aside>
+</main>
+<dialog id="dialog"><div class="head"><h2 id="title"></h2><button id="close" aria-label="닫기">✕</button></div><div id="content"></div></dialog>
+<script id="worker" type="text/plain">/*WORKER*/</script><script>/*JS*/</script>
+</body></html>
