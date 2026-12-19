@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Lymphverve · Human lymph node</title>
+    <style>
+      /*styles*/
+    </style>
+  </head>
+  <body data-mode="volume">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            d="M20 4L35 12V28L20 36L5 28V12Z M5 12L20 20L35 12 M20 20V36 M20 4V13 M5 28L13 23 M35 28L27 23"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <g fill="currentColor">
+            <circle cx="5" cy="12" r="3.7" />
+            <circle cx="20" cy="4" r="3.7" />
+            <circle cx="35" cy="12" r="3.7" />
+            <circle cx="35" cy="28" r="3.7" />
+            <circle cx="20" cy="36" r="3.7" />
+            <circle cx="5" cy="28" r="3.7" />
+            <circle cx="20" cy="20" r="5" />
+          </g></svg
+        >Lymphverve
+      </div>
+      <nav>
+        <button id="volume" aria-pressed="true">{{Box}}Human LN</button
+        ><button id="section">{{Hexagon}}Visium section</button
+        ><button id="transfer">{{GitCompareArrows}}Mouse transfer</button>
+      </nav>
+      <div class="tools">
+        <button id="sources" aria-label="Methods">{{BookOpen}}<span>Methods</span></button
+        ><button id="export" class="secondary">{{Download}}Export</button>
+      </div>
+    </header>
+    <main>
+      <aside id="left">
+        <section class="human">
+          <h2>{{Database}}Cell atlas</h2>
+          <div class="source">
+            <div class="source-title" id="atlasTitle"></div>
+            <div class="sub" id="atlasStats"></div>
+          </div>
+          <label>Donor<select id="donor"></select></label>
+          <label>LN site<select id="site"></select></label>
+          <button id="open" class="secondary wide">{{FolderOpen}}Load human cells</button>
+          <button id="save" title="Export one row for each simulated cell" class="muted wide">
+            {{FileDown}}Save cell map
+          </button>
+          <input id="file" type="file" accept=".json" hidden />
+          <button id="restore" hidden>Restore Tabula Sapiens</button>
+        </section>
+        <section class="vol">
+          <h2>{{SlidersHorizontal}}Simulation</h2>
+          <label
+            >Start<select id="init">
+              <option value="prior">Spatial prior</option>
+              <option value="mixed">Mixed</option>
+            </select></label
+          >
+          <label
+            >Seed<input id="seed" type="number" min="0" max="2147483647" step="1" value="301"
+          /></label>
+          <label
+            >Flow<input type="range" id="flow" min="0" max="2" step=".1" value="1" /><output
+              id="flowO"
+              >1.0×</output
+            ></label
+          >
+          <label
+            >Crowding<input type="range" id="crowd" min="0" max="2" step=".1" value="1" /><output
+              id="crowdO"
+              >1.0×</output
+            ></label
+          >
+          <label
+            >Guidance<input type="range" id="guide" min="0" max="2" step=".1" value="1" /><output
+              id="guideO"
+              >1.0×</output
+            ></label
+          >
+        </section>
+        <section class="slice">
+          <h2>{{Layers}}Spatial reference</h2>
+          <p>Human LN · Visium V1</p>
+          <div class="sub">3,991 matched tissue spots<br />34 abundance classes · 20 regions</div>
+          <label
+            >Layer<select id="layer">
+              <option value="GC">GC B fraction</option>
+              <option value="B">B fraction</option>
+              <option value="T">T fraction</option>
+              <option value="Endo">Endothelium</option>
+              <option value="region">Region labels</option>
+              <option value="gene">Cluster RNA</option>
+              <option value="density">Simulated cells</option>
+              <option value="tracer">Tracer</option>
+            </select></label
+          >
+          <label id="geneRow" hidden>Gene<select id="gene"></select></label>
+        </section>
+        <section class="human">
+          <h2>{{UsersRound}}Cell groups <b id="total"></b></h2>
+          <div id="groups"></div>
+          <button class="muted" id="all">Show all groups</button>
+        </section>
+        <section class="mouse">
+          <h2>{{GitCompareArrows}}Mouse input</h2>
+          <p>Probe human reference profiles with mouse measurements.</p>
+          <button class="secondary wide" id="mouseFile">{{FolderOpen}}Load count CSV</button
+          ><input id="csv" type="file" accept=".csv,.tsv" hidden />
+          <label
+            >Example<select id="example">
+              <option value="spatial">Visium PBS</option>
+              <option value="sc">Single cells</option>
+            </select></label
+          >
+          <div class="sub">GSE173778 · PBS<br />Mouse x, y stay in the source frame.</div>
+        </section>
+        <section class="mouse">
+          <h2>{{Dna}}Human estimate</h2>
+          <label>Gene<select id="orth"></select></label>
+          <p class="sub" id="coverage"></p>
+          <div id="matched"></div>
+        </section>
+      </aside>
+      <article>
+        <div id="stage">
+          <canvas
+            id="view"
+            aria-label="Interactive human lymph node. Drag to rotate, scroll to zoom, click to select."
+          ></canvas>
+          <div class="overlay">
+            <div class="eyebrow"><i></i><span id="subtitle"></span></div>
+            <h1 id="title"></h1>
+            <span class="sub" id="caption"></span>
+          </div>
+          <div class="palette vol">
+            <select aria-label="Color by" id="color">
+              <option value="cells">Cell groups</option>
+            </select>
+          </div>
+          <div class="toolbar">
+            <button id="fit" title="Fit view" aria-label="Fit view">{{Scan}}</button
+            ><button id="plus" title="Zoom in" aria-label="Zoom in">{{Plus}}</button
+            ><button id="minus" title="Zoom out" aria-label="Zoom out">{{Minus}}</button
+            ><button id="spin" class="vol" title="Auto rotate" aria-label="Auto rotate">
+              {{Rotate3d}}
+            </button>
+          </div>
+          <div id="legend" hidden>
+            <div id="legendTitle"></div>
+            <div class="ramp"></div>
+            <div><span id="min">0</span><span id="max"></span></div>
+          </div>
+          <div id="hints"></div>
+        </div>
+        <footer class="human">
+          <div class="playback">
+            <button id="reset" aria-label="Reset simulation" title="Reset">{{RotateCcw}}</button
+            ><button id="play" aria-label="Play" title="Play">{{Play}}{{Pause}}</button
+            ><button id="step" aria-label="Step one minute" title="Step one minute">
+              {{StepForward}}
+            </button>
+          </div>
+          <div class="time"><span>Model time</span><strong id="clock">00 h 00 m</strong></div>
+          <div class="track">
+            <span id="chartTitle">Selected cell · displacement</span><canvas id="plot"></canvas>
+          </div>
+          <select id="speed" aria-label="Minutes per second">
+            <option value="1">1 min/s</option>
+            <option value="5" selected>5 min/s</option>
+            <option value="30">30 min/s</option>
+          </select>
+        </footer>
+        <footer class="mouse">
+          Estimates use broad, multi-organ reference means. Mixed spots may contain several cell
+          types.
+        </footer>
+      </article>
+      <aside id="right">
+        <section class="human">
+          <h2>
+            {{ScanSearch}}Cell inspector
+            <div class="arrows">
+              <button id="prev" aria-label="Previous cell">{{ChevronLeft}}</button
+              ><button id="next" aria-label="Next cell">{{ChevronRight}}</button>
+            </div>
+          </h2>
+          <div class="profile">
+            <div id="avatar"></div>
+            <div>
+              <strong id="label"></strong>
+              <div id="barcode"></div>
+            </div>
+          </div>
+          <div id="meta"></div>
+        </section>
+        <section class="human">
+          <h2>{{MapPin}}Local environment</h2>
+          <div id="region"></div>
+          <div class="sub" id="spot"></div>
+          <div id="fields"></div>
+          <button class="secondary wide" id="pulse">{{Droplets}}Release tracer here</button>
+        </section>
+        <section class="human">
+          <h2>{{Dna}}Gene expression</h2>
+          <select id="expr" class="wide">
+            <option value="region">Spatial cluster mean</option>
+            <option value="ref">Human type reference</option>
+          </select>
+          <div id="rna"></div>
+          <div id="units" class="sub"></div>
+        </section>
+        <section class="mouse">
+          <h2>{{Crosshair}}Mouse observation</h2>
+          <div id="selection"></div>
+          <div id="weights"></div>
+        </section>
+        <section class="mouse">
+          <h2>{{ChartNoAxesColumn}}Estimated human RNA</h2>
+          <div id="humanGenes"></div>
+          <p class="sub">
+            Mean log1p CP10K · top three reference types. Similarity weights are descriptive. No
+            individual human cell was measured here.
+          </p>
+        </section>
+      </aside>
+    </main>
+    <div class="credit">
+      <span>Lymphverve was created by Hyeonjun Jeon (KAIST).</span
+      ><span id="note">Human atlas · exploratory model</span>
+    </div>
+    <div role="alert" id="message" hidden></div>
+    <dialog id="methods">
+      <form method="dialog"><button aria-label="Close">{{X}}</button></form>
+      <div class="eyebrow">Lymphverve · Human LN · v14</div>
+      <h1>What the model represents</h1>
+      <p>
+        Each dot represents a single record in a closed sample. The reference has 53,275 lymph node
+        records across three Tabula Sapiens v1 donors, with original cell annotations, sequencing QC
+        and 1,349 linked clone labels. The default data contain metadata only. The cells and the
+        section come from different studies.
+      </p>
+      <h3>Human cells and trajectories</h3>
+      <p>
+        Use <code>v14/import_human.py --collection tabula</code>, <code>--input file.h5ad</code> or
+        <code>v14/census_ln.py</code> to prepare a small local JSON file. Load it under Cell atlas.
+        Data remain in your browser. RNA values and rooted diffusion distances stay attached to
+        their measured records. Missing roots yield no pseudotime. Context is a separate spatially
+        weighted distance from naive state profiles. Neither distance measures elapsed time or
+        lineage history.
+      </p>
+      <h3>Spatial evidence and simulation</h3>
+      <p>
+        The Visium V1 human LN section supplies the XY footprint, 3,991 spots and 34 inferred
+        abundance classes. The 20 region names are reference annotations. The GC score has AUROC
+        0.949 against manual labels on the same section. Visium cluster means and cross-tissue type
+        means describe groups. The 3D depth, the assignments of cells to spots and all subsequent
+        motion are modeled.
+      </p>
+      <p>
+        At time zero, the spatial prior samples a location from each cell type's abundance map.
+        Mixed uses uniform spots. A two-dimensional pressure network, advection, diffusion,
+        receptor-weighted guidance, a density penalty and persistent 3D motion then drive the
+        simulation. Modeled concentrations have relative units. No human turnover, clonal selection,
+        validated signaling kinetics or whole-organ anatomy is implied. A pulse adds an inert
+        tracer. Changing an input cohort, start or seed restarts time.
+      </p>
+      <h3>Mouse transfer</h3>
+      <p>
+        Provide CSV or TSV with <code>id,total</code>, optional
+        <code>sample,cell_type,x,y</code> and raw mouse gene counts. Use full library totals and at
+        least five matching genes. The 598-feature panel uses one-to-one Ensembl orthologs. Scores
+        below 0.35 or fewer than two detected genes yield no estimate. Type weights combine three
+        Tabula Sapiens means. This exploratory projection cannot establish human responses.
+      </p>
+      <p>
+        <a
+          href="https://github.com/3scape43veryth1ng/Lymphverve/blob/main/HUMAN.md"
+          target="_blank"
+          rel="noopener"
+          >Source studies, limitations and reproducibility ↗</a
+        >
+      </p>
+      <details>
+        <summary>Attribution and licenses</summary>
+        <pre id="notices"></pre>
+      </details>
+    </dialog>
+    <script>
+      /*app*/
+    </script>
+  </body>
+</html>

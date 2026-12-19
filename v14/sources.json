@@ -1,0 +1,70 @@
+{
+  "cells.csv": {
+    "url": "https://raw.githubusercontent.com/AidaKhaleghi/lymph-node-spatial/54a2c685d3de177bad255ef51dcce2ae5312be9e/results/04_cell_abundance_q05.csv",
+    "sha256": "59ae507c407b5623a767f13f8414456b48be4e31534967fbd08961ad98b145d5"
+  },
+  "labels.csv": {
+    "url": "https://raw.githubusercontent.com/qkrvlfg123/visium-lymph-node-spatial/bfec1868086b5a399095f22f5a17d24798263ef9/results/cluster_labels.csv",
+    "sha256": "540e7defedbdaa9a370026a6ef6a46fb3d7c1f966ea491aca6363e384903a997"
+  },
+  "genes.csv": {
+    "url": "https://raw.githubusercontent.com/qkrvlfg123/visium-lymph-node-spatial/bfec1868086b5a399095f22f5a17d24798263ef9/results/known_marker_means.csv",
+    "sha256": "d3638f245a8922f9b2f1f8194e61c86e77276bc5cf45183330de3ad578ccea7b"
+  },
+  "lymph.csv": {
+    "url": "https://raw.githubusercontent.com/Qasim-Hussain-Code/Spatial_Transcriptomics_Atlas/d7078a21cad848af5b15620d2f421b51a696d98f/data/Human_Lymph_Node/spatial/tissue_positions_list.csv",
+    "sha256": "32e0c92dc99f25f66e7512f7078b28ba2988198ea4d1d2a1c4f58ca429cde334"
+  },
+  "scale.json": {
+    "url": "https://raw.githubusercontent.com/Qasim-Hussain-Code/Spatial_Transcriptomics_Atlas/d7078a21cad848af5b15620d2f421b51a696d98f/data/Human_Lymph_Node/spatial/scalefactors_json.json",
+    "sha256": "616cf555325b5fa5a5a0a7b31c86cad56dde48987875949caae71022531ec159"
+  },
+  "ts1.csv.gz": {
+    "url": "https://raw.githubusercontent.com/czbiohub-sf/tabula-sapiens/bdc14ec6befc32f92e4c53823cd4471d777eba73/paper1/Fig3/metadata/TSP1_TSP15_metadata.csv.gz",
+    "sha256": "e824e4d5dc910125e22db40c6a54a7f4d9fe8a9ebc6256401c57a2ad8f8e8289"
+  },
+  "immune.tsv": {
+    "url": "https://raw.githubusercontent.com/czbiohub-sf/tabula-sapiens/bdc14ec6befc32f92e4c53823cd4471d777eba73/paper1/Fig3/data/processed_data/SuppTab6_BCRslashTCRSummary.tsv",
+    "sha256": "5811a0e321a656a74f9f2782049f6956e5ec82cb41f5082003bd72a7703d74dd"
+  },
+  "orth.tsv.gz": {
+    "url": "https://raw.githubusercontent.com/sriramdevadas/cellwarp/62ce95f8fd8833be7b8cda702c81495221ea1464/analysis/redteam/gate2/orthologs/human_mouse_biomart_raw_ens115.tsv.gz",
+    "sha256": "37be51db06091e683a35a144471729384f2e460a5b3be9e27f9d0c5ca6c9622e"
+  },
+  "tsmean.csv": {
+    "url": "https://raw.githubusercontent.com/sriramdevadas/cellwarp/62ce95f8fd8833be7b8cda702c81495221ea1464/output/phase2/scaled_35types/centroids_human_35.csv",
+    "sha256": "d15cdbad63ab1d338aab00eee18dafe4d60b0a3168fc29b62d4bd3260cca6472"
+  },
+  "tsm.csv": {
+    "url": "https://raw.githubusercontent.com/sriramdevadas/cellwarp/62ce95f8fd8833be7b8cda702c81495221ea1464/output/phase2/scaled_35types/centroids_mouse_35.csv",
+    "sha256": "f6ed30ac05c8c2b0bf70ce48cab62b1d5763474f3dcba17dbf8d3113bb27bbdd"
+  },
+  "gc.csv": {
+    "url": "https://raw.githubusercontent.com/osmanbeyoglulab/STAN/4925a004df1336158b83580dc05ddc02a69b8b8d/resources/lymphnode_annotation/manual_GC_annot.csv",
+    "sha256": "d98ca36ad91e0011d3e3c2ee30fa8a36264ad22e001e30712a2021b0b51308b0"
+  },
+  "mln.tsv": {
+    "url": "https://raw.githubusercontent.com/flalix/cell_cell_communication/b245f75209c9ba4dc742de88882dfef18f1cc53f/lymphoid_tissue/results/lymph01_mln_panel_by_celltype_age.tsv",
+    "sha256": "b1003a75174aaa676d96c75b914d48558adfd1bf4cb6e705ea65ae16f5409301"
+  },
+  "mb.tsv.gz": {
+    "url": "https://raw.githubusercontent.com/flalix/cell_cell_communication/b245f75209c9ba4dc742de88882dfef18f1cc53f/lymphoid_tissue/results/lymph02_bcell_subset_markers_all.tsv.gz",
+    "sha256": "3fa72753dbe08aec81a3f06b8bab223603b0f92cc9232d6b28ee3b2af4b35d92"
+  },
+  "hca.csv": {
+    "url": "https://raw.githubusercontent.com/sriramdevadas/cellwarp/62ce95f8fd8833be7b8cda702c81495221ea1464/analysis/redteam/revision/rv9_hca_centroids_corrected.csv",
+    "sha256": "a215a068ad34835fd78cfcbfeb95ff4e807f5327d5f308cb055183a92615e0a5"
+  },
+  "rega.tsv": {
+    "url": "https://raw.githubusercontent.com/flalix/cell_cell_communication/b245f75209c9ba4dc742de88882dfef18f1cc53f/lymphoid_tissue/results/lymph01_region_labels.tsv",
+    "sha256": "8462464ce463fee5d98edc840cdd50c9df45e5d331cf40a5a7d06db62a3e39c4"
+  },
+  "lr.tsv": {
+    "url": "https://raw.githubusercontent.com/flalix/cell_cell_communication/b245f75209c9ba4dc742de88882dfef18f1cc53f/lymphoid_tissue/results/lymph04_liana_reference_supported.tsv",
+    "sha256": "d6e2ea0839c313dbbf025babdd22c09126512126cdc6406a09c72c86596764e5"
+  },
+  "l01.tsv": {
+    "url": "https://raw.githubusercontent.com/flalix/cell_cell_communication/b245f75209c9ba4dc742de88882dfef18f1cc53f/lymphoid_tissue/results/lymph01_reference_obs_levels.tsv",
+    "sha256": "26e38577f635f46c311f3bfb6061711561291494bf61302479548bad93799acf"
+  }
+}

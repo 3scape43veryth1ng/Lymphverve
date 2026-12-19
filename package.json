@@ -1,10 +1,10 @@
 {
   "name": "lymphverve",
-  "version": "13.0.0",
-  "description": "Spatial, mechanical and signaling simulation of the mouse lymph node",
+  "version": "14.0.0",
+  "description": "Human lymph node atlas projection, spatial simulation and mouse comparison",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "build": "node build-organ.js --network",
+    "build": "node v14/build.js && node build-organ.js --network",
     "start": "python3 -m http.server 5173 --bind 127.0.0.1",
     "build:mouse": "node build-mouse.js",
     "examples:mouse": "node mouse/batch.js",
@@ -31,7 +31,10 @@
     "test:network": "node --test tests/network.test.js",
     "research:network": "node v10/assays.js",
     "build:classic": "node build.js",
-    "compare:network": "node v10/compare.js"
+    "compare:network": "node v10/compare.js",
+    "build:human": "node v14/build.js",
+    "test:human": "node --test tests/human.test.js",
+    "audit:human": "node v14/audit.js"
   },
   "repository": {
     "type": "git",

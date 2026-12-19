@@ -2,7 +2,9 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
-Lymphverve is an interactive mouse lymph node model. It asks whether separate B-rich regions persist as lymphocytes move, leave, return and turn over. The multiscale model starts from a projected mouse Visium section and sampled cell profiles. Optional anatomical landmarks initialize three cortical clusters and adjacent stromal states once. The mixed start tests formation without an initial zone map or mature FDC clusters. Both experiments release cells to local dynamics.
+The default **human lymph node** workspace links 53,275 individual Tabula Sapiens v1 records to a separate Visium section with 3,991 matched spots. Explore the projected 3D cohort, inspect a 2D hex grid, compare spatial and mixed starts, or import human RNA from a local H5AD or CZ CELLxGENE Census. The bundled human records contain annotations and sequencing quality measures. Their gene panels are group averages. Measured per-cell RNA requires an import. [Human methods, data provenance and tests](HUMAN.md).
+
+The **mouse** workspace retains the separate multiscale, recirculation and molecular experiments. A mouse transfer view in the human workspace estimates reference expression from mouse count tables using one-to-one orthologs. All human coordinates assigned to dissociated cells are modeled.
 
 This is research software. The anatomy is generated, the rate constants are partly hypothetical, and a detected cluster is an operational endpoint. The software has no clinical use.
 
@@ -18,7 +20,9 @@ npm run build
 npm test
 ```
 
-Open **Lymphverve-Network.html** in a current Chromium browser. The file contains the UI, workers, fonts and built-in references. No local server, GPU or data upload is required. For a clean clone the optional trained RNA model, candidate catalog, MD summary and experiment recordings start empty. See [Research guide](NETWORK.md) to reproduce them locally.
+Open **Lymphverve-Human.html** in a modern browser. This offline simulation needs no Python, server or GPU. For a human-only build use `npm run build:human`. The optional local importers are `Human-import.cmd` on Windows and `bash Human-import.command` on macOS. They require Python 3.11+ and a connection to install dependencies.
+
+For the previous mouse experiments, open **Lymphverve-Network.html** in a current Chromium browser. The file contains the UI, workers, fonts and built-in references. No local server, GPU or data upload is required. For a clean clone the optional trained RNA model, candidate catalog, MD summary and experiment recordings start empty. See [Research guide](NETWORK.md) to reproduce them locally.
 
 Windows users can set the project folder when cloning in PowerShell.
 
@@ -31,7 +35,7 @@ npm run build
 
 On macOS the corresponding clone command is `git clone https://github.com/3scape43veryth1ng/Lymphverve.git ~/Projects/Lymphverve`. Run npm from the cloned directory. Use `git pull --ff-only` to update a clean working copy, then reinstall and rebuild if dependencies changed. Keep personal inputs in `private/`. Never publish an HTML bundle or session file containing restricted data.
 
-## Multiscale experiments
+## Mouse multiscale experiments
 
 See [mouse and human atlas sources](ATLAS_SOURCES.md) for coverage, tissue provenance and limits on cross-species transfer.
 

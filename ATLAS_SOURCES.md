@@ -2,9 +2,9 @@
 
 Lymphverve was created by Hyeonjun Jeon (KAIST).
 
-The active simulator uses a **mouse** reference. The human sources below are candidate comparisons. Human expression matrices and anatomical coordinates have not been imported into the mouse model.
+The default **human** workspace uses the Tabula Sapiens v1 author roster, V1 Human Lymph Node spatial summaries, pooled lymphoid profiles and CELLxGENE Census derivatives. See [the human data ledger](HUMAN.md). The separate mouse model retains its own empirical scales and inputs.
 
-## What the current model uses
+## Mouse model inputs
 
 | Source | Material used | Boundaries |
 | --- | --- | --- |
@@ -21,12 +21,12 @@ See [pinned input hashes](atlas/provenance.json), [reference rights](THIRD_PARTY
 * [GSE172526](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE172526) and [Pezoldt et al.](https://github.com/jpezoldt/LymphNode_StromaCell_Ontogeny) provide a separate stromal ontogeny reference. It could test the assumed initial stromal state across developmental stages.
 * The CELLxGENE collection *Immune microniches shape intestinal Treg function* includes mesenteric lymph nodes. Its Global dataset ID is `db83a61c-64d9-4266-bfcb-3d1469e42824`. Subset on tissue first. Pooling it with peripheral nodes could conflate regional differences with cell states.
 
-## Human candidates by use
+## Human resources by use
 
 | Question | Human reference | Sampling implications |
 | --- | --- | --- |
 | How do cells differ between organs? | [Domínguez Conde et al.](https://doi.org/10.1126/science.abl5197), [CELLxGENE collection](https://cellxgene.cziscience.com/collections/62ef75e4-cbea-454e-a0ce-998ec40223d3) | The Global dataset includes thoracic and mesenteric lymph nodes, blood, spleen, marrow and thymus. It lists 329,762 cells across tissues in the catalog snapshot. These are cross-sectional samples. |
-| What does an anatomically defined human LN contain? | [Tabula Sapiens](https://doi.org/10.1126/science.abl4896), [collection](https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5), dataset `18eb630b-a754-4111-8cd4-c24ec80aa5ec` | The Lymph_Node entry lists 53,275 cells from normal inguinal lymph node tissue. This count refers to the indexed dataset, not the total cells in a node. |
+| What does an anatomically defined human LN contain? | [Tabula Sapiens](https://doi.org/10.1126/science.abl4896), [collection](https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5), dataset `18eb630b-a754-4111-8cd4-c24ec80aa5ec` | The catalog groups 53,275 records under an inguinal label. The authors' per-record anatomical positions identify 8,683 inguinal, 4,700 supradiaphragmatic and 39,892 unspecified observations. Use the per-record field for site analysis. These are sampled cells across three donors. |
 | How should regions and cell types be named? | [HuBMAP Human Reference Atlas lymph node ASCT+B](https://doi.org/10.48539/HBM437.JQVC.953) and [ontology checks](https://github.com/hubmapconsortium/ccf-validation-tools/blob/4795c29e5261fb304f2b518de731535bcbf3dbeb/docs/Lymph_node/README.md) | Harmonize the subcapsular sinus, primary follicles, interfollicular cortex, light zone, HEV, cell types and markers. Structure names do not provide donor-level expression or dynamics. |
 | Where are the transcripts? | [Human lymph node Visium](https://www.10xgenomics.com/datasets/human-lymph-node-1-standard-1-0-0) and [Xenium Prime preview](https://www.10xgenomics.com/datasets/preview-data-xenium-prime-gene-expression) | Visium provides capture spots. Xenium Prime includes a reactive FFPE lymph node. Keep the reactive sample separate from resting controls. |
 | What stromal states vary with inflammation? | [Human LN FRC analysis](https://github.com/mluetge/humanLN24) with [E-MTAB-13857](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-13857) and [E-MTAB-13861](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-13861) | Check sampling and inflammation before transferring a stromal label. |
