@@ -1,7 +1,7 @@
 <section id="net10" hidden>
   <div class="ahead">
     <div>
-      <small class="eyebrow10">LYMPHVERVE　/　11　　MOUSE LYMPH NODE</small>
+      <small class="eyebrow10">LYMPHVERVE　/　12　　MOUSE LYMPH NODE</small>
       <h1>Signaling and lymphatic response</h1>
       <p id="context10" aria-live="polite">Initializing model</p>
     </div>
@@ -26,7 +26,8 @@
       </p>
       <label
         >Spatial model<select id="space10">
-          <option value="emergence">Emergence</option>
+          <option value="anatomical">Anatomy at time zero</option>
+          <option value="emergence">Mixed · emergence</option>
           <option value="pbs">Population · PBS section</option>
           <option value="individual">Individual · registered</option>
         </select></label
@@ -37,6 +38,11 @@
           <option value="explore">Include hypotheses</option>
         </select></label
       >
+      <p>
+        Time-zero anatomy initializes cortical B clusters, T cells and local stromal states. No zone
+        map remains after setup. The 2 s solver uses v11 traffic. Use Recirculation for multi-day
+        turnover.
+      </p>
       <div class="banks10">
         <label
           >FRC<select id="frc10">

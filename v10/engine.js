@@ -1,3 +1,4 @@
+import { banks, prepattern } from '../v12/initial.js'
 import { Recirculation } from '../v11/traffic.js'
 import { scheduled } from './predict.js'
 import { organizer } from './lineage.js'
@@ -286,7 +287,12 @@ export function model(
     throw Error('Load a registered spatial reference first.')
   if (options.mode === 'emergence' && conditioning)
     throw Error('Emergence cannot use a spatial prior')
-  const init = options.bankF ? matched(options.bankF, options.bankP) : initial
+  if (options.anatomicalStart && (conditioning || options.mode !== 'emergence'))
+    throw Error('Choose either an initial template or a registered reference')
+  const material = options.bankF
+    ? matched(options.bankF, options.bankP, options.anatomicalStart ? banks : undefined)
+    : initial
+  const init = options.anatomicalStart ? prepattern(material) : material
   return new Organ(
     { quickContact: true, ...options },
     atlas,

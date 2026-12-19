@@ -27,13 +27,14 @@ const css = (
   read('boundary/ui.css') +
   read('atlas/style.css') +
   read('organ/style.css') +
-  (v10 ? read('v10/style.css') + read('v11/style.css') : '') +
+  (v10 ? read('v10/style.css') + read('v11/style.css') + read('v12/style.css') : '') +
   (study ? read('study/pane.css') : '')
 ).replace(/FONT([01])/g, (_, n) => fs.readFileSync('node_modules/' + fonts[n]).toString('base64'))
-const [js, worker, phys] = await Promise.all([
+const [js, worker, phys, circulation] = await Promise.all([
   bundle(v10 ? 'v10/app' : 'organ/ui'),
   v10 ? '' : bundle('atlas/worker'),
   bundle(v10 ? 'v10/worker' : 'organ/worker'),
+  v10 ? bundle('v12/worker') : '',
 ])
 const library = gzipSync(
   JSON.stringify(
@@ -117,7 +118,7 @@ if (v10) {
     .replace(
       'Lymphverve <span>08</span>',
       () =>
-        '<span class="brand10"><b>Lymphverve <em>11</em></b><button id="credit10" title="' +
+        '<span class="brand10"><b>Lymphverve <em>12</em></b><button id="credit10" title="' +
         credit +
         '">Hyeonjun Jeon (KAIST)</button></span>',
     )
@@ -132,10 +133,10 @@ if (v10) {
         terms +
         '</pre></dialog>',
     )
-    .replace('Lymphverve · Mouse LN', 'Lymphverve · Homeostasis')
+    .replace('Lymphverve · Mouse LN', 'Lymphverve · Recirculation')
     .replace(
       '<button data-tab="slice">',
-      '<button data-tab="home11">Homeostasis</button><button data-tab="net10">Signaling</button><button data-tab="slice">',
+      '<button data-tab="turn12">Recirculation</button><button data-tab="home11">Homeostasis</button><button data-tab="net10">Signaling</button><button data-tab="slice">',
     )
     .replace(/<button data-tab="evidence8">[\s\S]*?<\/nav>/, '</nav>')
     .replace(/<section id="lab" hidden>[\s\S]*?<\/main>/, '</main>')
@@ -148,7 +149,11 @@ if (v10) {
     .replace('id="run7"', 'hidden id="run7"')
     .replace(
       '<section id="organ">',
-      () => read('v11/pane.html') + read('v10/pane.html') + '<section id="organ">',
+      () =>
+        read('v12/pane.html') +
+        read('v11/pane.html') +
+        read('v10/pane.html') +
+        '<section id="organ">',
     )
     .replace(
       '<div id="layers8"></div>',
@@ -165,6 +170,10 @@ if (v10) {
     .replace(
       '<script id="record8"',
       () =>
+        '<script id="worker12" type="text/plain">' +
+        circulation +
+        '</script>' +
+        blob('study12', 'v12/results/study.json') +
         blob('md10', 'v10/results/molecular.json') +
         blob('balance11', 'v11/results/balance.json') +
         blob('legacyHex11', 'v10/results/hex.json') +

@@ -4,7 +4,7 @@ Lymphverve was created by Hyeonjun Jeon (KAIST).
 
 The supported release studies the adult mouse lymph node. It includes a browser experiment, a headless simulation and an observer that cannot write back to the dynamics. Numerical experiments check hypotheses within a reduced model. Independent animal measurements are still required.
 
-The current browser starts with the [open homeostasis model](HOMEOSTASIS.md). The historical commands below use the legacy cell boundary when no input file specifies `"homeostasis": true`. To use the open model in a batch, supply `v11/resting.json` or include that flag inside your input file's `cfg` object.
+The 3D viewer starts with a one-time anatomical template and the [open homeostasis model](HOMEOSTASIS.md). See the [multi-day model](RECIRCULATION.md) for recirculation, developmental input, survival and proliferation. The historical commands below use the legacy cell boundary when no input file specifies `"homeostasis": true`. To use the open model in a batch, supply `v11/resting.json` or include that flag inside your input file's `cfg` object.
 
 ## Run an experiment
 
@@ -76,7 +76,7 @@ The generated mouse geometry retains capsule, subcapsular and medullary sinuses,
 
 The 252 µm organ is a scaled model. The 1 mm setting uses representative particles and disables single-cell follicle tracking. Neither reproduces an individual whole node at cellular resolution. The optional LTi/LTo history changes LTβR sensitivity through proximity to vessels and graph relaxation. Its steps have no embryonic age calibration. See [Bénézech et al. on organizer maturation](https://pubmed.ncbi.nlm.nih.gov/?term=Benezech+ontogeny+stromal+organizer+cells+lymph+node) and [Jarjour et al. on FDC fate mapping](https://doi.org/10.1084/jem.20132409).
 
-**Emergence** excludes spatial covariates. It retains fixed anatomical boundaries, nonspatial RNA priors, type-specific migration and stromal interactions. **Population** projects 369 PBS Visium spots from GSE173778 onto the material midplane by principal axes. Only Cxcl13, Ccl19 and Ccl21a emission weights enter this projection. A 2D section cannot reveal the tissue depth or supply a true individual twin. **Individual** requires already registered coordinates, animal, site and registration provenance. The implementation trusts the supplied transform. A conditioned simulation must be evaluated on held-out data.
+**Anatomy at time zero** initializes a cortical template and discards its spatial scores before dynamics begin. **Mixed · emergence** excludes spatial covariates. It retains fixed anatomical boundaries, nonspatial RNA priors, type-specific migration and stromal interactions. **Population** projects 369 PBS Visium spots from GSE173778 onto the material midplane by principal axes. Only Cxcl13, Ccl19 and Ccl21a emission weights enter this projection. A 2D section cannot reveal the tissue depth or supply a true individual twin. **Individual** requires already registered coordinates, animal, site and registration provenance. The implementation trusts the supplied transform. A conditioned simulation must be evaluated on held-out data.
 
 ### 2. Mechanics and transport
 

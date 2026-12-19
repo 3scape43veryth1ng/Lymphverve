@@ -259,7 +259,13 @@ export function dashboard({ send, run, scene, scale }) {
     try {
       if (restart) return committed
       const space = $('space10').value
-      const data = space === 'emergence' ? null : space === 'pbs' ? population(pbs) : spatial
+      cfg.anatomicalStart = space === 'anatomical'
+      const data =
+        cfg.anatomicalStart || space === 'emergence'
+          ? null
+          : space === 'pbs'
+            ? population(pbs)
+            : spatial
       if (space === 'individual' && !data) throw Error('Choose an individual dataset.')
       if (data) cfg.length = data.length
       cfg.assayBoth = true

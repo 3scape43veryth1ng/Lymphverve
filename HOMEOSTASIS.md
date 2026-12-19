@@ -2,6 +2,8 @@
 
 Lymphverve was created by Hyeonjun Jeon (KAIST).
 
+These instructions concern v11. In the current two-second viewer select **Mixed · emergence** under **Signaling** to reproduce the v11 mixed-start experiment. For the independent multi-day solver see [Recirculation](RECIRCULATION.md).
+
 The question is whether lymphocyte traffic, three-dimensional sorting and stromal feedback can support stable populations and separate B-rich regions at the same time. The browser opens with the **open** boundary model. Select **Homeostasis** to read the current ledger and **Boundary settings** to switch models. Select **Legacy** to reproduce the previous one-pass entry and limited contraction. Use **Apply and restart** after changing a boundary model, PNAd availability or receptor sensitivity. The 3D controls for entry, exit and pressure can be changed during a live run. Export state and history before restarting.
 
 ## Reproduce the paired experiment

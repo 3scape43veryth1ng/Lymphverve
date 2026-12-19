@@ -1,0 +1,33 @@
+{
+  "geometry": "Mouse, 252 µm, synthetic vasculature, initial P = 301",
+  "F": [301, 302, 303, 304],
+  "streams": [
+    { "M": 401, "traffic": 402 },
+    { "M": 403, "traffic": 404 }
+  ],
+  "hours": 168,
+  "challenge": { "dose": 1, "start": 24, "duration": 6 },
+  "observationMinutes": 10,
+  "frameHours": 6,
+  "screen": {
+    "lastHours": 48,
+    "countLimit": 0.05,
+    "volumeLimit": 0.05,
+    "lineageLimit": 0.1,
+    "shareLimit": 0.05,
+    "dayMeanChange": 0.01,
+    "terminalPairHours": 24,
+    "threshold": 70
+  },
+  "controls": {
+    "noSource": { "marrow": 0, "thymus": 0 },
+    "noReturn": { "recirculate": 0, "hours": 48 },
+    "lowIL7": { "il7": 0.1, "hours": 72 },
+    "lowBAFF": { "baff": 0.1, "hours": 72 },
+    "noTaxis": { "taxis": 0, "hours": 72 },
+    "pulseNoIFN": { "dose": 1, "ifng": 0 },
+    "pulseNoGrowth": { "dose": 1, "vegf": 0 },
+    "pulseAnti": { "dose": 1, "th2": 0.4, "th17": 0.4 },
+    "pulseNoDivision": { "dose": 1, "proliferation": 0 }
+  }
+}

@@ -2,7 +2,7 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
-Lymphverve is an interactive mouse lymph node model. It asks whether mixed naïve B and T cells can develop separate, persistent B-rich regions in response to tissue geometry, fluid flow, stromal remodeling and local signals. The emergence experiment starts without a B or T zone map, a prescribed number of follicles or mature FDC clusters.
+Lymphverve is an interactive mouse lymph node model. It asks whether separate B-rich regions persist as lymphocytes move, leave, return and turn over. The anatomical start initializes three cortical clusters and adjacent stromal states once. The mixed start tests formation without an initial zone map or mature FDC clusters. Both experiments release cells to local dynamics.
 
 This is research software. The anatomy is generated, the rate constants are partly hypothetical, and a detected cluster is an operational endpoint. The software has no clinical use.
 
@@ -31,7 +31,13 @@ npm run build
 
 On macOS the corresponding clone command is `git clone https://github.com/3scape43veryth1ng/Lymphverve.git ~/Projects/Lymphverve`. Run npm from the cloned directory. Use `git pull --ff-only` to update a clean working copy, then reinstall and rebuild if dependencies changed. Keep personal inputs in `private/`. Never publish an HTML bundle or session file containing restricted data.
 
-## Lymphocyte traffic and homeostasis
+## Seven-day studies
+
+Open **Recirculation** and choose a recorded experiment if available, or select **Run simulation**. Compare an anatomical start with a mixed start, change FRC seeds and follow cell identities through blood and lymph. The time slider uses recorded 3D frames. Click a cell for lineage, clone, return visits and relative expression scores. Use **Save trajectory** for the current experiment. The top bar exports the separate two-second model.
+
+See [Recirculation and challenge](RECIRCULATION.md) for the fast model, sources, limitations, headless runs, controls and 14-day follow-up. The fast solver uses a three-dimensional material lattice with stochastic cell exchanges. It does not run the two-second molecular model or use its trained RNA predictions.
+
+## Two-second model and homeostasis
 
 The **Homeostasis** tab shows admitted and waiting lymphocytes, T and B exits, relative tissue volume, spatial mixing and pair persistence. The open model couples HEV supply to wall area and chemokines, lymphatic capture to S1PR1 and flow, and strain to packing and stromal tension. The initial cell count does not control recruitment. No hard floor limits contraction. The settings under **Signaling** retain the legacy equations for paired comparisons.
 
@@ -41,7 +47,7 @@ See [Homeostasis experiments](HOMEOSTASIS.md) for assumptions, literature, indep
 
 1. In **3D model**, pause the run. Rotate with a drag, zoom with the wheel and select a single cell. Turn on the FRC network and inspect a soluble field.
 2. In **Signaling**, select the cell or a nearby endothelial patch. Compare local concentration, receptor occupancy, effective response and downstream variables. The evidence table explains which rules are active.
-3. Keep **Emergence**, **Baseline** and zero antigen for a naïve experiment. Set an FRC seed, placement seed and motion seed independently. Use **Apply and restart**. A crossed seed uses a different initialization procedure from the single seed on the 3D page.
+3. Choose **Anatomy at time zero** to test maintenance or **Mixed · emergence** to test formation. Keep **Baseline** and zero antigen for a resting experiment. Set an FRC seed, placement seed and motion seed independently. Use **Apply and restart**. A crossed seed uses a different initialization procedure from the single seed on the 3D page.
 4. Inspect the **2D section** next to a mouse PBS Visium reference. Change the plane, depth, thickness and hexagon pitch. The tissue and section have independent coordinate systems.
 5. In **Data integration**, map labels and inspect proposed weights before starting a data-informed run. Open **Kinome** to inspect curated mouse proteins and available Cα structures.
 
@@ -49,6 +55,7 @@ See [Homeostasis experiments](HOMEOSTASIS.md) for assumptions, literature, indep
 
 - [NETWORK.md](NETWORK.md) covers model assumptions, evidence, data formats, commands and interpretation.
 - [THIRD_PARTY.md](THIRD_PARTY.md) identifies external assets, terms and source records.
+- `v12/` contains the multi-day circulation model, pulse response, 3D replay and verification scripts.
 - `v11/` contains the open boundary model, homeostasis panel, controls and spatial audit.
 - `v10/` contains the extensible reaction engine, tissue coupling, English dashboard, optional RNA and molecular calculations, and paired experiment analysis.
 - `organ/`, `atlas/`, `boundary/`, `naive/`, `mouse/`, `interaction/`, `follicle/` and `study/` contain the shared physical, analysis and visualization code. `src/` and `scripts/` retain the original prototype. Start with `v10/app.js` for the browser or `v10/experiment.js` for a batch.

@@ -1,0 +1,208 @@
+<section id="turn12" hidden>
+  <div class="head12">
+    <div>
+      <small class="eyebrow10">LYMPHVERVE　/　12　　LONGITUDINAL STUDY</small>
+      <h1>Lymphocyte recirculation</h1>
+      <p>Mouse lymph node · 252 µm · 3D material lattice · one-minute steps</p>
+    </div>
+    <div class="buttons12">
+      <button id="export12" disabled>Export CSV</button
+      ><button id="json12" disabled>Save trajectory</button><button id="fine12">2 s model</button>
+    </div>
+  </div>
+  <article id="archiveWrap12" hidden class="bar12">
+    <div class="buttons12">
+      <b>Recorded experiment</b
+      ><select id="archiveSelect12" aria-label="Recorded trajectory"></select>
+    </div>
+    <span id="archiveHint12">First motion stream · other runs in the study table</span>
+  </article>
+  <div class="app12">
+    <article class="form12">
+      <div class="head12">
+        <h2>New experiment</h2>
+        <button id="reset12">Defaults</button>
+      </div>
+      <label
+        >Initial organization<select id="pattern12">
+          <option value="anatomical">Anatomical · released at 0 h</option>
+          <option value="mixed">Mixed · HEV placement</option>
+        </select></label
+      >
+      <div class="cols12">
+        <label
+          >FRC seed<select id="f12">
+            <option>301</option>
+            <option>302</option>
+            <option>303</option>
+            <option>304</option>
+          </select></label
+        >
+        <label
+          >Duration<select id="hours12">
+            <option value="1">1 h</option>
+            <option value="24">24 h</option>
+            <option value="72">72 h</option>
+            <option value="168" selected>7 days</option>
+            <option value="336">14 days</option>
+          </select></label
+        >
+        <label
+          >Motion seed<input id="motion12" type="number" min="1" max="2147483647" value="401"
+        /></label>
+        <label
+          >Traffic seed<input id="traffic12" type="number" min="1" max="2147483647" value="402"
+        /></label>
+      </div>
+      <label
+        >Input<select id="dose12">
+          <option value="0">Resting · no antigen</option>
+          <option value="1">Soluble antigen pulse</option>
+        </select></label
+      >
+      <div class="cols12" id="pulse12" hidden>
+        <label>Start (h)<input id="start12" type="number" min="0" max="335" value="24" /></label>
+        <label>Length (h)<input id="duration12" type="number" min="1" max="72" value="6" /></label>
+      </div>
+      <details>
+        <summary>Supply and signaling</summary>
+        <div id="inputs12" class="cols12"></div>
+        <p>
+          Source units are model cells per hour. Other inputs multiply relative signals or are
+          fractions. Th2 and Th17 inhibition are optional hypotheses.
+        </p>
+      </details>
+      <div class="buttons12">
+        <button class="primary" id="run12">Run simulation</button
+        ><button id="cancel12" hidden>Stop</button>
+      </div>
+      <p id="status12" role="status">Run locally in a worker. No network or GPU required.</p>
+      <p class="fine12">
+        The initial template sets three cortical B clusters and local stromal states. Only cells,
+        vessels, FRC links and dynamic signals remain after setup.
+      </p>
+    </article>
+    <article class="view12">
+      <div class="bar12">
+        <h2 id="title12">Tissue view</h2>
+        <select id="color12" aria-label="Color cells by">
+          <option value="-1">Cell type</option>
+        </select>
+      </div>
+      <div class="canvas12">
+        <canvas id="view12" aria-label="Interactive lymph node"></canvas
+        ><span id="empty12">Run a simulation to inspect individual cells</span>
+      </div>
+      <div class="bar12">
+        <div class="buttons12">
+          <label><input id="net12" type="checkbox" />FRC</label
+          ><label><input id="vessels12" type="checkbox" checked />Vessels</label
+          ><label><input id="slice12" type="checkbox" />Section</label>
+        </div>
+        <button id="center12">Reset view</button>
+      </div>
+      <div class="buttons12 timeline12">
+        <button id="play12" disabled>Play</button
+        ><input id="time12" aria-label="Frame" type="range" min="0" max="0" value="0" disabled /><b
+          id="hour12"
+          >0 h</b
+        >
+      </div>
+      <p id="legend12">
+        <span class="t12">● T cells</span>　<span class="b12">● B cells</span>　Drag to rotate ·
+        scroll to zoom · click to inspect
+      </p>
+    </article>
+    <article id="right12">
+      <h2>Current frame</h2>
+      <div id="live12"></div>
+      <h3 id="cell12">Cell inspection</h3>
+      <p id="identity12">Choose a lymphocyte in the 3D view.</p>
+      <div id="genes12"></div>
+      <p class="fine12">
+        Relative response scores range from 0 to 1. They are mechanistic proxies. No RNA fit is
+        applied to these trajectories.
+      </p>
+    </article>
+  </div>
+  <article id="curves12" hidden>
+    <div class="bar12">
+      <h2>Trajectory</h2>
+      <span id="criterion12"></span>
+    </div>
+    <div class="plots12" id="charts12"></div>
+    <div class="bar12">
+      <h3>Flux through the selected frame</h3>
+      <span>Only admitted cells count as HEV entries</span>
+    </div>
+    <div class="scroll10" id="ledger12"></div>
+    <p id="note12"></p>
+  </article>
+  <article id="sections12" hidden>
+    <div class="bar12">
+      <h2>Matched tissue sections</h2>
+      <span>Central 24 µm slab · 9 µm hexagons · material coordinates</span>
+    </div>
+    <div class="sectionPair12">
+      <div>
+        <h3>Time zero</h3>
+        <canvas width="600" height="440" id="sectionStart12"></canvas>
+      </div>
+      <div>
+        <h3 id="sectionHour12">Selected time</h3>
+        <canvas width="600" height="440" id="sectionNow12"></canvas>
+      </div>
+    </div>
+    <p id="sectionNote12"></p>
+  </article>
+  <article id="cohort12" hidden>
+    <div class="bar12">
+      <h2>Seven-day study</h2>
+      <label
+        >Show<select id="arm12">
+          <option value="rest">Resting · anatomical</option>
+          <option value="mixed">Resting · mixed</option>
+          <option value="pulse">Antigen pulse</option>
+          <option value="controls">Mechanism checks</option>
+        </select></label
+      >
+    </div>
+    <p id="conclusion12"></p>
+    <div class="scroll10" id="cohortTable12"></div>
+    <p>
+      Balance covers the last 48 h. Compare total count and volume to ±5% of baseline, each lineage
+      to ±10% and B share to ±5 percentage points. The last two daily means must differ by ≤1% of
+      initial count. Pairs require two distinct FDC-associated regions for the final 24 h at 70% B.
+    </p>
+  </article>
+  <article>
+    <h2>Interpretation</h2>
+    <div class="plots12">
+      <div>
+        <h3>Circulation</h3>
+        <p>
+          Thymic output and transitional B cells supply a finite blood pool after a delay. HEV entry
+          depends on arrest, local chemokines and space. Lymphocytes return through lymph after
+          S1PR1-dependent capture.
+        </p>
+      </div>
+      <div>
+        <h3>Scale</h3>
+        <p>
+          The fast solver averages short steps into stochastic exchanges and local fields. It shares
+          anatomy, the pressure solver and the follicle assay with the 2 s model. Rates are
+          exploratory. A seeded cluster tests maintenance.
+        </p>
+      </div>
+      <div>
+        <h3>Stimulation</h3>
+        <p>
+          A synthetic pulse can activate antigen-responsive cells, change homing, trigger division
+          and alter lymphatic surface. The model cannot infer germinal centers, somatic mutation or
+          terminal cell identities.
+        </p>
+      </div>
+    </div>
+    <p class="fine12">Lymphverve was created by Hyeonjun Jeon (KAIST).</p>
+  </article>
+</section>

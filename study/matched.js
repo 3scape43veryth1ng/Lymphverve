@@ -4,8 +4,9 @@ import { cell, density, initial, network } from '../organ/seed.js'
 import { rewire } from './rewire.js'
 import { distance3 } from '../organ/anatomy.js'
 
-export function matched(F, P) {
-  if (![301, 302].includes(F) || ![301, 302].includes(P)) throw Error('Choose bank 301 or 302')
+export function matched(F, P, banks = [301, 302]) {
+  if (!banks.includes(F) || !banks.includes(P) || !banks.includes(301))
+    throw Error('Choose an available seed bank')
   return (cfg, unit, share) => {
     if (cfg.length !== 252 || cfg.init !== 'access')
       throw Error('The matched bank uses 252 µm, HEV.')
@@ -13,7 +14,7 @@ export function matched(F, P) {
     const gap = Math.cbrt((Math.SQRT2 * 0.825) / density) / (unit * Math.SQRT2)
     const lattice = (p) =>
       Math.round(p.x / gap) + 128 * Math.round(p.y / gap) + 16384 * Math.round(p.z / gap)
-    for (const seed of [301, 302]) {
+    for (const seed of banks) {
       const free = []
       const s = initial({ seed, init: 'access' }, unit, share, free)
       sets[seed] = { ...s, free }

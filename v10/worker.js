@@ -79,7 +79,7 @@ function extras(sim) {
     ]),
     trace: trace(sim),
     audit: net.registry.audit,
-    label: net.conditioning?.label ?? 'Emergence',
+    label: net.conditioning?.label ?? (sim.cfg.anatomicalStart ? 'Anatomical start' : 'Emergence'),
   }
 }
 install({
