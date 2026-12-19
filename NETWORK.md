@@ -43,6 +43,7 @@ python -m pip install -r v10/requirements.txt
 python v10/sweep.py --folder v10/local
 python v10/analyze.py v10/local v10/results
 node v10/diagnose.js v10/local v10/results
+python v10/report.py v10/results
 npm run build
 ```
 
@@ -52,6 +53,10 @@ npm run build
 - `analyze.py` checks factor hashes, common settings and input fingerprints, expected times, solver residuals, cell balance, starting FDC state, and activation scores in sampled unstimulated cells. It saves time courses, endpoints, paired effects, section summaries, HDF5 positions, two JSON tables for the UI and a credit file. Effects use 302 minus 301 with other factors fixed. M303 provides a third motion replicate. `--partial` is for inspecting available runs, and cannot establish completion.
 - `diagnose.js` rebuilds the original graph, verifies its hash, and reports graph statistics in `frc.csv`. It reads the rounded hourly coordinates back in the material frame and cross-checks the online count and giant flag. The `online_match` column in `topology.csv` identifies exact agreements. A mismatch near a threshold warrants checking precision before interpretation.
 - The replay compares tissue probes, whole support, face-only neighbors and a half-pitch shift of 6 µm along each axis. `external_bridge=1` means the two largest separate tissue components at 70% belong to the same component on whole support. Blank means there were too few tissue components. The saddle is the largest possible minimum B fraction along paths between the same two 75% tissue cores. A saddle above 70% connects those cores under the corresponding mask. Changing support changes the observer, with no change to cell trajectories.
+
+The additional composition check in `topology.csv` holds the local-to-global B/T odds ratio constant. It replaces the 70% threshold by the probability corresponding to odds of `(7/3) × (B/T at observation)/(B/T initially)`. The adjusted columns describe hourly components and giant flags only. They do not recalculate persistence. This checks the detector’s response to a changing global mixture, leaving the physical effects of changing cell counts intact. Inspect `N`, `entered`, `exited`, `B`, `T` and `volume` in `timecourses.csv` before interpreting an unstimulated run as homeostasis. The mechanical scale cannot shrink below 99% of its starting length.
+
+The report generator requires complete time courses, endpoints, graph diagnostics and paired effects. It writes `v10/results/report.html`. Change the live threshold and probe support in the first table. Later tables retain their specified settings. If present, matching optional files named `conditions.json`, `assays.json`, `omics.json` and `molecular.json` in the same folder supply separate contextual checks. After installing Playwright, run `python tests/network_report.py` to verify all six display combinations and print a PDF.
 
 ### What counts as persistence
 

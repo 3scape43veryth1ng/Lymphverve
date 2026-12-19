@@ -20,11 +20,21 @@ const mode = (o, labels) => {
   o.samples()
   return components(o.points, 0.7)
 }
-export function topology(data, options = {}) {
+// Keep the local-to-global B:T odds ratio of the 70% baseline cut fixed.
+// This sensitivity check cannot modify motion or the primary time series.
+export function adjustedThreshold(initial, current) {
+  if (![initial.B, initial.T, current.B, current.T].every((x) => Number.isFinite(x) && x > 0))
+    throw Error('Positive B and T counts are required')
+  const numerator = 7 * current.B * initial.T
+  return numerator / (numerator + 3 * current.T * initial.B)
+}
+export function topology(data, options = {}, adjustedCut = 0.7) {
   const whole = reader(data, options)
   const tissue = maskPoints(whole)
   const all = mode(whole, data.labels),
     core = mode(tissue, data.labels)
+  const adjusted = components(tissue.points, adjustedCut)
+  const adjustedAll = components(whole.points, adjustedCut)
   const ids = new Map(whole.points.map((p) => [key(p), p.id]))
   // Use identical reference cores in both masks. Do not re-select another
   // pair if the whole-support graph merges the two largest tissue cores.
@@ -42,6 +52,11 @@ export function topology(data, options = {}) {
             .size === 1,
         )
   return {
+    adjusted_cut: adjustedCut,
+    adjusted_count: adjusted.large.length,
+    adjusted_giant: adjusted.giant,
+    adjusted_whole_count: adjustedAll.large.length,
+    adjusted_whole_giant: adjustedAll.giant,
     all_count: all.large.length,
     tissue_count: core.large.length,
     all_giant: all.giant,
@@ -101,8 +116,8 @@ function inspect(dir, out) {
       }
       if (!snapshot.time && !networks.has(F)) networks.set(F, { F, ...graph(run, s) })
       const d = { sites, s, labels, frc: [] }
-      const original = topology(d)
       const obs = run.records.find((r) => r.time_s === snapshot.time)
+      const original = topology(d, {}, adjustedThreshold(run.records[0], obs))
       const matches = ['all', 'tissue'].every((k) =>
         ['giant', 'count'].every((v) => obs[k + '70_' + v] === original[k + '_' + v]),
       )

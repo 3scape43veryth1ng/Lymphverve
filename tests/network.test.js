@@ -184,3 +184,12 @@ test('the external bridge audit is read-only and distinguishes tissue from the f
   assert.equal(result.tissue_count, sample(sim, null, true).measures[1].count)
   assert.deepEqual(d, original)
 })
+test('the composition check holds local-to-global B/T odds fixed', async () => {
+  const { adjustedThreshold } = await import('../v10/diagnose.js')
+  const initial = { B: 2, T: 3 }
+  approx(adjustedThreshold(initial, { B: 6, T: 9 }), 0.7)
+  const p = adjustedThreshold(initial, { B: 4, T: 3 })
+  assert(p > 0.7)
+  approx(p / (1 - p), (2 * 7) / 3)
+  assert.throws(() => adjustedThreshold(initial, { B: 2, T: 0 }))
+})

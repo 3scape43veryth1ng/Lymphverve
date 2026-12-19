@@ -1,3 +1,4 @@
+import { credit } from '../v10/credit.js'
 import { colors, roleNames, roles, csv } from './data.js'
 import { axial, axes } from './hex.js'
 import { unitName, format, pct, esc } from './utils.js'
@@ -336,6 +337,8 @@ export function svgMap(plot, label) {
       esc(format(plot.max)) +
       '</text><text x="560" y="777">Gray · no data</text>'
   }
+  if (typeof __NETWORK_BUILD__ !== 'undefined' && __NETWORK_BUILD__)
+    s += '<text x="35" y="831" font-size="13" fill="#bbcfdd">' + esc(credit) + '</text>'
   return s + '</g></svg>'
 }
 export function exportGrid(p, label, detail = false) {

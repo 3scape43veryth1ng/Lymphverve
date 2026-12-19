@@ -38,6 +38,11 @@ with sync_playwright() as pw:
             "#about10"
         )
         p.click("#about10 button")
+        p.click("#out8")
+        with p.expect_download() as png:
+            p.locator("#exportOptions8 button").filter(has_text="3D view PNG").click()
+        assert png.value.path().read_bytes().startswith(b"\x89PNG")
+        p.click("#close8")
         p.select_option("#field10", "IFNG")
         p.check("#layer8lec")
         p.screenshot(path=out / "ifng.png")
@@ -89,6 +94,14 @@ with sync_playwright() as pw:
             text = p.inner_text("#foot" + pane)
             print("slice", pane, text[:100], flush=True)
             assert text and "No hexagons" not in text
+        p.click("#hexOut")
+        with p.expect_download() as svg:
+            p.locator("#outOptions button").filter(has_text="Vector SVG").first.click()
+        assert (
+            "Lymphverve was created by Hyeonjun Jeon (KAIST)."
+            in svg.value.path().read_text(encoding="utf8")
+        )
+        p.click("#closeOut")
         for tab in ["sources", "molecular"]:
             p.click("[data-tab=" + tab + "]")
             p.wait_for_selector("#" + tab + ":not([hidden])")

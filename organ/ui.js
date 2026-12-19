@@ -1,3 +1,4 @@
+import { credit } from '../v10/credit.js'
 import { sources8, offerVolume } from '../atlas/ui.js'
 import { icons, $, $$, format, toast, save, jsonOut, table, pct } from '../atlas/utils.js'
 import { csv } from '../atlas/data.js'
@@ -650,11 +651,18 @@ function openExport() {
       () => {
         const el = document.createElement('canvas')
         el.width = scene.el.width
-        el.height = scene.el.height
+        const strip = dashboard ? Math.max(26, Math.round(el.width / 35)) : 0
+        el.height = scene.el.height + strip
         const c = el.getContext('2d')
         c.fillStyle = '#081525'
         c.fillRect(0, 0, el.width, el.height)
         c.drawImage(scene.el, 0, 0)
+        if (dashboard) {
+          c.fillStyle = '#c3d9e6'
+          c.textBaseline = 'middle'
+          c.font = Math.floor(strip * 0.47) + 'px Inter, sans-serif'
+          c.fillText(credit, strip / 2, scene.el.height + strip / 2, el.width - strip)
+        }
         el.toBlob((b) => save(prefix + '3D.png', b, 'image/png'))
       },
     ],
