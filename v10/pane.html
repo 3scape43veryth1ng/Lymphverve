@@ -1,7 +1,7 @@
 <section id="net10" hidden>
   <div class="ahead">
     <div>
-      <small class="eyebrow10">LYMPHVERVE　/　10　　MOUSE LYMPH NODE</small>
+      <small class="eyebrow10">LYMPHVERVE　/　11　　MOUSE LYMPH NODE</small>
       <h1>Signaling and lymphatic response</h1>
       <p id="context10" aria-live="polite">Initializing model</p>
     </div>
@@ -14,6 +14,16 @@
   <div class="layout10">
     <div class="card setup10">
       <h2>Experiment settings</h2>
+      <label
+        >Boundary model<select id="traffic11">
+          <option value="open">Open · HEV and lymph flow</option>
+          <option value="legacy">Legacy · v10</option>
+        </select></label
+      >
+      <p id="help11">
+        Open boundaries include waiting pockets, flow capture and elastic volume without a hard
+        floor.
+      </p>
       <label
         >Spatial model<select id="space10">
           <option value="emergence">Emergence</option>
@@ -156,7 +166,7 @@
   </div>
   <div class="card bottom10">
     <div class="split8">
-      <h2>Crossed seed experiment</h2>
+      <h2 id="archiveTitle11">Crossed seed experiment</h2>
       <button id="pairsCSV10">10 min data CSV</button>
     </div>
     <div id="pairs10">

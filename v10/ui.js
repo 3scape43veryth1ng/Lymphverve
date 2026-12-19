@@ -1,3 +1,4 @@
+import { balanceDashboard } from '../v11/ui.js'
 import { mobilityTable } from './kinetics.js'
 import { pairs } from './pair.js'
 import { $, esc, jsonOut, go, save, toast } from '../atlas/utils.js'
@@ -49,6 +50,10 @@ export function dashboard({ send, run, scene, scale }) {
     }
   const study = JSON.parse($('seeds10').textContent)
   const rows = study?.rows ?? []
+  const balance = balanceDashboard()
+  if (rows.length)
+    $('archiveTitle11').textContent =
+      'Crossed seed experiment · ' + (study.config?.homeostasis ? 'open boundaries' : 'legacy v10')
   pairs(rows)
   $('pairsCSV10').hidden = !rows.length
   const candidates = JSON.parse($('candidates10').textContent) || []
@@ -129,6 +134,8 @@ export function dashboard({ send, run, scene, scale }) {
     ['ifng', 'IFN-γ release', 1, 2],
     ['sense', 'CXCR5 sensitivity', 1, 2],
     ['ccr', 'CCR7 sensitivity', 1, 2],
+    ['pnad', 'HEV · CD62L / PNAd', 1, 1],
+    ['s1pr1', 'S1PR1 sensitivity', 1, 2],
     ['antigen', 'Antigen · exploratory', 0, 1],
   ]
   for (const [key, name, x, max] of settings) {
@@ -148,6 +155,13 @@ export function dashboard({ send, run, scene, scale }) {
     }
     box.oninput()
     $('tune10').append(el)
+  }
+  $('traffic11').onchange = () => {
+    const legacy = $('traffic11').value === 'legacy'
+    $('pnad10').disabled = legacy
+    $('help11').textContent = legacy
+      ? 'Legacy applies a 97.0299% volume floor and retains S1P-independent exit.'
+      : 'Open boundaries include waiting pockets, flow capture and elastic volume without a hard floor.'
   }
   $('antigen10').addEventListener('input', () => {
     if (number('antigen')) $('evidence10').value = 'explore'
@@ -249,10 +263,12 @@ export function dashboard({ send, run, scene, scale }) {
       if (space === 'individual' && !data) throw Error('Choose an individual dataset.')
       if (data) cfg.length = data.length
       cfg.assayBoth = true
+      cfg.homeostasis = $('traffic11').value === 'open'
+      if (cfg.homeostasis) cfg.pnad = number('pnad')
       cfg.mode = data ? 'twin' : 'emergence'
       cfg.evidence = $('evidence10').value
       cfg.release = { VEGFA: number('release'), IFNG: number('ifng') }
-      cfg.sensitivity = { Cxcr5: number('sense'), Ccr7: number('ccr') }
+      cfg.sensitivity = { Cxcr5: number('sense'), Ccr7: number('ccr'), S1pr1: number('s1pr1') }
       cfg.period = number('period')
       if ($('organizer10').checked) cfg.historyLT = true
       if ($('mobility10').checked) cfg.mobility = mobile
@@ -418,6 +434,7 @@ export function dashboard({ send, run, scene, scale }) {
       current.audit.length !== f.audit.length ||
       f.time <= current.time
     current = f
+    balance(f)
     if (fresh) {
       const key = $('field10').value
       $('field10').replaceChildren(...f.fieldNames.map((k) => new Option(k, k)))
@@ -460,7 +477,7 @@ export function dashboard({ send, run, scene, scale }) {
   function download() {
     if (current)
       jsonOut('network-' + current.time + '.json', {
-        version: 10,
+        version: current.cfg.homeostasis ? 11 : 10,
         config: current.cfg,
         ...committed,
         trace:

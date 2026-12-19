@@ -4,6 +4,8 @@ Lymphverve was created by Hyeonjun Jeon (KAIST).
 
 The supported release studies the adult mouse lymph node. It includes a browser experiment, a headless simulation and an observer that cannot write back to the dynamics. Numerical experiments check hypotheses within a reduced model. Independent animal measurements are still required.
 
+The current browser starts with the [open homeostasis model](HOMEOSTASIS.md). The historical commands below use the legacy cell boundary when no input file specifies `"homeostasis": true`. To use the open model in a batch, supply `v11/resting.json` or include that flag inside your input file's `cfg` object.
+
 ## Run an experiment
 
 Use the installation steps in [README.md](README.md). The stock build includes three reference tables and 136 mouse structures. A reference library, model fit, recorded trajectories and MD summaries can be generated separately. Changes to embedded files take effect after rebuilding the HTML.

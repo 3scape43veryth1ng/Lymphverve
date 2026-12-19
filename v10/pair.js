@@ -3,7 +3,7 @@ import { csv } from '../atlas/data.js'
 
 const label = (r) => [r.F, r.P, r.M].join('-')
 const tone = (n) => (n >= 120 ? '#71ebd4' : '#ffbe7b')
-function hexes(canvas, data) {
+export function hexes(canvas, data) {
   // This is a material cross-section of cells, independent of the 3D assay.
   const ctx = canvas.getContext('2d'),
     w = canvas.width,

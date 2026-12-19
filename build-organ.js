@@ -27,7 +27,7 @@ const css = (
   read('boundary/ui.css') +
   read('atlas/style.css') +
   read('organ/style.css') +
-  (v10 ? read('v10/style.css') : '') +
+  (v10 ? read('v10/style.css') + read('v11/style.css') : '') +
   (study ? read('study/pane.css') : '')
 ).replace(/FONT([01])/g, (_, n) => fs.readFileSync('node_modules/' + fonts[n]).toString('base64'))
 const [js, worker, phys] = await Promise.all([
@@ -101,6 +101,7 @@ let html = read('boundary/shell.html')
   )
   .replace('/*JS*/', () => js)
 if (v10) {
+  const results = fs.existsSync('v11/results/summary.json') ? 'v11/results' : 'v10/results'
   const blob = (id, path) =>
     '<script type="application/json" id="' +
     id +
@@ -116,7 +117,7 @@ if (v10) {
     .replace(
       'Lymphverve <span>08</span>',
       () =>
-        '<span class="brand10"><b>Lymphverve <em>10</em></b><button id="credit10" title="' +
+        '<span class="brand10"><b>Lymphverve <em>11</em></b><button id="credit10" title="' +
         credit +
         '">Hyeonjun Jeon (KAIST)</button></span>',
     )
@@ -131,10 +132,10 @@ if (v10) {
         terms +
         '</pre></dialog>',
     )
-    .replace('Lymphverve · Mouse LN', 'Lymphverve · Immune signaling')
+    .replace('Lymphverve · Mouse LN', 'Lymphverve · Homeostasis')
     .replace(
       '<button data-tab="slice">',
-      '<button data-tab="net10">Signaling</button><button data-tab="slice">',
+      '<button data-tab="home11">Homeostasis</button><button data-tab="net10">Signaling</button><button data-tab="slice">',
     )
     .replace(/<button data-tab="evidence8">[\s\S]*?<\/nav>/, '</nav>')
     .replace(/<section id="lab" hidden>[\s\S]*?<\/main>/, '</main>')
@@ -145,7 +146,10 @@ if (v10) {
       'Applying a reference restarts the 3D model. Gene averages and stromal expression are used',
     )
     .replace('id="run7"', 'hidden id="run7"')
-    .replace('<section id="organ">', () => read('v10/pane.html') + '<section id="organ">')
+    .replace(
+      '<section id="organ">',
+      () => read('v11/pane.html') + read('v10/pane.html') + '<section id="organ">',
+    )
     .replace(
       '<div id="layers8"></div>',
       '<div id="layers8"></div><select id="field10" aria-label="Select 3D field"></select>',
@@ -162,11 +166,15 @@ if (v10) {
       '<script id="record8"',
       () =>
         blob('md10', 'v10/results/molecular.json') +
-        blob('hex10', 'v10/results/hex.json') +
+        blob('balance11', 'v11/results/balance.json') +
+        blob('legacyHex11', 'v10/results/hex.json') +
+        blob('checks11', 'v11/results/interventions.json') +
+        blob('long11', 'v11/results/continuation.json') +
+        blob('hex10', results + '/hex.json') +
         blob('pathways10', '.cache/v10/kinase-pathways.json') +
         blob('candidates10', process.env.LV_CANDIDATES || '.cache/v10/resources/candidates.json') +
         blob('model10', process.env.LV_RNA || 'v10/rna.json') +
-        blob('seeds10', 'v10/results/summary.json') +
+        blob('seeds10', results + '/summary.json') +
         '<script id="record8"',
     )
     .replace('Placement and conservation', 'v8 placement and conservation')

@@ -31,6 +31,12 @@ npm run build
 
 On macOS the corresponding clone command is `git clone https://github.com/3scape43veryth1ng/Lymphverve.git ~/Projects/Lymphverve`. Run npm from the cloned directory. Use `git pull --ff-only` to update a clean working copy, then reinstall and rebuild if dependencies changed. Keep personal inputs in `private/`. Never publish an HTML bundle or session file containing restricted data.
 
+## Lymphocyte traffic and homeostasis
+
+The **Homeostasis** tab shows admitted and waiting lymphocytes, T and B exits, relative tissue volume, spatial mixing and pair persistence. The open model couples HEV supply to wall area and chemokines, lymphatic capture to S1PR1 and flow, and strain to packing and stromal tension. The initial cell count does not control recruitment. No hard floor limits contraction. The settings under **Signaling** retain the legacy equations for paired comparisons.
+
+See [Homeostasis experiments](HOMEOSTASIS.md) for assumptions, literature, independent boundary controls, the six-hour seed grid and the 18-hour continuation. A B-rich peak is insufficient to diagnose a germinal center. Cognate clonal selection and affinity maturation are outside the current model.
+
 ## First experiment
 
 1. In **3D model**, pause the run. Rotate with a drag, zoom with the wheel and select a single cell. Turn on the FRC network and inspect a soluble field.
@@ -43,6 +49,7 @@ On macOS the corresponding clone command is `git clone https://github.com/3scape
 
 - [NETWORK.md](NETWORK.md) covers model assumptions, evidence, data formats, commands and interpretation.
 - [THIRD_PARTY.md](THIRD_PARTY.md) identifies external assets, terms and source records.
+- `v11/` contains the open boundary model, homeostasis panel, controls and spatial audit.
 - `v10/` contains the extensible reaction engine, tissue coupling, English dashboard, optional RNA and molecular calculations, and paired experiment analysis.
 - `organ/`, `atlas/`, `boundary/`, `naive/`, `mouse/`, `interaction/`, `follicle/` and `study/` contain the shared physical, analysis and visualization code. `src/` and `scripts/` retain the original prototype. Start with `v10/app.js` for the browser or `v10/experiment.js` for a batch.
 - The source for older editions is included for study and modification. Some historical screens and tests preserve the original Korean strings. Historical builds can require separately generated archives. Tests that read an absent legacy archive report an explicit skip. The supported release is the English network build.

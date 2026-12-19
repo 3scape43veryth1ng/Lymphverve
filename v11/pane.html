@@ -1,0 +1,143 @@
+<section id="home11" hidden>
+  <div class="ahead">
+    <div>
+      <small class="eyebrow10">LYMPHVERVE　/　11　　MOUSE LYMPH NODE</small>
+      <h1>Homeostasis</h1>
+      <p id="state11">Waiting for the first live frame</p>
+    </div>
+    <div class="act">
+      <button id="settings11">Boundary settings</button
+      ><button id="back11" class="primary">Back to 3D</button>
+    </div>
+  </div>
+  <div id="live11" class="tiles10"></div>
+  <div class="columns11">
+    <article>
+      <h2>HEV recruitment</h2>
+      <p>Blood supply → endothelial arrest → waiting pocket → tissue</p>
+      <div id="in11"></div>
+    </article>
+    <article>
+      <h2>Sinus passage</h2>
+      <p>S1PR1 response → competition with retention → capture by flow</p>
+      <div id="out11"></div>
+    </article>
+    <article>
+      <h2>Spatial readout</h2>
+      <p>Tissue and whole-support probes use a 70% B fraction.</p>
+      <div id="zone11"></div>
+    </article>
+  </div>
+  <article id="trial11">
+    <div class="top11">
+      <h2>Six-hour experiment</h2>
+      <div class="act">
+        <select id="seed11" aria-label="Matched seed combination"></select>
+        <button id="export11">Export series CSV</button>
+      </div>
+    </div>
+    <p id="status11"></p>
+    <div id="charts11" class="columns11"></div>
+    <div id="verdict11"></div>
+    <p id="criteria11">
+      Balance requires every ten-minute sample to stay within 5% of starting count and volume, each
+      lineage within 10%, and net drift over the last two hours within 1% of initial count per hour.
+      The pair criterion requires two distinct FDC-associated B-rich regions throughout the last two
+      hours. These are screening criteria for a reduced model.
+    </p>
+    <div id="compare11" hidden>
+      <div class="top11">
+        <h2>Matched sections</h2>
+        <div class="act">
+          <input
+            id="time11"
+            type="range"
+            min="0"
+            max="6"
+            value="6"
+            step="1"
+            aria-label="Recorded hour"
+          /><output id="hour11"></output>
+        </div>
+      </div>
+      <p>
+        Central 24 µm slab · 9 µm hexagons · <span style="color: #39e2cc">T-rich</span> to
+        <span style="color: #be9cff">B-rich</span> · brightness reflects local cell count. The
+        statistics below each slice use the full 3D volume.
+      </p>
+      <div class="maps11">
+        <div>
+          <h3>Legacy · v10</h3>
+          <canvas width="600" height="420" id="prior11" aria-label="Legacy tissue section"></canvas>
+          <div id="oldZone11"></div>
+        </div>
+        <div>
+          <h3>Open · v11</h3>
+          <canvas
+            width="600"
+            height="420"
+            id="next11"
+            aria-label="Open boundary tissue section"
+          ></canvas>
+          <div id="newZone11"></div>
+        </div>
+      </div>
+    </div>
+    <button id="sections11">Compare two seed combinations</button>
+  </article>
+  <article id="ctrl11" hidden>
+    <h2>Boundary controls</h2>
+    <p>
+      Single matched trajectories at two hours · F / P / M = 301. Compare each intervention with the
+      same boundary version.
+    </p>
+    <div id="controlRows11" class="scroll10"></div>
+  </article>
+  <article id="extra11" hidden>
+    <h2>Extended observation</h2>
+    <p>
+      One additional 18-hour run · F / P / M = 301 · traffic seed 302. This run is excluded from the
+      six-hour cohort.
+    </p>
+    <div id="late11" class="scroll10"></div>
+    <div id="interval11" hidden>
+      <h3>Traffic by six-hour interval</h3>
+      <p>
+        Sinus exposure is the share of cell time spent at accessible sinuses. Exits per sinus hour
+        count captures per hour of accumulated exposure. Check T and B separately for opposite
+        trends.
+      </p>
+      <div id="turnover11" class="scroll10"></div>
+    </div>
+  </article>
+  <article>
+    <h2>Interpretation</h2>
+    <div class="columns11">
+      <div>
+        <h3>Open boundaries</h3>
+        <p>
+          Candidate flux scales with HEV area. Local crowding can delay entry. Cells already present
+          at time zero are assumed competent for egress. The volume responds to cell packing, FRC
+          tension and capsule elasticity.
+        </p>
+      </div>
+      <div>
+        <h3>Primary organization</h3>
+        <p>
+          Compare B fractions in the inner and outer thirds of cells ranked by the normalized
+          capsule radius. The two groups are measured after movement. No zone label controls the
+          trajectory.
+        </p>
+      </div>
+      <div>
+        <h3>Germinal centers</h3>
+        <p>
+          GC formation is outside this model. The exploratory antigen response lacks cognate clones,
+          Tfh selection, mutation and cycling between dark and light zones. An FDC-associated peak
+          alone cannot establish a GC.
+        </p>
+      </div>
+    </div>
+    <p class="fine11">Lymphverve was created by Hyeonjun Jeon (KAIST).</p>
+  </article>
+</section>

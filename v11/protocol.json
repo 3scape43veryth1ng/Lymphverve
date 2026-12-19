@@ -1,0 +1,17 @@
+{
+  "name": "Resting mouse, open boundaries, initial six-hour screen",
+  "F": [301, 302],
+  "P": [301, 302],
+  "M": [301, 302, 303],
+  "trafficSeed": 301,
+  "seconds": 21600,
+  "interval": 600,
+  "absoluteRelativeTolerance": { "N": 0.05, "volume": 0.05, "T": 0.1, "B": 0.1 },
+  "driftHours": 2,
+  "maxAbsoluteNetPerHourOverInitial": 0.01,
+  "primary": "tissue70_minutes",
+  "minEndingMinutes": 120,
+  "secondary": ["all70_minutes", "tissue65_minutes", "tissue75_minutes"],
+  "zoning": "At each hourly snapshot, summarize B vs T mean normalized capsule radius and % B among inner/outer radial thirds. Measure largest T-rich component, matched threshold and FDC-like cell co-location. These are descriptive, independent of the homeostasis screen.",
+  "gc": "Report activation and differentiation. Germinal center formation is outside this model."
+}

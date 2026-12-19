@@ -394,14 +394,17 @@ export class Organ {
     this.tension = avg / this.edges.length
     const old = this.scale
     this.resist = this.relax(this.resist, clamp((old / this.unit - 1) * 6), 550)
-    const load = this.cells.length / this.initial.N - 1
-    const drive =
-      load - 1.6 * (this.tension - 0.065) - (3.15 + 4 * this.resist) * (old / this.unit - 1)
-    this.scale = clamp(
-      old + this.unit * cfg.elastic * this.dt * 0.004 * drive,
-      this.unit * 0.99,
-      this.unit * 1.16,
-    )
+    if (this.coupling?.home) this.scale = this.coupling.home.scale(this)
+    else {
+      const load = this.cells.length / this.initial.N - 1
+      const drive =
+        load - 1.6 * (this.tension - 0.065) - (3.15 + 4 * this.resist) * (old / this.unit - 1)
+      this.scale = clamp(
+        old + this.unit * cfg.elastic * this.dt * 0.004 * drive,
+        this.unit * 0.99,
+        this.unit * 1.16,
+      )
+    }
     this.vol = (this.scale / this.unit) ** 3
     for (const a of nodes) {
       a.strain /= a.degree
@@ -522,6 +525,7 @@ export class Organ {
   traffic() {
     const { cfg } = this
     if (!cfg.traffic) return
+    if (this.coupling?.home) return this.coupling.home.step(this)
     const trafficSeed = cfg.trafficSeed ?? cfg.seed
     const r = new Random(trafficSeed ^ Math.imul(this.time, 262147))
     let keep = 0
@@ -607,6 +611,10 @@ export class Organ {
     }
     this.time += this.dt
     this.traffic()
+    if (this.cells.length > this.next.length) {
+      this.next = new Int32Array(this.cells.length * 2)
+      this.packedXYZ = null
+    }
     if (this.cfg.quickContact) this.compressed()
     else this.pairs()
     // Short-range steric correction limits penetration without imposing cell-type segregation.
@@ -684,6 +692,7 @@ export class Organ {
       }
       if (!changed) break
       if (drop.size) {
+        if (this.coupling?.home) for (const a of drop) this.coupling.home.rollback(a, this)
         this.entry -= drop.size
         this.cells = this.cells.filter((q) => !drop.has(q))
       }

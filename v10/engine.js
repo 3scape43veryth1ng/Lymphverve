@@ -1,3 +1,4 @@
+import { Recirculation } from '../v11/traffic.js'
 import { scheduled } from './predict.js'
 import { organizer } from './lineage.js'
 import { passage } from './kinetics.js'
@@ -100,6 +101,7 @@ export class Coupling {
     if (a.t === 1) s.rna.Cxcr5 = s.protein.Cxcr5 = 0.25
   }
   initialize(sim) {
+    if (sim.cfg.homeostasis) this.home = new Recirculation(sim)
     const f = (this.f = new CoupledFluid(sim.cfg, this.registry))
     this.lec = [...new Set([...g.scs, ...g.med])].map((i) => patch(i, 5))
     this.bec = g.peri.map((i) => patch(i, 6))
@@ -254,6 +256,7 @@ export class Coupling {
   metrics() {
     const avg = (k) => mean(this.lec, (a) => a.state[k] || 0)
     return {
+      ...this.home?.metrics(),
       LEC_Prox1: mean(this.lec, (a) => a.state.protein.Prox1),
       LEC_Lyve1: mean(this.lec, (a) => a.state.protein.Lyve1),
       LEC_STAT1: avg('STAT1'),

@@ -1,4 +1,4 @@
-"""Exercise the standalone v10 file with network access disabled."""
+"""Exercise the standalone network file with network access disabled."""
 
 import json
 import shutil
@@ -46,6 +46,55 @@ with sync_playwright() as pw:
         p.select_option("#field10", "IFNG")
         p.check("#layer8lec")
         p.screenshot(path=out / "ifng.png")
+        p.click("[data-tab=home11]")
+        p.wait_for_selector("#in11 .row11")
+        assert "Open boundaries" in p.inner_text("#state11")
+        assert "Admitted T / B" in p.inner_text("#in11")
+        assert "Tissue budget residual" in p.inner_text("#out11")
+        assert "Unmodeled" in p.inner_text("#zone11")
+        if p.locator("#export11").is_visible():
+            assert p.locator("#charts11 svg").count() == 3
+            p.select_option("#seed11", "302-301-301")
+            if p.locator("#compare11").is_visible():
+                assert p.inner_text("#hour11") == "6 h"
+                assert "FDC-like cells" in p.inner_text("#newZone11")
+                p.locator("#time11").press("Home")
+                assert p.inner_text("#hour11") == "0 h"
+                assert p.inner_text("#newZone11") == p.inner_text("#oldZone11")
+                p.locator("#time11").press("End")
+                p.select_option("#seed11", "301-301-301")
+            with p.expect_download() as budget:
+                p.click("#export11")
+            assert "relative_volume" in budget.value.path().read_text(
+                encoding="utf-8-sig"
+            )
+        long_run = json.loads(p.text_content("#long11"))
+        if long_run and long_run.get("intervals"):
+            assert p.locator("#turnover11 tbody tr").count() == 6
+            assert "12–18" in p.inner_text("#turnover11")
+        p.screenshot(path=out / "home.png", full_page=True)
+        p.set_viewport_size({"width": 390, "height": 844})
+        assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")
+        p.screenshot(path=out / "ledger-mobile.png", full_page=True)
+        p.set_viewport_size({"width": 1440, "height": 935})
+        p.click("#settings11")
+        p.select_option("#traffic11", "legacy")
+        assert p.locator("#pnad10").is_disabled()
+        p.click("#run10")
+        p.wait_for_function(
+            "document.querySelector('#busy8').hidden && document.querySelector('#clock8').textContent >= '00:00:02'"
+        )
+        p.click("[data-tab=home11]")
+        p.wait_for_function(
+            "document.querySelector('#state11').textContent.includes('Legacy')"
+        )
+        assert "97.0299%" in p.inner_text("#out11")
+        p.click("#settings11")
+        p.select_option("#traffic11", "open")
+        p.click("#run10")
+        p.wait_for_function(
+            "document.querySelector('#busy8').hidden && document.querySelector('#clock8').textContent >= '00:00:02'"
+        )
         p.click("#open10")
         p.wait_for_selector("#trace10 tbody tr")
         if p.evaluate("!!JSON.parse(document.querySelector('#model10').textContent)"):
