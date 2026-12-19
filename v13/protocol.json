@@ -1,0 +1,32 @@
+{
+  "base": {
+    "M": 401,
+    "traffic": 402,
+    "P": 301,
+    "pattern": "section",
+    "hours": 168,
+    "nodes": 8,
+    "repertoire": 32,
+    "duration": 6,
+    "start": 24
+  },
+  "banks": [301, 302, 303, 304],
+  "main": {
+    "rest": {},
+    "pulse": { "dose": 1 },
+    "earlyRest": { "early": 1 },
+    "earlyPulse": { "early": 1, "dose": 1 }
+  },
+  "controls": {
+    "single": { "nodes": 1, "spleen": 0 },
+    "many": { "nodes": 16 },
+    "experienced": { "pattern": "experienced" },
+    "noHelp": { "dose": 1, "help": 0 },
+    "noMD": { "dose": 1, "mobility": 0, "hours": 72 },
+    "noTips": { "dose": 1, "branches": 0, "hours": 72 },
+    "noAdvection": { "dose": 1, "advection": 0, "hours": 48 },
+    "halfStep": { "dose": 1, "stepSeconds": 30, "hours": 48 },
+    "sparse": { "dose": 1, "repertoire": 1024, "hours": 72 },
+    "mixed": { "pattern": "mixed" }
+  }
+}

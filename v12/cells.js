@@ -87,7 +87,8 @@ export function walk(m) {
       : b.t
         ? (1 - 0.5 * b.act) * deltaB + (0.12 + 0.6 * b.act) * deltaT
         : (1 - 0.58 * b.act) * deltaT + (0.08 + 0.5 * b.act) * deltaB
-    const bias = m.cfg.taxis * 4.2 * (drive - other)
+    const bias =
+      m.cfg.taxis * 4.2 * (m.bio ? m.bio.movement(a, b, p, q, deltaT, deltaB) : drive - other)
     if (r.next() < (b ? 0.59 : 1) * Math.min(1, Math.exp(bias))) {
       occ[j] = a
       occ[i] = b

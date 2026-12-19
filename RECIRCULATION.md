@@ -2,6 +2,8 @@
 
 Lymphverve was created by Hyeonjun Jeon (KAIST).
 
+This page describes **Single pool · v12**. For the current default, see [Multiscale · v13](MULTISCALE.md).
+
 Use **Recirculation** to test whether a tissue arrangement survives after removing its initial spatial template. Choose **Mixed** for a separate self-organization experiment. A run lasts 1–336 hours. Select an FRC bank, motion and traffic seeds, and a resting or soluble challenge experiment. Set source and signaling parameters in **Supply and signaling**. Run the simulation locally, inspect individual T and B cells, scrub through saved frames, or export a time series and trajectory. An offline build with recorded experiments allows replay without running the solver.
 
 The **3D model** and **Signaling** tabs run a separate two-second model. They open with **Anatomy at time zero**. Choose **Mixed · emergence** to restore the old start. Matched runs with anatomical initialization use the same four-bank preparation as the long solver. The short solver retains the v11 open boundary and the full reaction network. The **Homeostasis** tab still reports that solver and its historical recordings. The time series and controls of these two solvers are independent.

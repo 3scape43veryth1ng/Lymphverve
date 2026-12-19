@@ -242,7 +242,8 @@ export class Scene {
       clip = this.cut * 365
     const skin = flags.shell || flags.sinus ? shell.map((p) => P(p)) : []
     const nodes = f.net.map((p) => project(p[0] / s, p[1] / s, p[2] / s))
-    const pipes = g.lines.map((l) => l.p.map(P))
+    const tree = f.sprouts?.length ? g.lines.concat(f.sprouts) : g.lines
+    const pipes = tree.map((l) => l.p.map(P))
     const shellLayer = (front) => {
       c.fillStyle = front ? '#90caec' : '#69b2d0'
       for (let j = 0; j < skin.length; j++) {
@@ -258,8 +259,11 @@ export class Scene {
       c.globalAlpha = 1
     }
     const lines = (layer) => {
-      for (let j = 0; j < g.lines.length; j++) {
-        const line = f.diameters ? { ...g.lines[j], r: g.lines[j].r * f.diameters[j] } : g.lines[j],
+      for (let j = 0; j < tree.length; j++) {
+        const line =
+            f.diameters && j < g.lines.length
+              ? { ...tree[j], r: tree[j].r * f.diameters[j] }
+              : tree[j],
           blood = !['in', 'out', 'sinus'].includes(line.kind)
         if (!(blood ? flags.blood : flags.sinus)) continue
         const path0 = pipes[j],

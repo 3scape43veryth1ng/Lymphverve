@@ -1,0 +1,71 @@
+<label
+  >Engine<select id="method13">
+    <option value="hybrid">Multiscale · v13</option>
+    <option value="legacy">Single pool · v12</option>
+  </select></label
+>
+<details id="inputs13">
+  <summary>Circulation &amp; physics</summary>
+  <div class="cols12">
+    <label
+      >New emigrants<select id="early13">
+        <option value="1">Early naive profiles</option>
+        <option value="0">Unfiltered profiles</option>
+      </select></label
+    >
+    <label>LN count<input id="nodes13" type="number" value="8" min="1" max="32" /></label>
+    <label
+      >Repertoire<input id="repertoire13" type="number" value="32" min="2" max="1000000"
+    /></label>
+    <label
+      >Transport<select id="stepSeconds13">
+        <option value="60">60 s</option>
+        <option value="30">30 s</option>
+        <option value="15">15 s</option>
+      </select></label
+    >
+    <label
+      >Spleen<select id="spleen13">
+        <option value="1">On</option>
+        <option value="0">Off</option>
+      </select></label
+    >
+    <label
+      >Sprouting<select id="branches13">
+        <option value="1">On</option>
+        <option value="0">Off</option>
+      </select></label
+    >
+    <label
+      >Kinase mobility<select id="mobility13">
+        <option value="1">MD prior</option>
+        <option value="0">Neutral</option>
+      </select></label
+    >
+    <label
+      >T help<select id="help13">
+        <option value="1">On</option>
+        <option value="0">Off</option>
+      </select></label
+    >
+    <label
+      >HEV transit<select id="portals13">
+        <option value="0">Standard</option>
+        <option value="1">DC-weighted</option>
+      </select></label
+    >
+    <label
+      >Advection<select id="advection13">
+        <option value="1">On</option>
+        <option value="0">Off</option>
+      </select></label
+    >
+  </div>
+  <p>
+    One node is resolved in 3D. Other nodes are transit compartments. Repertoire sets the number of
+    synthetic specificity classes. Early profiles apply only to newly supplied thymus and marrow
+    emigrants. Returning cells keep their state history.
+  </p>
+  <label>Local profile library<input type="file" accept=".json" id="ref13" /></label>
+  <p id="refInfo13">Bundled GSE173778 · batch 2</p>
+</details>

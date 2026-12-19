@@ -1,7 +1,7 @@
 <section id="turn12" hidden>
   <div class="head12">
     <div>
-      <small class="eyebrow10">LYMPHVERVE　/　12　　LONGITUDINAL STUDY</small>
+      <small class="eyebrow10">LYMPHVERVE　/　13　　MULTISCALE STUDY</small>
       <h1>Lymphocyte recirculation</h1>
       <p>Mouse lymph node · 252 µm · 3D material lattice · one-minute steps</p>
     </div>
@@ -15,7 +15,7 @@
       <b>Recorded experiment</b
       ><select id="archiveSelect12" aria-label="Recorded trajectory"></select>
     </div>
-    <span id="archiveHint12">First motion stream · other runs in the study table</span>
+    <span id="archiveHint12">Selected frames · model time</span>
   </article>
   <div class="app12">
     <article class="form12">
@@ -23,8 +23,11 @@
         <h2>New experiment</h2>
         <button id="reset12">Defaults</button>
       </div>
+      <!--EXTRA13-->
       <label
         >Initial organization<select id="pattern12">
+          <option value="section">Visium · released at 0 h</option>
+          <option value="experienced">Visium + GC seeds</option>
           <option value="anatomical">Anatomical · released at 0 h</option>
           <option value="mixed">Mixed · HEV placement</option>
         </select></label
@@ -77,7 +80,7 @@
         ><button id="cancel12" hidden>Stop</button>
       </div>
       <p id="status12" role="status">Run locally in a worker. No network or GPU required.</p>
-      <p class="fine12">
+      <p id="hint13" class="fine12">
         The initial template sets three cortical B clusters and local stromal states. Only cells,
         vessels, FRC links and dynamic signals remain after setup.
       </p>
@@ -120,11 +123,12 @@
       <p id="identity12">Choose a lymphocyte in the 3D view.</p>
       <div id="genes12"></div>
       <p class="fine12">
-        Relative response scores range from 0 to 1. They are mechanistic proxies. No RNA fit is
-        applied to these trajectories.
+        Relative response scores range from 0 to 1. They are mechanistic proxies. Measured RNA and
+        conditional estimates appear separately.
       </p>
     </article>
   </div>
+  <!--STATS13-->
   <article id="curves12" hidden>
     <div class="bar12">
       <h2>Trajectory</h2>
@@ -157,7 +161,7 @@
   </article>
   <article id="cohort12" hidden>
     <div class="bar12">
-      <h2>Seven-day study</h2>
+      <h2>Earlier single-pool study · v12</h2>
       <label
         >Show<select id="arm12">
           <option value="rest">Resting · anatomical</option>
@@ -198,8 +202,8 @@
         <h3>Stimulation</h3>
         <p>
           A synthetic pulse can activate antigen-responsive cells, change homing, trigger division
-          and alter lymphatic surface. The model cannot infer germinal centers, somatic mutation or
-          terminal cell identities.
+          and alter lymphatic surface. The multiscale engine tracks provisional Tfh, GC B and plasma
+          states. A GC B score does not establish a germinal center.
         </p>
       </div>
     </div>

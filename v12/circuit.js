@@ -20,7 +20,7 @@ const fields = [
   'diverted',
   'reservoirDeaths',
 ]
-function poisson(r, mean) {
+export function poisson(r, mean) {
   let n = 0,
     t = 0
   while ((t -= Math.log1p(-r.next())) < mean) n++
@@ -78,6 +78,7 @@ export class Circuit {
     this.maturing[t].length = k
   }
   deliver(m, t) {
+    m.system?.route(m, t)
     this.mature(m, t)
     const l = this.budget[t],
       arr = this.blood[t],
@@ -121,23 +122,27 @@ export class Circuit {
       if (!lane.length) continue
       const idx = Math.floor(r.next() * arr.length),
         a = arr[idx]
+      m.system?.offer(m, a)
       const local = slots[r.pick(lane)]
       const cue = (t ? 0.3 : 0.51) * local.r7 + 0.38
-      if (r.next() >= (m.cfg.pnad * 0.91 * cue) / (cue + 0.14)) continue
+      if (r.next() >= (m.cfg.pnad * (a.homing ?? 1) * 0.91 * cue) / (cue + 0.14)) continue
       arr[idx] = arr.at(-1)
       arr.pop()
+      m.system?.arrest(m, a)
       this.queue[t].push({
         a,
         lane,
         delay: m.minute + 1 + Math.floor(2 * r.next()),
         limit: m.minute + 8,
       })
+      m.portals?.enter(m, this.queue[t].at(-1))
       l.arrest++
     }
     k = 0
     for (const q of this.queue[t]) {
       const a = q.a
       if (m.minute >= q.limit) {
+        m.system?.expired(a)
         l.expired++
         arr.push(a)
         continue
@@ -155,6 +160,8 @@ export class Circuit {
         this.queue[t][k++] = q
         continue
       }
+      m.portals?.release(m, q, i)
+      m.system?.admit(m, a)
       if (a.visits) l.returned++
       else if (a.origin === 'marrow' || a.origin === 'thymus') l.newAdmit++
       a.visits++
@@ -172,12 +179,16 @@ export class Circuit {
       const a = m.occ[p.id]
       if (!a || !p.access) continue
       const l = this.budget[a.t]
+      if (m.system && a.firstTouch == null) m.system.touch(m, a)
       l.sinusMin += p.access
       a.access += p.access
       const s1pr1 = (1 - Math.exp(-a.resident / 45)) / (1 + 6 * a.act)
       const retain = 1 + 0.42 * (a.t ? 0.2 : 1) * p.r7
-      const hazard = (m.cfg.exit * (a.t ? 2.55 : 2.45) * s1pr1 * p.access * env.capture) / retain
+      const hazard =
+        (m.cfg.exit * (a.egress ?? 1) * (a.t ? 2.55 : 2.45) * s1pr1 * p.access * env.capture) /
+        retain
       if (m.exit.next() >= chance(hazard)) continue
+      m.system?.leave(m, a, false)
       l.exits++
       if (a.visits > 1) l.visitMin += a.resident
       else l.firstExits++
@@ -198,8 +209,9 @@ export class Circuit {
       a.resident++
       l.cellMin++
       if (m.minute % 5) continue
-      const result = updateCell(m, a, p, 5)
+      const result = m.bio ? m.bio.update(m, a, p) : updateCell(m, a, p, 5)
       if (result < 0) {
+        m.system?.leave(m, a, true)
         m.occ[p.id] = null
         m.packed -= volumes[a.t]
         l.deaths++
@@ -225,6 +237,7 @@ export class Circuit {
         access: 0,
         born: m.minute,
       }
+      m.bio?.daughter(m, m.occ[i], a)
       m.packed += volumes[a.t]
       l.divisions++
     }

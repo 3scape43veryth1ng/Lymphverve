@@ -1,3 +1,5 @@
+import { trajectory, findExample } from '../v13/path-ui.js'
+import { profiles } from '../v13/biology.js'
 import { hexes } from '../v10/pair.js'
 import { $, save, jsonOut, table } from '../atlas/utils.js'
 import { credit } from '../v10/credit.js'
@@ -5,7 +7,19 @@ import { csv } from '../atlas/data.js'
 import { Scene } from '../organ/scene.js'
 import { grid8 as g } from '../organ/anatomy.js'
 import { diameter } from '../organ/seed.js'
-import { markers } from './cells.js'
+import {
+  study13,
+  metrics13,
+  cell13,
+  setup13,
+  load13,
+  input13,
+  reset13,
+  resetLibrary,
+  setColors,
+  paint13,
+  legend13,
+} from '../v13/ui.js'
 import { screen } from './analysis.js'
 
 const num = (v) => v.toLocaleString('en-US', { maximumFractionDigits: 1 })
@@ -105,7 +119,7 @@ function visual(result, frame, r, scene) {
     scale = frame.scale,
     factor = scale / 0.36
   const gene = +$('color12').value
-  scene.mode = gene < 0 ? 'cell' : 'erk'
+  scene.mode = gene < 0 && gene >= -3 ? 'cell' : 'erk'
   scene.flags.frc = $('net12').checked
   scene.flags.labels = false
   scene.flags.blood = $('vessels12').checked
@@ -114,13 +128,24 @@ function visual(result, frame, r, scene) {
   scene.flags.shell = !section
   const coords = (a) => a.slice(0, 3).map((x) => x * factor)
   const rows = []
-  for (const a of frame.rows) {
+  for (const [index, a] of frame.rows.entries()) {
+    const detail = frame.details?.[index]
     const p = geo.slots[a[2]]
     if (section && Math.abs(p[2]) >= 12) continue
-    rows.push([a[0], a[1], ...coords(p), 0, diameter[a[1]] / 2, 0, a[8 + gene] ?? 0])
+    const value =
+      gene === -4
+        ? detail[8]
+        : gene === -5
+          ? detail[6]
+          : gene === -6
+            ? detail[7]
+            : gene === -7
+              ? (detail[11] ?? 0)
+              : (a[8 + gene] ?? 0)
+    rows.push([a[0], paint13(detail, a[1], gene), ...coords(p), 0, diameter[a[1]] / 2, 0, value])
   }
   const net = geo.nodes.map(coords)
-  if (gene < 0) {
+  if (gene === -1) {
     for (const [i, a] of geo.other.entries())
       if (!section || Math.abs(a[2]) < 12)
         rows.push([-10000 - i, a[3], ...coords(a), 0, diameter[a[3]] / 2])
@@ -135,12 +160,14 @@ function visual(result, frame, r, scene) {
     links,
     scale,
     cfg: { length: 252 },
+    sprouts: frame.sprouts,
     diameters: g.lines.map((l) => (l.kind === 'sinus' ? r.lymph : 1)),
   })
   $('legend12').innerHTML =
-    (gene < 0
-      ? '<span class="t12">● T cells</span>　<span class="b12">● B cells</span>　Larger green dots · FDC-like'
-      : markers[gene] + ' · relative signal, lymphocytes only') +
+    (legend13[gene] ??
+      (gene < 0
+        ? '<span class="t12">● T cells</span>　<span class="b12">● B cells</span>　Larger green dots · FDC-like'
+        : result.markers[gene] + ' · relative signal, lymphocytes only')) +
     (section ? '　24 µm cell slab · full vessel overlay' : '') +
     '　Drag to rotate · scroll to zoom · click to inspect'
 }
@@ -163,7 +190,11 @@ const controls = [
   ['dp', 'Pressure (mPa)', 15, 40],
 ]
 export function circulationUI() {
+  setup13()
   const archive = JSON.parse($('study12').textContent)
+  const hybridArchive = JSON.parse($('study13').textContent)
+  study13(hybridArchive)
+  const recordings = { ...hybridArchive?.archive, ...archive?.archive }
   let current,
     worker,
     interval,
@@ -193,12 +224,19 @@ export function circulationUI() {
   function inspect(f) {
     const id = scene.focus
     const a = f.rows.find((x) => x[0] === id)
+    const info = cell13(current, f, f.rows.indexOf(a))
     $('genes12').replaceChildren()
     $('cell12').textContent = 'Cell inspection'
     if (!a) {
       if (id < 0 && id > -10000) {
         $('cell12').textContent = 'Stromal node ' + -id
         $('identity12').textContent = 'FDC-like score ' + f.fdc[-id - 1].toFixed(2)
+      } else if (id <= -10000 && current.geometry.staticProfiles) {
+        const profile = (current.referenceData || profiles).profiles[
+          current.geometry.staticProfiles[-10000 - id]
+        ]
+        $('cell12').textContent = profile[1] + ' · resident'
+        $('identity12').textContent = 'Atlas barcode ' + profile[0] + ' · fixed scaffold cell'
       } else
         $('identity12').textContent =
           id > 0
@@ -209,6 +247,7 @@ export function circulationUI() {
     $('cell12').textContent = (a[1] ? 'B' : 'T') + ' cell ' + a[0] + ' · clone ' + a[3]
     const p = current.geometry.slots[a[2]].slice(0, 3).map((x) => num((x * f.scale) / 0.36))
     $('identity12').textContent =
+      info +
       a[6] +
       ' · generation ' +
       a[4] +
@@ -241,7 +280,12 @@ export function circulationUI() {
       first = rows[0]
     $('hour12').textContent = num(r.minute / 60) + ' h'
     $('title12').textContent =
-      'FRC ' + cfg.F + ' · ' + cfg.pattern + (cfg.dose ? ' · pulse' : ' · resting')
+      (current.version === 13 ? 'v13 · ' : 'v12 · ') +
+      'FRC ' +
+      cfg.F +
+      ' · ' +
+      cfg.pattern +
+      (cfg.dose ? ' · pulse' : ' · resting')
     $('empty12').hidden = true
     $('live12').innerHTML = [
       ['T cells', num(r.T)],
@@ -256,9 +300,12 @@ export function circulationUI() {
     ]
       .map(([k, v]) => '<div><span>' + k + '</span><b>' + v + '</b></div>')
       .join('')
+    setColors(current)
+    metrics13(current, r)
     visual(current, frame, r, scene)
     if (!scene.focus) scene.focus = (frame.rows.find((a) => a[9] > 0.2) || frame.rows[0])?.[0] ?? 0
     inspect(frame)
+    trajectory(current, frame, scene.focus)
     $('sections12').hidden = false
     section($('sectionStart12'), current.geometry, snapshots[0])
     section($('sectionNow12'), current.geometry, frame)
@@ -388,12 +435,13 @@ export function circulationUI() {
     const token = epoch
     status('Loading recording…')
     try {
-      const bytes = Uint8Array.from(atob(archive.archive[key]), (a) => a.charCodeAt(0))
+      const bytes = Uint8Array.from(atob(recordings[key]), (a) => a.charCodeAt(0))
       const parsed = await new Response(
         new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),
       ).json()
       if (token !== epoch) return
       scene.focus = 0
+      load13(parsed)
       const c = parsed.cfg
       for (const [id, k] of [
         ['pattern', 'pattern'],
@@ -410,7 +458,12 @@ export function circulationUI() {
       $('pulse12').hidden = !c.dose
       show(
         parsed,
-        parsed.snapshots.findIndex((a) => a.minute === (c.dose ? 36 : 168) * 60),
+        parsed.snapshots.findIndex(
+          (a) =>
+            a.minute ===
+            (c.pattern === 'experienced' ? 0 : c.dose ? (parsed.version === 13 ? 48 : 36) : 168) *
+              60,
+        ),
       )
       status(
         'Recorded trajectory · ' + key + '. Change settings and run to start a new experiment.',
@@ -428,6 +481,7 @@ export function circulationUI() {
     )
       return status('Check numerical inputs.')
     const cfg = {
+      ...input13(),
       F: value('f'),
       M: value('motion'),
       traffic: value('traffic'),
@@ -464,6 +518,8 @@ export function circulationUI() {
         if (d.geometry) {
           current = {
             cfg: d.cfg,
+            version: cfg.hybrid ? 13 : 12,
+            referenceData: cfg.reference,
             markers: d.markers,
             geometry: d.geometry,
             rows: [],
@@ -479,6 +535,7 @@ export function circulationUI() {
       }
       if (d.type === 'done') {
         current.rows = d.rows
+        if (d.tracking) current.tracking = d.tracking
         stop()
         show(current)
         status('Completed ' + cfg.hours + ' h · tissue and systemic budgets verified.')
@@ -500,13 +557,26 @@ export function circulationUI() {
         '12"></label>',
     )
     .join('')
-  markers.forEach((k, i) => $('color12').add(new Option(k, i)))
+
   $('dose12').onchange = () => ($('pulse12').hidden = !+$('dose12').value)
   $('reset12').onclick = () => {
-    for (const input of document.querySelectorAll('.form12 input')) input.value = input.defaultValue
+    resetLibrary()
+    for (const input of document.querySelectorAll('.form12 input:not([type=file])'))
+      input.value = input.defaultValue
     for (const input of document.querySelectorAll('.form12 select')) input.selectedIndex = 0
+    reset13()
     $('hours12').value = 168
     $('pulse12').hidden = true
+  }
+  $('example13').onclick = () => {
+    pause()
+    const id = findExample(current.snapshots[idx()], $('findPath13').value)
+    if (id == null) {
+      $('pathMessage13').textContent = 'No such cell with a usable reference in this frame.'
+      return
+    }
+    scene.focus = id
+    render()
   }
   $('play12').onclick = () => {
     if (interval) return pause()
@@ -548,15 +618,31 @@ export function circulationUI() {
       ]),
     )
   }
-  if (archive) {
-    $('cohort12').hidden = $('archiveWrap12').hidden = false
-    $('arm12').onchange = cohort
-    cohort()
-    for (const key of Object.keys(archive.archive)) {
+  if (Object.keys(recordings).length) {
+    $('archiveWrap12').hidden = false
+    if (archive) {
+      $('cohort12').hidden = false
+      $('arm12').onchange = cohort
+      cohort()
+    }
+    for (const key of Object.keys(recordings)) {
+      if (key.startsWith('v13-')) {
+        $('archiveSelect12').add(
+          new Option(
+            key
+              .replace('v13-', 'v13 · ')
+              .replace('earlyRest', 'early naive resting')
+              .replace('earlyPulse', 'early naive pulse')
+              .replace('-', ' · FRC '),
+            key,
+          ),
+        )
+        continue
+      }
       const [arm, f] = key.split('-')
       $('archiveSelect12').add(
         new Option(
-          'FRC ' +
+          'v12 · FRC ' +
             f +
             ' · ' +
             { pulse: 'Antigen pulse', rest: 'Anatomical start', mixed: 'Mixed start' }[arm],
@@ -564,10 +650,11 @@ export function circulationUI() {
         ),
       )
     }
+    if (recordings['v13-earlyRest-301']) $('archiveSelect12').value = 'v13-earlyRest-301'
     $('archiveSelect12').onchange = replay
   }
   document.querySelector('[data-tab=turn12]').addEventListener('click', () => {
-    if (archive && !current && !worker) replay()
+    if (Object.keys(recordings).length && !current && !worker) replay()
     else scene.paint()
   })
   document

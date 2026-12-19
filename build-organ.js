@@ -118,7 +118,7 @@ if (v10) {
     .replace(
       'Lymphverve <span>08</span>',
       () =>
-        '<span class="brand10"><b>Lymphverve <em>12</em></b><button id="credit10" title="' +
+        '<span class="brand10"><b>Lymphverve <em>13</em></b><button id="credit10" title="' +
         credit +
         '">Hyeonjun Jeon (KAIST)</button></span>',
     )
@@ -150,7 +150,9 @@ if (v10) {
     .replace(
       '<section id="organ">',
       () =>
-        read('v12/pane.html') +
+        read('v12/pane.html')
+          .replace('<!--EXTRA13-->', read('v13/inputs.html'))
+          .replace('<!--STATS13-->', read('v13/pane.html')) +
         read('v11/pane.html') +
         read('v10/pane.html') +
         '<section id="organ">',
@@ -173,6 +175,7 @@ if (v10) {
         '<script id="worker12" type="text/plain">' +
         circulation +
         '</script>' +
+        blob('study13', 'v13/results/study.json') +
         blob('study12', 'v12/results/study.json') +
         blob('md10', 'v10/results/molecular.json') +
         blob('balance11', 'v11/results/balance.json') +

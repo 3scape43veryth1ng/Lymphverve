@@ -24,7 +24,7 @@ with sync_playwright() as pw:
             "document.querySelector('#overview10').textContent.includes('Anatomical start')"
         )
         p.click("[data-tab=turn12]")
-        if p.is_visible("#archiveWrap12"):
+        if p.is_visible("#cohort12"):
             p.wait_for_function(
                 "document.querySelector('#hour12').textContent==='168 h'"
             )
@@ -59,7 +59,12 @@ with sync_playwright() as pw:
         assert (
             p.locator(".app12").evaluate("el => getComputedStyle(el).display") == "grid"
         )
-        assert p.locator("#genes12 .gene12").count() == 8
+        assert p.locator("#genes12 .gene12").count() == 16
+        assert p.locator("#markers13 span").count() == 30
+        assert p.locator("#estimates13 tbody tr").count() > 20
+        assert p.locator("#journeys13 tbody tr").count() == 2
+        for key in ["-2", "-3", "-4", "-5", "-6", "-7", "12", "-1"]:
+            p.select_option("#color12", key)
         assert p.inner_text("#hour12") == "1 h"
         assert p.inner_text("#sectionHour12") == "1 h"
         assert p.locator("#sectionNow12").is_visible()
@@ -68,6 +73,14 @@ with sync_playwright() as pw:
         session = json.loads(response.value.path().read_text())
         assert len(session["rows"]) == 7
         assert session["snapshots"][-1]["minute"] == 60
+        assert session["version"] == 13 and session["cfg"]["nodes"] == 8
+        assert session["cfg"]["early"] == 1
+        assert session["tracking"]["arrivals"]
+        assert p.is_visible("#path13")
+        with p.expect_download() as response:
+            p.click("#savePath13")
+        assert "pseudotime" in response.value.path().read_text()
+        assert session["tracking"]["stats"]["CD4"]["offered"] > 0
         assert session["credit"].endswith("(KAIST).")
         with p.expect_download() as response:
             p.click("#export12")
@@ -77,6 +90,12 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         p.screenshot(path=out / "mobile.png", full_page=True)
         p.set_viewport_size({"width": 1460, "height": 948})
+        p.select_option("#method13", "legacy")
+        p.click("#run12")
+        p.wait_for_function("!document.querySelector('#run12').disabled")
+        assert "Completed" in p.inner_text("#status12")
+        assert p.locator("#genes12 .gene12").count() == 8
+        assert not p.is_visible("#stats13")
         p.click("#fine12")
         assert p.is_visible("#canvas8")
         assert not errors, errors

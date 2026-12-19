@@ -2,7 +2,7 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
-Lymphverve is an interactive mouse lymph node model. It asks whether separate B-rich regions persist as lymphocytes move, leave, return and turn over. The anatomical start initializes three cortical clusters and adjacent stromal states once. The mixed start tests formation without an initial zone map or mature FDC clusters. Both experiments release cells to local dynamics.
+Lymphverve is an interactive mouse lymph node model. It asks whether separate B-rich regions persist as lymphocytes move, leave, return and turn over. The multiscale model starts from a projected mouse Visium section and sampled cell profiles. Optional anatomical landmarks initialize three cortical clusters and adjacent stromal states once. The mixed start tests formation without an initial zone map or mature FDC clusters. Both experiments release cells to local dynamics.
 
 This is research software. The anatomy is generated, the rate constants are partly hypothetical, and a detected cluster is an operational endpoint. The software has no clinical use.
 
@@ -31,17 +31,25 @@ npm run build
 
 On macOS the corresponding clone command is `git clone https://github.com/3scape43veryth1ng/Lymphverve.git ~/Projects/Lymphverve`. Run npm from the cloned directory. Use `git pull --ff-only` to update a clean working copy, then reinstall and rebuild if dependencies changed. Keep personal inputs in `private/`. Never publish an HTML bundle or session file containing restricted data.
 
+## Multiscale experiments
+
+See [mouse and human atlas sources](ATLAS_SOURCES.md) for coverage, tissue provenance and limits on cross-species transfer.
+
+Open **Recirculation** and choose **Multiscale · v13**. Click a cell, select **Microdomains** or **Cell fate**, and compare its measured reference with estimated signaling. **Visium + GC seeds** represents prior stimulation. Keep **Visium · released at 0 h** for a primary challenge. **Circulation & physics** contains the organ count, automatic transit through other LNs, the splenic route, transport accuracy and a local profile import. See [the multiscale guide](MULTISCALE.md) for definitions, validation limits, input format, study reproduction and results.
+
+Use **Early naive profiles** for the new thymus and marrow supply. **Cell trajectory** shows a selected lymphocyte across recorded visits. Compare its root-relative pseudotime with physical elapsed time and export its state history. The [trajectory notes](MULTISCALE.md#new-emigrants-and-pseudotime) document the sampling criteria and uncertainty.
+
 ## Seven-day studies
 
 Open **Recirculation** and choose a recorded experiment if available, or select **Run simulation**. Compare an anatomical start with a mixed start, change FRC seeds and follow cell identities through blood and lymph. The time slider uses recorded 3D frames. Click a cell for lineage, clone, return visits and relative expression scores. Use **Save trajectory** for the current experiment. The top bar exports the separate two-second model.
 
-See [Recirculation and challenge](RECIRCULATION.md) for the fast model, sources, limitations, headless runs, controls and 14-day follow-up. The fast solver uses a three-dimensional material lattice with stochastic cell exchanges. It does not run the two-second molecular model or use its trained RNA predictions.
+See [Recirculation and challenge](RECIRCULATION.md) for the single-pool v12 model, sources, limitations, headless runs, controls and 14-day follow-up. The fast solver uses a three-dimensional material lattice with stochastic cell exchanges. It does not run the two-second molecular model or use its trained RNA predictions.
 
 ## Two-second model and homeostasis
 
 The **Homeostasis** tab shows admitted and waiting lymphocytes, T and B exits, relative tissue volume, spatial mixing and pair persistence. The open model couples HEV supply to wall area and chemokines, lymphatic capture to S1PR1 and flow, and strain to packing and stromal tension. The initial cell count does not control recruitment. No hard floor limits contraction. The settings under **Signaling** retain the legacy equations for paired comparisons.
 
-See [Homeostasis experiments](HOMEOSTASIS.md) for assumptions, literature, independent boundary controls, the six-hour seed grid and the 18-hour continuation. A B-rich peak is insufficient to diagnose a germinal center. Cognate clonal selection and affinity maturation are outside the current model.
+See [Homeostasis experiments](HOMEOSTASIS.md) for assumptions, literature, independent boundary controls, the six-hour seed grid and the 18-hour continuation. A B-rich peak is insufficient to diagnose a germinal center. The two-second engine omits clonal selection. The separate multiscale solver uses an exploratory affinity variable.
 
 ## First experiment
 
@@ -55,6 +63,7 @@ See [Homeostasis experiments](HOMEOSTASIS.md) for assumptions, literature, indep
 
 - [NETWORK.md](NETWORK.md) covers model assumptions, evidence, data formats, commands and interpretation.
 - [THIRD_PARTY.md](THIRD_PARTY.md) identifies external assets, terms and source records.
+- `v13/` contains the multiorgan circulation, soluble transport, branch growth, atlas projection and validation studies.
 - `v12/` contains the multi-day circulation model, pulse response, 3D replay and verification scripts.
 - `v11/` contains the open boundary model, homeostasis panel, controls and spatial audit.
 - `v10/` contains the extensible reaction engine, tissue coupling, English dashboard, optional RNA and molecular calculations, and paired experiment analysis.

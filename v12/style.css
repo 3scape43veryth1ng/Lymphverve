@@ -254,7 +254,7 @@
   overflow-wrap: anywhere;
 }
 #turn12 .view12 {
-  align-self: start;
+  align-self: stretch;
 }
 .sectionPair12 {
   display: grid;
@@ -320,4 +320,81 @@
   .sectionPair12 {
     grid-template-columns: 1fr;
   }
+}
+#markers13 {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#markers13 span {
+  background: #152b3e;
+  padding: 6px 9px;
+  color: #c9e5f7;
+  border-radius: 5px;
+  font:
+    12px 'IBM Plex Mono',
+    monospace;
+}
+#zones13 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
+  margin: 14px 0;
+}
+#zones13 div {
+  padding: 11px 13px;
+  border: 1px solid #294158;
+  border-radius: 8px;
+  background: #0a1624;
+  color: #abc0d2;
+  font-size: 12px;
+}
+#zones13 b {
+  display: block;
+  font-size: 19px;
+  color: #63e3d6;
+  padding-top: 5px;
+}
+#ref13 {
+  font-size: 11px;
+  max-width: 100%;
+}
+#barcode13,
+#identity12 {
+  overflow-wrap: anywhere;
+}
+#turn12 details summary {
+  cursor: pointer;
+}
+#turn12 select#color12 {
+  max-width: 160px;
+}
+#turn12 .gene12 {
+  min-height: 16px;
+}
+#turn12 .view12 {
+  display: flex;
+  flex-direction: column;
+}
+#turn12 .canvas12 {
+  flex: 1;
+  min-height: 450px;
+}
+@media (max-width: 850px) {
+  #zones13 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #zones13 div {
+    padding: 8px;
+  }
+  #turn12 .canvas12 {
+    min-height: 400px;
+  }
+}
+#view12 {
+  position: absolute;
+  inset: 0;
+}
+#turn12 .gene12 {
+  padding-block: 3px;
 }

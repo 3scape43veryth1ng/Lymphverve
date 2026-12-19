@@ -1,0 +1,90 @@
+<article id="stats13" hidden>
+  <div class="bar12">
+    <h2>Systemic traffic</h2>
+    <span id="site13"></span>
+  </div>
+  <div id="zones13"></div>
+  <div class="scroll10" id="journeys13"></div>
+  <p>
+    ¹ The next observed destination after leaving this node, among resolved trips. ² Number of
+    repeat admissions by first detour. Repeat entries include all revisits over the observation
+    window. These are simulated events, not measured mouse probabilities.
+  </p>
+</article>
+<article id="path13" hidden>
+  <div class="bar12">
+    <h2>Cell trajectory</h2>
+    <button id="savePath13">Export cell CSV</button>
+  </div>
+  <div class="bar12">
+    <label
+      >Find in this frame<select id="findPath13">
+        <option value="thymus">New T</option>
+        <option value="marrow">New B</option>
+        <option value="return">Return visit</option>
+        <option value="response">Responding cell</option>
+      </select></label
+    ><button id="example13">Select example</button>
+  </div>
+  <p id="pathName13"></p>
+  <p id="pathMessage13"></p>
+  <div id="pathChart13"></div>
+  <p>
+    <span class="t12">● Pseudotime</span>　<span class="b12">● Cd69 score</span>　Horizontal axis in
+    hours. Points connect within recorded visits only. The example favors the largest change from
+    baseline.
+  </p>
+  <details>
+    <summary>Recorded cell states and interpretation</summary>
+    <p>
+      Distance from a resting reference on a diffusion map ranges from 0 to 1 within each lineage.
+      It can decrease. An empty value means the reference lacks detectable markers. Activation
+      shifts the projected modules. Fate rules and elapsed time are separate. These snapshots cannot
+      trace a real sequenced cell.
+    </p>
+    <div id="pathTable13" class="scroll10"></div>
+  </details>
+</article>
+<article id="reference13" hidden>
+  <div class="bar12">
+    <h2>Single-cell reference</h2>
+    <span id="barcode13"></span>
+  </div>
+  <p id="local13"></p>
+  <div id="markers13"></div>
+  <p>
+    Reference values are log1p counts per 10,000. Zeros include dropout. Each simulated cell borrows
+    a profile. Spatial placement is a projection, not a measured position for that barcode.
+  </p>
+  <details>
+    <summary>Conditional RNA estimates · held-out errors</summary>
+    <p>
+      The regression maps an assumed shift in signaling markers to other transcripts. Errors compare
+      measured profiles in batch 3 against class means from batch 2. The shifts are uncalibrated and
+      may be smaller than the errors. These readouts do not drive cell fate.
+    </p>
+    <div class="scroll10" id="estimates13"></div>
+  </details>
+</article>
+<article id="studyView13" hidden>
+  <div class="bar12">
+    <h2>Multiscale experiments</h2>
+    <label
+      >Compare
+      <select id="studyFilter13">
+        <option value="earlyRest">Early naive · resting</option>
+        <option value="earlyPulse">Early naive · pulse</option>
+        <option value="rest">Unfiltered · resting</option>
+        <option value="pulse">Unfiltered · pulse</option>
+        <option value="controls">Sensitivity checks</option>
+      </select></label
+    >
+  </div>
+  <p id="verdict13"></p>
+  <div class="scroll10" id="studyTable13"></div>
+  <p>
+    Repeat counts every HEV admission by a prior resident. Next uses only resolved destinations
+    after departure. A persistent pair requires two separate FDC-associated B-rich regions over the
+    final 24 h. GC B-like cells alone do not establish a germinal center.
+  </p>
+</article>
