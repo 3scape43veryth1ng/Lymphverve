@@ -2,6 +2,14 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
+## Human lymph node study · version 19
+
+[Windows launcher, source commands and interpretation](WINDOWS_STUDY.md) · [Pinned H5ADs](v18/catalog.json) · [Tabula release check](v19/tabula.json)
+
+The portable Windows build includes Python and Node.js. Extract it under `D:\2_` and open **Run-D.cmd**. For a source checkout use `python v19/study.py` after installing the [dependencies](v14/requirements.txt). The workflow prepares three cohorts separately, checks one observed row per initial cell, then runs seeds 301–303 for seven days. It writes an offline report for each completed study.
+
+The archived CELLxGENE metadata mark every row of the Tabula Sapiens lymph node export as secondary. The previous default filter would have removed the entire file. Version 19 handles this export separately, checks the release and records the original flags. **Acquisition and biological results are pending.** The pilot below remains a software check.
+
 ## Per-cell human RNA · version 18
 
 [Methods, study sources and results](DIRECT_RNA.md) · [Dataset manifest](v18/catalog.json) · [Seven-day technical checks](v18/pilot/decisions.csv)

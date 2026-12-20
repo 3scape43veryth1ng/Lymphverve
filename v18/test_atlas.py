@@ -109,7 +109,10 @@ class DirectTest(unittest.TestCase):
         ):
             file = fetch("tabula", self.out)
             get.assert_called_once_with(hit["h5ad_url"], timeout=180)
-            self.assertEqual(prepare(file, self.out, key="tabula")["sourceRows"][0], 0)
+            cohort = prepare(file, self.out, key="tabula")
+            self.assertEqual(cohort["sourceRows"][0], 0)
+            self.assertIn(27, cohort["sourceRows"])
+            self.assertTrue(cohort["audit"]["includeSecondary"])
             self.assertEqual(fetch("tabula", self.out), file)
         with (
             patch("urllib.request.urlopen", side_effect=OSError("blocked")),

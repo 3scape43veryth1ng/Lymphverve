@@ -1,0 +1,74 @@
+{
+  "collection_url": "https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5",
+  "collection_id": "e5f58829-1a66-40b5-a624-9046778e74f5",
+  "collection_version_id": "61d34250-a255-4c7c-b2f0-0e012fbe2e78",
+  "api_snapshot": "https://raw.githubusercontent.com/xiaoyulics/single-cell-sketching/e8d59a616d3a93020e9a51c409ac71ce0cd22d93/reproducibility/manifests/api_snapshots/e5f58829-1a66-40b5-a624-9046778e74f5.json",
+  "sha256": "8545a071f79547bf61f8f0d3a2e589f033de74e70439d673b160bf4c395509d2",
+  "tabula": {
+    "title": "Tabula Sapiens - Lymph_Node",
+    "dataset_id": "18eb630b-a754-4111-8cd4-c24ec80aa5ec",
+    "dataset_version_id": "6dd28080-1d36-4905-8b44-a9954a4438a2",
+    "cell_count": 129062,
+    "primary_cell_count": 0,
+    "is_primary_data": [
+      false
+    ],
+    "feature_count": 60606,
+    "raw_data_location": "raw.X",
+    "assets": [
+      {
+        "filesize": 4086623268,
+        "filetype": "H5AD",
+        "url": "https://datasets.cellxgene.cziscience.com/6dd28080-1d36-4905-8b44-a9954a4438a2.h5ad"
+      }
+    ],
+    "donor_count": 6,
+    "cell_types": [
+      "B cell",
+      "CD4-positive, alpha-beta T cell",
+      "CD4-positive, alpha-beta thymocyte",
+      "CD8-positive, alpha-beta T cell",
+      "CD8-positive, alpha-beta thymocyte",
+      "T cell",
+      "classical monocyte",
+      "endothelial cell",
+      "erythrocyte",
+      "hematopoietic precursor cell",
+      "innate lymphoid cell",
+      "intermediate monocyte",
+      "macrophage",
+      "mast cell",
+      "mature NK T cell",
+      "monocyte",
+      "myeloid dendritic cell",
+      "naive thymus-derived CD4-positive, alpha-beta T cell",
+      "natural killer cell",
+      "neutrophil",
+      "non-classical monocyte",
+      "plasma cell",
+      "plasmacytoid dendritic cell",
+      "regulatory T cell",
+      "stromal cell"
+    ]
+  },
+  "parent": {
+    "title": "Tabula Sapiens - All Cells",
+    "dataset_id": "53d208b0-2cfd-4366-9866-c3c6114081bc",
+    "dataset_version_id": "1c88f927-bcbb-4bb1-9881-281842945a2d",
+    "cell_count": 1136218,
+    "primary_cell_count": 1136218,
+    "is_primary_data": [
+      true
+    ],
+    "feature_count": 60606,
+    "raw_data_location": "raw.X",
+    "assets": [
+      {
+        "filesize": 45013733785,
+        "filetype": "H5AD",
+        "url": "https://datasets.cellxgene.cziscience.com/1c88f927-bcbb-4bb1-9881-281842945a2d.h5ad"
+      }
+    ],
+    "donor_count": 24
+  }
+}

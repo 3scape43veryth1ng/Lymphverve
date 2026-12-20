@@ -231,6 +231,74 @@ def annotate(label, broad=""):
     return g, state, spatial
 
 
+def refine_subtypes(obs, keep, labels, broad, cats, chosen):
+    """Use explicit subtype names only where author labels agree with the broad lineage."""
+    fields = [
+        "author_cell_type",
+        "cell_type_in_publication",
+        "free_annotation",
+        "cell_type_original",
+        "cell_type_fine",
+        "fine_cell_type",
+        "cell_subtype",
+        "cell_type_l2",
+        "cell_ontology_class",
+        "Subset_all",
+        "CellTypist",
+        "cell_type",
+    ]
+    targets = {
+        "GC": {"B"},
+        "Tfh": {"T", "CD4"},
+        "Tfr": {"T", "CD4", "Treg"},
+        "FDC": {"Stroma"},
+        "FRC": {"Stroma"},
+        "TRC": {"Stroma"},
+        "CRC": {"Stroma"},
+        "PRC": {"Stroma"},
+        "MRC": {"Stroma"},
+    }
+    choices = {}
+    stats = {}
+    labels = labels.astype(object, copy=True)
+    for name in fields:
+        if name == chosen or name not in obs:
+            continue
+        values = col(obs, [name]).values[keep]
+        unique = set(values)
+        if len(unique) > 1500:
+            continue
+        info = stats[name] = {"categories": len(unique), "refined": 0, "discordant": 0}
+        explicit = {v: annotate(v) for v in unique}
+        for i, v in enumerate(values):
+            typ = explicit[v]
+            state = typ[1]
+            if cats[i][1] != "Unspecified":
+                continue
+            if state in {"Naive", "Memory"} and typ[0] in {"B", "CD4", "CD8"}:
+                compatible = {"B"} if typ[0] == "B" else {typ[0], "T"}
+            elif state in targets:
+                compatible = targets[state]
+            else:
+                continue
+            if cats[i][0] not in compatible or classify(broad[i]) not in compatible | {
+                "Other"
+            }:
+                info["discordant"] += 1
+                continue
+            choices.setdefault(i, {})[typ[:2]] = (name, v, typ)
+    for i, candidates in choices.items():
+        if len(candidates) != 1:
+            for name, _, _ in candidates.values():
+                stats[name]["discordant"] += 1
+            continue
+        name, v, typ = next(iter(candidates.values()))
+        stats[name]["refined"] += 1
+        labels[i] = v
+        cats[i] = typ
+    return labels, cats, stats
+
+
 def graph(x, genes, groups, states, *, stromal=None, directory=None):
     """Within-lineage kNN geodesics in observed marker space, with no disconnected-root imputation."""
     n = len(x)
@@ -347,7 +415,10 @@ def prepare(
     out = Path(out)
     sha = digest(path)
     pilot = key == "pilot"
-    if include_secondary and key not in ("hca", "local"):
+    # The pinned Tabula LN release is the tissue export of All Cells. All
+    # its entries are flagged secondary by CELLxGENE. Keep it separate.
+    include_secondary = include_secondary or key == "tabula"
+    if include_secondary and key not in ("hca", "tabula", "local"):
         raise ValueError("Keep secondary input separate from primary collections")
     if pilot and sha != PILOT:
         raise ValueError(
@@ -408,8 +479,16 @@ def prepare(
             raise ValueError(
                 "Split into separate donor or anatomical cohorts for the viewer"
             )
+        explicit_label = label is not None
         if label and label not in obs:
             raise ValueError("Unknown author annotation field")
+        if (
+            not label
+            and not pilot
+            and key in ("tabula", "hca", "immune")
+            and "cell_type" in obs
+        ):
+            label = "cell_type"
         label = label or next(
             (
                 k
@@ -437,8 +516,9 @@ def prepare(
         methods = col(obs, ["assay", "Method"], "unspecified").values[keep]
         raw = "raw/X" if "raw/X" in f else "X"
         totals = column(obs, "n_counts") if pilot else None
+        ambiguous = {}
         genes, x, library, detected = matrix_slice(
-            f, raw, keep, GENES, full_totals=totals
+            f, raw, keep, GENES, full_totals=totals, ambiguous=ambiguous
         )
         if pilot:
             detected = column(obs, "n_genes")[keep]
@@ -446,6 +526,11 @@ def prepare(
         if not np.isfinite(x).all() or not np.all(library > 0):
             raise ValueError("Invalid RNA counts")
         cats = [annotate(l, b) for l, b in zip(labels, broad, strict=True)]
+        annotation_fields = {}
+        if not explicit_label and not pilot and key in ("tabula", "hca", "immune"):
+            labels, cats, annotation_fields = refine_subtypes(
+                obs, keep, labels, broad, cats, label
+            )
         named = [
             v if v.lower() not in ("unknown", "nan", "") else b
             for v, b in zip(labels, broad, strict=True)
@@ -510,10 +595,14 @@ def prepare(
             "sourcePrimaryFlag": dict(Counter(primary.tolist())),
             "naiveRootsWithoutLargestDonor": withheld,
             "panelSize": len(genes),
+            "ambiguousMarkers": ambiguous,
             "missingMarkers": [g for g in GENES if g not in genes],
             "largestKnownDonor": int(np.bincount(codes[donor_known]).max(initial=0)),
             "matrix": raw,
             "label": label,
+            "annotationFields": annotation_fields,
+            "datasetVersion": CATALOG.get(key, {}).get("dataset_version_id"),
+            "matrixFeatures": len(index(f["raw/var" if raw == "raw/X" else "var"])),
             "includeSecondary": include_secondary,
             "sites": dict(Counter(tissue[keep].tolist())),
             "groups": dict(Counter(groups.tolist())),

@@ -131,7 +131,15 @@ def select(obs, site=None, disease="normal", allow_secondary=False):
     region = (
         col(obs, ["tissue", "tissue_ontology_term_id"])
         .str.lower()
-        .replace({"uberon:0000029": "lymph node"})
+        .replace(
+            {
+                "uberon:0000029": "lymph node",
+                "uberon:0001542": "inguinal lymph node",
+                "uberon:0002509": "mesenteric lymph node",
+                "uberon:0007644": "thoracic lymph node",
+                "uberon:0039167": "bronchopulmonary lymph node",
+            }
+        )
         .str.strip()
         .str.replace("_", " ")
     )
@@ -166,7 +174,9 @@ def select(obs, site=None, disease="normal", allow_secondary=False):
     return keep.to_numpy(), region.to_numpy()
 
 
-def matrix_slice(file, key, rows, genes, *, logged=False, full_totals=None):
+def matrix_slice(
+    file, key, rows, genes, *, logged=False, full_totals=None, ambiguous=None
+):
     """Stream CSR in contiguous blocks. No whole-atlas densification."""
     data = file[key]
     group = file["raw/var" if key == "raw/X" else "var"]
@@ -177,7 +187,24 @@ def matrix_slice(file, key, rows, genes, *, logged=False, full_totals=None):
     symbols = [sym or name for sym, name in zip(symbols, idx, strict=True)]
     bridge = json.loads((HERE / "bridge.json").read_text())
     lookup = {a: b for a, b in zip(bridge["hid"], bridge["genes"], strict=True)}
-    names = [lookup.get(str(g).split(".")[0], str(g)) for g in symbols]
+    # Some raw/var tables supply Ensembl IDs only. Keep disambiguated
+    # symbols tied to the reference ID rather than guessing from a prefix.
+    panel = json.loads((HERE / "human-panel.json").read_text(encoding="utf-8"))[
+        "symbols"
+    ]
+    lookup.update(panel)
+    ids = [str(key).split(".")[0] for key in idx]
+    names = [
+        panel.get(gid, lookup.get(str(g).split(".")[0], str(g)))
+        for gid, g in zip(ids, symbols, strict=True)
+    ]
+    # A GENCODE 48 matrix can contain P2RY8 on both X and Y. Neither
+    # select one arbitrarily nor sum a possibly duplicated measurement.
+    loci = [gid for gid, g in zip(ids, names, strict=True) if g == "P2RY8"]
+    if len(loci) == 2 and set(loci) == {"ENSG00000182162", "ENSG00000292333"}:
+        if ambiguous is not None:
+            ambiguous["P2RY8"] = loci
+        names = ["" if g == "P2RY8" else g for g in names]
     gene_col = {g: i for i, g in enumerate(names)}
     target = [g for g in genes if g in gene_col]
     if len(target) < 8:

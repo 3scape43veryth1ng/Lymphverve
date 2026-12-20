@@ -1,0 +1,11 @@
+{
+  "python.zip": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+  "node.zip": "e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f",
+  "h5py-3.16.0-cp313-cp313-win_amd64.whl": "18f2bbcd545e6991412253b98727374c356d67caa920e68dc79eab36bf5fedad",
+  "numpy-2.3.5-cp313-cp313-win_amd64.whl": "00dc4e846108a382c5869e77c6ed514394bdeb3403461d25a829711041217d5b",
+  "pandas-2.3.3-cp313-cp313-win_amd64.whl": "f8bfc0e12dc78f777f323f55c58649591b2cd0c43534e8355c51d3fede5f4dee",
+  "python_dateutil-4.0.0-py3-none-any.whl": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+  "pytz-2026.6-py2.py3-none-any.whl": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+  "scipy-1.18.1-cp313-cp313-win_amd64.whl": "559ed65f60c1af5a03f3912605a1b5114f522c7c32fb23c3376ae8f03219fe28",
+  "tzdata-2026.6-py2.py3-none-any.whl": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+}

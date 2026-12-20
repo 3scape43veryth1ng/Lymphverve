@@ -2,13 +2,15 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
+[Version 19 Windows and source workflow](WINDOWS_STUDY.md) · [Tabula export metadata](v19/tabula.json)
+
 ## Evidence status
 
 **The large human atlas study is pending.** The release environment retrieved the official dataset identifiers and release metadata. It could not download the large H5AD bodies. Counts below come from the [NIH NLM catalog snapshot](https://github.com/NIH-NLM/cellxgene-harvester/blob/d5f51127f6b70e76a97eaf95bb6ef3edd73c77d8/2026-08-03-run/all_datasets_complete.csv). The [HCA release history](https://github.com/DataBiosphere/data-portal/blob/main/docs/dcp-updates.mdx) identifies the primary projects. [The manifest](v18/catalog.json) records the source versions, direct CELLxGENE URLs and project links. A file URL or project registration conveys no information about how many usable cells of each subtype will survive filtering.
 
 | Source | Catalog rows | Intended use |
 |---|---:|---|
-| [Tabula Sapiens](https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5) · [HCA project](https://data.humancellatlas.org/explore/projects/10201832-7c73-4033-9b65-3ef13d81656a) · [H5AD](https://datasets.cellxgene.cziscience.com/6dd28080-1d36-4905-8b44-a9954a4438a2.h5ad) | 129,062 | LN release, primary observations |
+| [Tabula Sapiens](https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5) · [HCA project](https://data.humancellatlas.org/explore/projects/10201832-7c73-4033-9b65-3ef13d81656a) · [H5AD](https://datasets.cellxgene.cziscience.com/6dd28080-1d36-4905-8b44-a9954a4438a2.h5ad) | 129,062 | LN release with secondary flags, analyzed separately |
 | [Domínguez Conde et al.](https://doi.org/10.1126/science.abl5197) · [HCA project](https://data.humancellatlas.org/explore/projects/04e4292c-f62f-4098-ae9b-fd69ae002a90) · [H5AD](https://datasets.cellxgene.cziscience.com/09a381ce-feaf-48c8-a928-58f6768f4265.h5ad) | 329,762 across organs | Filter to primary LN rows. Immune enrichment limits tissue composition inference. |
 | [Xu et al. HCA integration](https://doi.org/10.1016/j.cell.2023.11.026) · [CELLxGENE](https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc) · [H5AD](https://datasets.cellxgene.cziscience.com/19dd2dfa-c149-4980-8f03-76eed57cf9fb.h5ad) | 124,440 | Secondary harmonized LN cohort, analyzed separately |
 
@@ -47,7 +49,7 @@ Outputs go to a timestamped folder under `private/v18` by default. A blocked dow
 
 ## Observation and trajectory rules
 
-1. Read the H5AD observation index, human species, lymph node tissue, normal disease status and primary flag. Recognized spatial assays and predicted doublets are excluded. Primary status is required by default. The explicitly named pilot uses its own digest, study tissue fields and doublet call. Each input is analyzed on its own. Selected observations can have identical marker values because of biological similarity or sparse detection.
+1. Read the H5AD observation index, human species, lymph node tissue, normal disease status and primary flag. Recognized spatial assays and predicted doublets are excluded. Primary status is required by default for local and cross-tissue inputs. The pinned Tabula tissue export accepts secondary rows. The HCA integration requires explicit secondary selection in the v18 command line. The explicitly named pilot uses its own digest, study tissue fields and doublet call. Each input is analyzed on its own. Selected observations can have identical marker values because of biological similarity or sparse detection.
 2. Stream raw/X or X in blocks, check nonnegative integer counts and normalize against the full library. The viewer stores log1p of counts per 10,000 on a 151-gene panel when available. Source H5AD files remain local for whole-transcriptome analysis. In the pilot, the original library total includes features outside the archived subset. The optional bundled pilot viewer also checks the full 10,237-feature sparse lookup against every selected marker.
 3. Map author labels or ontology terms to GC B, Tfh, Tfr, FDC, TRC, MRC, CXCL12-expressing reticular, perivascular reticular and general FRC states. A generic fibroblast or Treg label stays generic. Genes are readouts and input signals. A marker in isolation cannot assign a rare cell type. Zero annotations, an absent feature and zero detected counts have distinct meanings.
 4. Build separate B including plasma, CD4 including regulatory T cells, CD8 and stromal graphs. Each requires five available markers and eight observations with two or more detected markers. Project scaled markers onto up to ten principal components. Symmetrize a 12-nearest query after dropping self edges. Take shortest distance to the nearest of at least three eligible naive roots and scale by the 99th percentile. Withhold thirds of the roots to measure coordinate sensitivity. Disconnected and unsupported rows stay blank. An optional stromal origin requires an exact author label via `--stromal-root` and a justification via `--root-evidence`. The analyst must verify that evidence. The default has no stromal origin.
