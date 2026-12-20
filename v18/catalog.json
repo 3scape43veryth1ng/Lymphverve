@@ -1,0 +1,113 @@
+{
+  "catalog": {
+    "url": "https://raw.githubusercontent.com/NIH-NLM/cellxgene-harvester/d5f51127f6b70e76a97eaf95bb6ef3edd73c77d8/2026-08-03-run/all_datasets_complete.csv",
+    "sha256": "d16b934f1691ae51e44cccdc7cf9abf07f2ebe99f4cf2772cf669f565663b00f",
+    "size": 1820702,
+    "hca_projects": {
+      "url": "https://github.com/DataBiosphere/data-portal/blob/main/docs/dcp-updates.mdx",
+      "git_blob": "de911fb0ed254c05cc6754940b58c5fabebd474e"
+    }
+  },
+  "sources": {
+    "tabula": {
+      "collection_name": "Tabula Sapiens",
+      "dataset_title": "Tabula Sapiens - Lymph_Node",
+      "doi": "10.1126/science.abl4896",
+      "collection_url": "https://cellxgene.cziscience.com/collections/e5f58829-1a66-40b5-a624-9046778e74f5",
+      "collection_id": "e5f58829-1a66-40b5-a624-9046778e74f5",
+      "dataset_id": "18eb630b-a754-4111-8cd4-c24ec80aa5ec",
+      "dataset_version_id": "6dd28080-1d36-4905-8b44-a9954a4438a2",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/6dd28080-1d36-4905-8b44-a9954a4438a2.h5ad",
+      "total_cell_count": "129062",
+      "tissue": "inguinal lymph node | lymph node | mesenteric lymph node",
+      "disease": "normal",
+      "organism": "Homo sapiens",
+      "hca_project": "https://data.humancellatlas.org/explore/projects/10201832-7c73-4033-9b65-3ef13d81656a"
+    },
+    "hca": {
+      "collection_name": "Automatic cell-type harmonization and integration across Human Cell Atlas datasets",
+      "dataset_title": "Lymph_node",
+      "doi": "10.1016/j.cell.2023.11.026",
+      "collection_url": "https://cellxgene.cziscience.com/collections/854c0855-23ad-4362-8b77-6b1639e7a9fc",
+      "collection_id": "854c0855-23ad-4362-8b77-6b1639e7a9fc",
+      "dataset_id": "ec062e17-ed4b-41a5-b13a-4712b6de5543",
+      "dataset_version_id": "19dd2dfa-c149-4980-8f03-76eed57cf9fb",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/19dd2dfa-c149-4980-8f03-76eed57cf9fb.h5ad",
+      "total_cell_count": "124440",
+      "tissue": "bronchopulmonary lymph node | mesenteric lymph node | thoracic lymph node",
+      "disease": "normal",
+      "organism": "Homo sapiens"
+    },
+    "immune": {
+      "collection_name": "Cross-tissue immune cell analysis reveals tissue-specific features in humans",
+      "dataset_title": "Global",
+      "doi": "10.1126/science.abl5197",
+      "collection_url": "https://cellxgene.cziscience.com/collections/62ef75e4-cbea-454e-a0ce-998ec40223d3",
+      "collection_id": "62ef75e4-cbea-454e-a0ce-998ec40223d3",
+      "dataset_id": "1b9d8702-5af8-4142-85ed-020eb06ec4f6",
+      "dataset_version_id": "09a381ce-feaf-48c8-a928-58f6768f4265",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/09a381ce-feaf-48c8-a928-58f6768f4265.h5ad",
+      "total_cell_count": "329762",
+      "tissue": "blood | bone marrow | caecum | duodenum | ileum | jejunal epithelium | jejunum lamina propria | liver | lung | mesenteric lymph node | omentum | sigmoid colon | skeletal muscle tissue | spleen | thoracic lymph node | thymus | transverse colon",
+      "disease": "normal",
+      "organism": "Homo sapiens",
+      "hca_project": "https://data.humancellatlas.org/explore/projects/04e4292c-f62f-4098-ae9b-fd69ae002a90"
+    },
+    "lncs": {
+      "collection_name": "LNCS: Atlas of healthy human lymph nodes with and without ex vivo adjuvant stimulation",
+      "dataset_title": "Human lymph nodes with partial T and B cell depletion",
+      "doi": "10.1016/j.celrep.2025.115938",
+      "collection_url": "https://cellxgene.cziscience.com/collections/69f13fde-a4e8-4a32-8b5d-c657ae2f5e9a",
+      "collection_id": "69f13fde-a4e8-4a32-8b5d-c657ae2f5e9a",
+      "dataset_id": "edbfa04a-f1dd-496a-8237-df11d70621ca",
+      "dataset_version_id": "bf3c4f63-f1ce-4b07-b574-b2d1736ce361",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/bf3c4f63-f1ce-4b07-b574-b2d1736ce361.h5ad",
+      "total_cell_count": "77525",
+      "tissue": "cystic lymph node",
+      "disease": "normal",
+      "organism": "Homo sapiens"
+    },
+    "slices": {
+      "collection_name": "LNCS: Atlas of healthy human lymph nodes with and without ex vivo adjuvant stimulation",
+      "dataset_title": "Human lymph node slices cultured with and without ex vivo stimulation by liposomal TLR4 and QS-21 adjuvant",
+      "doi": "10.1016/j.celrep.2025.115938",
+      "collection_url": "https://cellxgene.cziscience.com/collections/69f13fde-a4e8-4a32-8b5d-c657ae2f5e9a",
+      "collection_id": "69f13fde-a4e8-4a32-8b5d-c657ae2f5e9a",
+      "dataset_id": "e7bd68ab-df49-44df-9b1e-8486114aeeb5",
+      "dataset_version_id": "9050e178-26b3-40d7-aff0-2611693a8012",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/9050e178-26b3-40d7-aff0-2611693a8012.h5ad",
+      "total_cell_count": "109297",
+      "tissue": "cystic lymph node",
+      "disease": "normal",
+      "organism": "Homo sapiens"
+    },
+    "siu": {
+      "collection_name": "Early lymph node T follicular helper cell signalling hub drives influenza vaccine response in an ancestrally diverse cohort",
+      "dataset_title": "Fine needle aspirates of axillary lymph nodes before and after vaccination",
+      "doi": "10.1016/j.ebiom.2025.106036",
+      "collection_url": "https://cellxgene.cziscience.com/collections/131c68c1-c457-4e3b-88bc-92c4e43ed680",
+      "collection_id": "131c68c1-c457-4e3b-88bc-92c4e43ed680",
+      "dataset_id": "b58c19c6-bc2d-4461-b9bf-60fa2ac91479",
+      "dataset_version_id": "d89e5a47-adb7-454a-b654-c3eeabdc57c3",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/d89e5a47-adb7-454a-b654-c3eeabdc57c3.h5ad",
+      "total_cell_count": "191266",
+      "tissue": "axillary lymph node",
+      "disease": "normal",
+      "organism": "Homo sapiens"
+    },
+    "immuneAging": {
+      "collection_name": "Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age",
+      "dataset_title": "Immune aging project - all cells",
+      "doi": "10.1038/s41590-025-02241-4",
+      "collection_url": "https://cellxgene.cziscience.com/collections/cc431242-35ea-41e1-a100-41e0dec2665b",
+      "collection_id": "cc431242-35ea-41e1-a100-41e0dec2665b",
+      "dataset_id": "1b350d0a-4535-4879-beb6-1142f3f94947",
+      "dataset_version_id": "589324ee-ce60-4295-843f-29a52894a522",
+      "h5ad_url": "https://datasets.cellxgene.cziscience.com/589324ee-ce60-4295-843f-29a52894a522.h5ad",
+      "total_cell_count": "1281499",
+      "tissue": "blood | bone marrow | colonic epithelium | epithelial lining fluid | inguinal lymph node | jejunal epithelium | jejunum lamina propria | lamina propria of mucosa of colon | liver | lung | mesenteric lymph node | skin of body | spleen | thoracic lymph node",
+      "disease": "normal",
+      "organism": "Homo sapiens"
+    }
+  }
+}

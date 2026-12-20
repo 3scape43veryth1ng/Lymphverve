@@ -1,4 +1,5 @@
-import { Physiology } from '../v17/maintenance.js'
+import { markerInput, stromalPrior } from '../v18/signals.js'
+import { Physiology, summary } from '../v17/maintenance.js'
 import { Traffic } from '../v16/traffic.js'
 import { feedback, release } from './feedback.js'
 // Local exchange model. No routing to a simulated second organ, no target population.
@@ -85,6 +86,7 @@ function makeRNA(ref) {
     return {
       id,
       t,
+      ...(ref.direct ? markerInput(ref.states[t], (gene) => score(id, gene)) : {}),
       group: ref.types[t],
       state: ref.states[t],
       pt: ref.pt?.[id] ?? null,
@@ -154,7 +156,10 @@ const typed = {
 export class LocalNode extends Human {
   constructor(data = cells, opts = {}) {
     super(data, opts)
+    if (opts.reference?.direct)
+      throw Error('Direct RNA cohorts cannot be used as a template library')
     this.ref = data.expression ? data : (opts.reference ?? null)
+    this.uniqueRows = Boolean(data.direct || opts.uniqueRows)
     this.measured = this.ref === data
     this.rnaModel = makeRNA(this.ref)
     this.whole = opts.whole ?? false
@@ -219,7 +224,8 @@ export class LocalNode extends Human {
         t = this.type[h],
         g = this.data.types[t],
         state = this.data.states[t]
-      if (this.free && ['GC', 'Tfh'].includes(a?.state)) continue
+      if ((this.free || this.uniqueRows) && ['GC', 'Tfh', 'Tfr'].includes(a?.state ?? state))
+        continue
       const entry = 0.3 + (a?.homing ?? 0.2)
       if (['T', 'CD4', 'CD8', 'Treg', 'B', 'NK'].includes(g)) {
         if (!['GC', 'Tfh', 'Activated', 'Cytotoxic'].includes(state)) add(1, h, entry)
@@ -263,6 +269,20 @@ export class LocalNode extends Human {
         this.density[this.spot[h]]++
       }
     }
+    if (this.whole && this.data.direct && !this.mixed) {
+      const rng = random(this.seed ^ 0x682e3)
+      const priors = this.data.states.map((state) => {
+        const values = stromalPrior(summary.fields, state)
+        return values ? sampler(values) : null
+      })
+      for (let h = 0; h < this.initial; h++) {
+        const sample = priors[this.type[h]]
+        if (!sample) continue
+        this.density[this.spot[h]]--
+        this.start[h] = this.spot[h] = sample(rng)
+        this.density[this.spot[h]]++
+      }
+    }
     if (this.whole) assemble(this)
     if (this.free) release(this)
     if (opts.traffic && !this.whole) throw Error('Cortical exchange requires a volume')
@@ -282,18 +302,20 @@ export class LocalNode extends Human {
   }
   initialize(h, route, prototype = -1) {
     const id = this.rows[h],
-      t = this.data.rows[id][0]
+      t = id === null ? this.type[prototype] : this.data.rows[id][0]
     this.type[h] = t
     this.g[h] = this.groups[t]
     const pool = this.library[t]
     this.rna[h] =
-      prototype >= 0
-        ? this.rna[prototype]
-        : this.measured
-          ? id
-          : pool.length
-            ? pool[Math.floor(this.profileRng() * pool.length)].id
-            : -1
+      this.uniqueRows && route !== 0
+        ? -1
+        : prototype >= 0
+          ? this.rna[prototype]
+          : this.measured
+            ? id
+            : pool.length
+              ? pool[Math.floor(this.profileRng() * pool.length)].id
+              : -1
     this.path[h] = route
     this.alive[h] = 1
     this.birth[h] = this.minute
@@ -319,12 +341,12 @@ export class LocalNode extends Human {
     const i = (
       route === 5
         ? this.afferent
-        : rng() < (this.profile(prototype)?.homing ?? 0.25)
+        : rng() < (this.uniqueRows ? 0.25 : (this.profile(prototype)?.homing ?? 0.25))
           ? this.homing
           : this.hev
     )(rng)
     if (this.traffic && route !== 5 && !this.traffic.admit(this, prototype, i)) return
-    this.rows.push(this.rows[prototype])
+    this.rows.push(this.uniqueRows ? null : this.rows[prototype])
     this.initialize(h, route, prototype)
     this.spot[h] = this.start[h] = i
     if (this.whole) place(this, h, i, rng)
@@ -350,7 +372,7 @@ export class LocalNode extends Human {
         paths[route],
         groups[this.g[h]],
         s.barcodes[i],
-        this.rows[h] + 1,
+        this.uniqueRows && route ? '' : this.rows[h] + 1,
       ])
   }
   remove(h, death = false) {
@@ -372,7 +394,7 @@ export class LocalNode extends Human {
         paths[this.path[h]],
         groups[this.g[h]],
         s.barcodes[this.spot[h]],
-        this.rows[h] + 1,
+        this.uniqueRows && this.path[h] ? '' : this.rows[h] + 1,
       ])
   }
   // Hypothesized local endothelial support. DC occupancy and CCL21 act on both
@@ -604,6 +626,7 @@ export class LocalNode extends Human {
     return {
       ...base,
       record: base.id,
+      h5adRow: this.data.sourceRows?.[this.rna[h]] ?? null,
       agent: h,
       source: paths[this.path[h]],
       refId: this.rna[h],

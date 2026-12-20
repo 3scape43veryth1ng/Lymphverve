@@ -1,5 +1,6 @@
 // Open-system hypotheses. Lengths in mm, time in min, blood counts per microlitre.
 // Only the initial conditions come from the Visium section.
+import { SignalInputs } from '../v18/signals.js'
 import summary from './fields.json' with { type: 'json' }
 import { random, s } from '../v14/model.js'
 export { summary }
@@ -56,7 +57,7 @@ export class Physiology {
     const activated = new Set(m.supply[4])
     for (const h of new Set([...m.supply[1], ...activated])) {
       const state = m.profile(h)?.state ?? m.data.states[m.type[h]]
-      if (state === 'GC' || state === 'Tfh') continue
+      if (state === 'GC' || state === 'Tfh' || state === 'Tfr') continue
       const lin = m.g[h] === 0 ? 0 : m.g[h] === 6 ? 2 : 1
       this.pools[lin].push([
         h,
@@ -72,6 +73,7 @@ export class Physiology {
     this.x = Object.fromEntries(
       Object.entries(summary.fields).map(([k, v]) => [k, Float64Array.from(v)]),
     )
+    if (m.data.direct) this.inputs = new SignalInputs(m.density.length)
     this.store = Float64Array.from(this.x.fdc, (v) => v * this.depot)
     this.tnf = vec()
     this.helperInput = vec()
@@ -130,6 +132,7 @@ export class Physiology {
       t = q.T[i],
       d = sat(dc, 1)
     const step = (key, goal, tau) => {
+      if (this.inputs) goal = this.inputs.goal(key, i, goal)
       x[key][i] += -Math.expm1(-5 / tau) * (goal - x[key][i])
     }
     step('lt', sat(lt, 5 * vol) * (0.65 + 0.35 * sat(tnf, vol)), 300)
@@ -165,18 +168,19 @@ export class Physiology {
   help(m, i) {
     return this.tfh * m.mesh.help[i] * (0.3 + 0.7 * this.x.help[i]) * sat(this.x.fdc[i], 0.2)
   }
-  restraint(m, i, state) {
+  restraint(m, i, state, h) {
     if (state !== 'GC' && state !== 'Tfh') return 0
     return (
+      (1 + (this.inputs && h != null ? 0.25 * (m.profile(h)?.confinement ?? 0) : 0)) *
       this.s1pr2 *
       (state === 'GC' ? 1 : 0.55) *
       (0.35 + 0.65 * this.x.gcSignal[i]) *
       sat(m.traffic.tissue[i], 0.08)
     )
   }
-  motility(m, i, state) {
+  motility(m, i, state, h) {
     if (state !== 'GC' && state !== 'Tfh') return 1
-    return 1 / (1 + 2 * this.restraint(m, i, state) + 1.5 * this.help(m, i))
+    return 1 / (1 + 2 * this.restraint(m, i, state, h) + 1.5 * this.help(m, i))
   }
   // A finite, optional FDC-bound depot may support local expansion. There is no replacement rule.
   select(m, h, i) {
@@ -198,7 +202,7 @@ export class Physiology {
   divide(m, parent, i) {
     const h = m.rows.length
     if (h >= m.alive.length) m.grow(Math.ceil(1.35 * h) + 128)
-    m.rows.push(m.rows[parent])
+    m.rows.push(m.uniqueRows ? null : m.rows[parent])
     m.initialize(h, 6, parent)
     m.spot[h] = m.start[h] = i
     m.xy.set(m.xy.subarray(parent * 3, parent * 3 + 3), 3 * h)
@@ -215,7 +219,7 @@ export class Physiology {
         'Local GC daughter',
         'B',
         s.barcodes[i],
-        m.rows[h] + 1,
+        m.uniqueRows ? '' : m.rows[h] + 1,
       ])
   }
   report() {

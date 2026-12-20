@@ -97,7 +97,7 @@ export class Traffic {
   }
   // Candidate exposure is Poisson. Binding and arrest thin it separately.
   admit(m, h, i) {
-    const a = m.profile(h),
+    const a = m.uniqueRows ? null : m.profile(h),
       e = this.events[lineage(m.g[h])]
     e.presented++
     if (this.legacyEntry) {
@@ -166,7 +166,7 @@ export class Traffic {
         if (gate > 0.1) m.visited[h]++
         // Contact opportunities per minute, with a finite search speed.
         const probe =
-          ((phys ? phys.motility(m, i, state) : 1) *
+          ((phys ? phys.motility(m, i, state, h) : 1) *
             (0.03 * gate * m.speed[m.type[h]] * m.mesh.permissive[i])) /
           8
         if (rng() >= probe) continue

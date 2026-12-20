@@ -2,23 +2,31 @@
 
 **Lymphverve was created by Hyeonjun Jeon (KAIST).**
 
-## Human tissue maintenance study · version 17
+## Per-cell human RNA · version 18
+
+[Methods, study sources and results](DIRECT_RNA.md) · [Dataset manifest](v18/catalog.json) · [Seven-day technical checks](v18/pilot/decisions.csv)
+
+Each starting agent in a direct cohort uses its own H5AD observation. The browser keeps 53,275 Tabula Sapiens metadata rows separate from measured RNA. New agents have a modeled state and no observed RNA. The 225-cell pilot failed the population and volume checks. It had too few observations to evaluate initial B follicles, T regions or GC structure. The large CELLxGENE and HCA files still require acquisition. Their catalog sizes are unverified biological sample sizes.
+
+On Windows use **Human-RNA.cmd**. On macOS use **bash Human-RNA.command**. The launcher prepares each study separately, runs seeds 301–303 for seven days and writes an offline report. See [system requirements and commands](DIRECT_RNA.md#run-on-windows-or-macos).
+
+## Historical human tissue maintenance study · version 17
 
 [Seven-day results and methods](MAINTENANCE.md) · [Per-seed outcomes](v17/outcomes.csv) · [Assay support](v17/assays.json) · [Source](v17/maintenance.js)
 
 The 3D human node now draws circulating lymphocytes from blood concentration and perfusion. Effective HEV area controls wall encounters. Human spatial RNA initializes FDC and reticular programs. GC-like B and Tfh cells respond to S1P and local support. The model lost initial homeostasis and region overlap in all three baseline seeds. Inspect the individual contributions of supply, local division, egress and tissue loss.
 
-Use **3D node → Anatomy → Blood, stroma & GC**. Choose **FDC program** or **TRC program** in the color menu. The research bundle includes borrowed RNA profiles. The metadata-only build lacks the GC templates needed to reproduce the study. See [reproduction steps](MAINTENANCE.md#test-design-and-reproduction).
+Use **3D node → Anatomy → Blood, stroma & GC**. Choose **FDC program** or **TRC program** in the color menu. Historical version 17 experiments borrowed RNA profiles. The current viewer has removed this transfer. See [reproduction steps](MAINTENANCE.md#test-design-and-reproduction).
 
 ## Human traffic study · version 16
 
-[Seven-day results, sources and reproducible methods](TRAFFIC.md) cover HEV admission, access to paracortical sinuses, S1P-dependent crossing and flow capture. Updating the exit model increased six-hour egress. Both tested HEV rules failed to preserve the initial cell population and regional organization over seven days. Use **Anatomy → Traffic** to compare **Cortical · S1P** with the previous volume. The default research view starts with the 53,275-record template cohort. The 225 measured RNA profiles remain available separately.
+[Seven-day results, sources and reproducible methods](TRAFFIC.md) cover HEV admission, access to paracortical sinuses, S1P-dependent crossing and flow capture. Updating the exit model increased six-hour egress. Both tested HEV rules failed to preserve the initial cell population and regional organization over seven days. Use **Anatomy → Traffic** to compare **Cortical · S1P** with the previous volume. The version 16 reference-transfer cohort is a historical comparison.
 
 ## Research principle
 
 **Preserve the initial anatomy. Release the positional instructions. Measure what happens next.** Start with a capsule, lymphatic channels, a blood supply, HEV, stromal structure and evidence for initial B, T and germinal center distributions where available. Once initialized, allow the organization to change through physical, chemical and cellular interactions. Report loss of structure, expansion and failure of homeostasis. Do not tune them away by restoring target counts or locations. [Research design and limits](LOCAL_NODE.md) · [Automated release checks](tests/volume.test.js).
 
-The **human lymph node** workspace opens on a whole 3D organ with a cutaway, tissue feedback and GLB export. The shape, vessel branching and spatial registration are modeled. The **Visium section** tab preserves the measured 2D coordinates. The source build includes 53,275 human Tabula Sapiens annotation records and derived fields from 3,991 shared Visium spots. A separate research build adds 225 measured LN profiles from a public stratified sample, expression graphs, gene lookup and a spot count panel. In that build any RNA borrowed by Tabula agents is explicitly labeled as a proxy. [Study preparation and historical six-hour checks](LOCAL_NODE.md) · [CELLxGENE and local imports](HUMAN.md).
+The **human lymph node** workspace opens on a whole 3D organ with a cutaway, tissue feedback and GLB export. The shape, vessel branching and spatial registration are modeled. The **Visium section** tab preserves the measured 2D coordinates. The source build includes 53,275 human Tabula Sapiens annotation records and derived fields from 3,991 shared Visium spots. A separate research build adds 225 measured LN profiles from a public stratified sample, expression graphs, gene lookup and a spot count panel. The pilot opens separately from the metadata cohort. [Study preparation and historical six-hour checks](LOCAL_NODE.md) · [CELLxGENE and local imports](HUMAN.md).
 
 The **mouse** workspace retains the separate multiscale, recirculation and molecular experiments. A mouse transfer view in the human workspace estimates reference expression from mouse count tables using one-to-one orthologs. All human coordinates assigned to dissociated cells are modeled.
 
@@ -43,6 +51,7 @@ To prepare the optional RNA study locally in a Python 3.11+ virtual environment,
 ```sh
 python -m pip install -r v15/requirements.txt
 python v15/prepare.py --fetch
+python v18/atlas.py --pilot private/v15/raw/sub.h5ad --out private/v18/pilot
 npm run build:research
 ```
 

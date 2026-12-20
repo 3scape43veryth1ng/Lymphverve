@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'"
     />
-    <title>Lymphverve · Human lymph node · v17</title>
+    <title>Lymphverve · Human lymph node · v18</title>
     <style>
       /*styles*/
     </style>
@@ -48,11 +48,12 @@
         <section class="human">
           <h2>{{Database}}Cell atlas</h2>
           <select id="cohort" aria-label="Cell cohort" class="wide">
-            <option value="tabula">Tabula Sapiens · 53,275</option>
+            <option value="tabula">Metadata · 53,275</option>
           </select>
           <div class="source">
             <div class="source-title" id="atlasTitle"></div>
             <div class="sub" id="atlasStats"></div>
+            <div class="sub" id="rnaCoverage"></div>
           </div>
           <button id="trajectory" class="secondary wide" hidden>
             {{Waypoints}}RNA trajectories
@@ -242,7 +243,7 @@
               <label><input type="checkbox" id="sinuses" checked />Lymphatics</label>
               <label><input type="checkbox" id="blood" checked />Blood vessels</label>
               <label><input type="checkbox" id="portals" checked />HEV</label>
-              <label><input type="checkbox" id="texture" checked />Tissue</label>
+              <label><input type="checkbox" id="texture" checked />Texture</label>
               <label><input type="checkbox" id="agents" checked />Cells</label>
               <label><input type="checkbox" id="labels" checked />Labels</label>
               <label><input type="checkbox" id="arrows" />Fluid flux</label>
@@ -514,40 +515,34 @@
       <div id="nodeInfo"></div>
       <button id="follow" class="secondary">{{ScanSearch}}Inspect in model</button>
       <p class="sub">
-        Select a dot to view the RNA record. Outlined dots mark naive roots. Horizontal position is
-        relative distance from naive cells within one lineage. The optional vertical axis shows
+        Select a dot to view the RNA record. Outlined dots mark roots. Horizontal position is
+        relative distance from the roots within one lineage. The optional vertical axis shows
         measured log1p CP10K. Links are undirected expression neighbors. These data do not track
-        individual cells over time. One donor provides 148 of 225 profiles. Removing that donor
-        leaves too few naive roots in all three lineages. Changing the cohort filter does not refit
-        this graph.
+        individual cells over time. The plot shows a bounded sample of the full cohort graph.
+        Donor and site filters select agents without refitting the graph.
       </p>
     </dialog>
     <dialog id="methods">
       <form method="dialog"><button aria-label="Close">{{X}}</button></form>
-      <div class="eyebrow">Lymphverve · Human LN · v17</div>
+      <div class="eyebrow">Lymphverve · Human LN · v18</div>
       <h1>What the model represents</h1>
       <p>
-        Tabula Sapiens v1 supplies 53,275 single-cell metadata records from three donors. The
-        optional RNA reference contains 225 measured LN profiles from a stratified public subset of
-        the cell2location reference. The studies and the Visium tissue section are separate.
-      </p>
-      <p>
-        Measured mode starts one agent per observed profile. Tabula mode can borrow compatible
-        profiles as proxies. Arrivals reuse templates with unique agent IDs. A missing match stays
-        blank. The 225 cells cannot estimate population frequencies. Neither a return visit nor a
-        recent thymic or marrow origin can be determined from this snapshot.
+        The 53,275 Tabula Sapiens v1 metadata records have no linked cell RNA.
+        Direct cohorts start one agent per retained H5AD observation. Each new arrival and
+        daughter has a modeled state and no measured RNA. The optional stratified pilot contains
+        225 cells and cannot estimate tissue composition. The spatial section comes from a separate study.
       </p>
       <h3>RNA and pseudotime</h3>
       <p>
-        In the RNA build, log1p CP10K uses the source library size. A five-neighbor expression graph
-        gives a relative naive-rooted distance for 93 B, CD4 and CD8 cells. Root SD measures
-        sensitivity to leaving one root out. A local cue interpolates toward a compatible neighbor
-        every ten minutes. The source measurement stays fixed. This response is hypothetical.
+        Cell RNA uses log1p CP10K. The expression graph uses naive lymphocyte roots. A stromal root requires
+        an explicit annotation and a supporting reference. Root SD measures sensitivity to withholding thirds of the roots.
+        Local cues interpolate receptor responses toward a neighbor every ten minutes.
+        The source RNA stays fixed. Unsupported roots remain blank. Date of arrival and
+        lineage ancestry cannot be determined from this snapshot.
       </p>
       <p>
-        For another cohort, use <code>v14/import_human.py --input file.h5ad</code> or
-        <code>v14/census_ln.py</code> and load the JSON. Imported diffusion coordinates use a
-        separate method. Data remain in your browser.
+        Use <code>python v18/atlas.py --input file.h5ad --out private/ln</code> and open
+        <code>cohort.json</code> locally. The earlier importer uses a separate coordinate system.
       </p>
       <h3>Whole lymph node</h3>
       <p>
@@ -572,8 +567,8 @@
         weight and capture rates are hypotheses. A single human Visium section initializes
         overlapping stromal programs. The 3D color layers show how their relative activities change.
         A GC-like cell senses a local S1P gradient and Tfh help. The optional residual antigen pool
-        decays and allows supported local division. Research builds include borrowed GC and Tfh
-        profiles. Without these profiles the default metadata cohort cannot test GC behavior. Use
+        decays and allows supported local division. Only explicit labels establish initial GC, Tfh, Tfr and stromal subtypes.
+        Marker effects on movement, help and stromal activity are modeling assumptions. Use
         released priors for tissue feedback.
       </p>
       <h3>HEV and sinus traffic</h3>

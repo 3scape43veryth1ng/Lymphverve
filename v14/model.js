@@ -280,6 +280,64 @@ export function validate(d) {
     )
     check(p === null || (Number.isFinite(p) && p >= 0 && p <= 1))
   }
+  if (d.direct) {
+    const n = d.rows.length
+    check(
+      typeof d.sha256 === 'string' &&
+        /^[0-9a-f]{64}$/.test(d.sha256) &&
+        Number.isSafeInteger(d.total),
+    )
+    check(
+      Array.isArray(d.sourceRows) &&
+        d.sourceRows.length === n &&
+        d.sourceRows.every((k) => Number.isSafeInteger(k) && k >= 0 && k < d.total) &&
+        new Set(d.sourceRows).size === n,
+      'Repeated or invalid H5AD row',
+    )
+    check(d.rows.every((r) => r[4] > 0 && r[5] > 0))
+    check(
+      Array.isArray(d.spatialTypes) &&
+        d.spatialTypes.length === d.types.length &&
+        d.spatialTypes.every((t) => t === null || s.types.includes(t)),
+    )
+    check(
+      Array.isArray(d.uncertainty) &&
+        d.uncertainty.length === n &&
+        d.uncertainty.every(
+          (v, i) => v === null || (d.pt[i] !== null && Number.isFinite(v) && v >= 0 && v <= 1),
+        ),
+    )
+    const lineage = (i) => {
+      const g = d.types[d.rows[i][0]]
+      return g === 'Treg' ? 'CD4' : g === 'Plasma' ? 'B' : g
+    }
+    const allowed = ['B', 'CD4', 'CD8']
+    if (d.stromalRoot) {
+      const metadata = d.audit?.trajectory?.Stroma
+      check(
+        typeof d.stromalRoot === 'string' &&
+          metadata?.rootLabel === d.stromalRoot &&
+          typeof metadata.rootEvidence === 'string' &&
+          metadata.rootEvidence.trim().length > 0,
+      )
+      const anchors = d.rows.filter(
+        ([t], i) =>
+          d.types[t] === 'Stroma' && d.categories.type[t] === d.stromalRoot && d.pt[i] === 0,
+      )
+      if (anchors.length >= 3) allowed.push('Stroma')
+    }
+    check(d.pt.every((v, i) => v === null || allowed.includes(lineage(i))))
+    check(Array.isArray(d.links) && d.links.length <= 12 * n)
+    for (const edge of d.links) {
+      check(
+        Array.isArray(edge) &&
+          edge.length === 2 &&
+          edge.every((i) => Number.isInteger(i) && i >= 0 && i < n && d.pt[i] !== null),
+      )
+      const [a, b] = edge
+      check(a < b && lineage(a) === lineage(b), 'Invalid trajectory edge')
+    }
+  }
   return d
 }
 export class Human {
@@ -466,7 +524,7 @@ export class Human {
   }
   info(h) {
     const id = this.rows[h],
-      row = this.data.rows[id],
+      row = id === null ? [this.type[h], -1, -1, -1, -1, -1, -1] : this.data.rows[id],
       t = row[0],
       group = this.data.types[t],
       state = this.data.states[t],

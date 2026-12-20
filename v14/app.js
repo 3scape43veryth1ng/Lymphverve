@@ -150,12 +150,26 @@ function expression() {
     ref = m.ref
   $('lookup').hidden = kind !== 'cell' || j < 0
   if (!$('lookup').hidden) lookup()
+  const programs = {
+    GC: 'AICDA RGS13 BCL6 MEF2B S1PR2 GCSAM MKI67 CXCR4 CD83 CD19',
+    Tfh: 'CXCR5 PDCD1 ICOS BCL6 CD40LG IL21 SH2D1A MAF',
+    Tfr: 'FOXP3 IL2RA CTLA4 TIGIT CXCR5 BCL6 ICOS PDCD1',
+    FDC: 'FDCSP CR1 CR2 CXCL13 VCAM1 MFGE8 CLU',
+    TRC: 'PDPN CCL19 CCL21 IL7',
+    MRC: 'TNFSF11 MADCAM1 ENPP2',
+    CRC: 'CXCL12 CXCL14 DCN',
+    PRC: 'PI16 CD34 COL15A1 PDGFRA ACTA2',
+    FRC: 'PDPN COL1A1 COL3A1 DCN LUM PDGFRA',
+  }
+  const state = m.info(h).state
   const keys =
-    group === 'B'
-      ? ['MS4A1', 'CD79A', 'CXCR5', 'CR2', 'AICDA', 'BCL6', 'MKI67', 'RGS13', 'CCR7', 'CD19']
-      : group === 'Plasma'
-        ? ['JCHAIN', 'XBP1', 'MZB1', 'IGHG1', 'CD38', 'PRDM1']
-        : ['CD3D', 'CD3E', 'IL7R', 'CCR7', 'CD4', 'CD8A', 'FOXP3', 'CD68', 'CCL19', 'CCL21']
+    kind === 'cell' && Object.hasOwn(programs, state)
+      ? programs[state].split(' ')
+      : group === 'B'
+        ? ['MS4A1', 'CD79A', 'CXCR5', 'CR2', 'AICDA', 'BCL6', 'MKI67', 'RGS13', 'CCR7', 'CD19']
+        : group === 'Plasma'
+          ? ['JCHAIN', 'XBP1', 'MZB1', 'IGHG1', 'CD38', 'PRDM1']
+          : ['CD3D', 'CD3E', 'IL7R', 'CCR7', 'CD4', 'CD8A', 'FOXP3', 'CD68', 'CCL19', 'CCL21']
   if (kind === 'context') {
     const q = contextProfile(group, m.info(o.selected).state, m.spot[o.selected])
     if (!q) {
@@ -219,7 +233,9 @@ function expression() {
 }
 function rnaLabel(m, h) {
   return m.rna[h] < 0
-    ? 'Unavailable'
+    ? m.path[h]
+      ? 'Modeled · no RNA'
+      : 'Unavailable'
     : m.path[h]
       ? 'Arrival template'
       : m.measured
@@ -397,15 +413,23 @@ function inspect() {
   document.querySelector('.profile').style.setProperty('--dot', colors[m.g[o.selected]])
   set('label', label[0].toUpperCase() + label.slice(1))
   const h = o.selected
-  set('barcode', 'Agent ' + (h + 1) + ' · record ' + (id + 1) + ' / ' + c.donor[row[1]])
+  set(
+    'barcode',
+    'Agent ' +
+      (h + 1) +
+      (id === null ? ' · modeled' : ' · record ' + (id + 1) + ' / ' + c.donor[row[1]]),
+  )
+  if (info.h5adRow !== null) item(meta, 'H5AD row · zero-based', fmt(info.h5adRow))
   item(meta, 'Origin model', info.source)
   if (!m.alive[h]) item(meta, 'Left sample', m.end[h] + ' min')
   if (m.minutesBound[h]) item(meta, 'DC contact', m.minutesBound[h] + ' min')
-  item(meta, 'Site', c.site[row[2]])
-  item(meta, 'Assay', c.method[row[3]])
-  item(meta, 'Counts / genes', (row[4] < 0 ? '—' : fmt(row[4])) + ' / ' + fmt(row[5]))
-  if (d.study) item(meta, 'Dataset', d.datasets[d.study[id]].slice(0, 8))
-  if (row[6] >= 0) item(meta, 'Clone label', 'C' + row[6])
+  if (id !== null) {
+    item(meta, 'Site', c.site[row[2]])
+    item(meta, 'Assay', c.method[row[3]])
+    item(meta, 'Counts / genes', (row[4] < 0 ? '—' : fmt(row[4])) + ' / ' + fmt(row[5]))
+    if (d.study) item(meta, 'Dataset', d.datasets[d.study[id]].slice(0, 8))
+    if (row[6] >= 0) item(meta, 'Clone label', 'C' + row[6])
+  }
   item(meta, 'XYZ · µm', position.map(Math.round).join(', '))
   if (state !== 'Unspecified') item(meta, 'Source state', state)
   if (m.ref)
@@ -439,7 +463,7 @@ function inspect() {
         state = m.profile(h)?.state ?? m.data.states[m.type[h]]
       item(meta, 'FDC / TRC', fixed(p.x.fdc[i]) + ' / ' + fixed(p.x.trc[i]))
       item(meta, 'Local Tfh support', fixed(p.help(m, i), 3))
-      item(meta, 'S1PR2 restraint', fixed(p.restraint(m, i, state), 3))
+      item(meta, 'S1PR2 restraint', fixed(p.restraint(m, i, state, h), 3))
     }
     item(
       meta,
@@ -560,7 +584,8 @@ function init(data = o.model?.data ?? cells, clear = false) {
     free: $('priorMode').value !== 'fixed',
     compliant: $('priorMode').value !== 'rigid',
     seed,
-    reference: research?.cells,
+    reference: null,
+    uniqueRows: true,
     open: $('boundary').checked,
     dynamic: $('dynamic').checked,
     inflow: +$('supply').value,
@@ -588,10 +613,11 @@ function init(data = o.model?.data ?? cells, clear = false) {
   $('pnadRow').hidden = !!m.traffic?.legacyEntry
   for (const v of $('color').options) if (portalColors.includes(v.value)) v.disabled = !m.traffic
   if (!m.traffic && portalColors.includes(o.color)) o.color = $('color').value = 'cells'
-  $('trajectory').hidden = !m.ref?.links
+  $('trajectory').hidden = !m.ref?.links?.length
   if (clear) {
     $('cohort').value = data === cells ? 'tabula' : data === research?.cells ? 'measured' : 'local'
     o.mesh = $('mesh').checked = m.initial < 2000
+    o.flags.texture = $('texture').checked = !data.direct
   }
   if (!m.ref && o.color === 'Pseudotime') o.color = $('color').value = 'cells'
   $('color').querySelector('[value=Pseudotime]').disabled = !m.ref
@@ -606,21 +632,14 @@ function init(data = o.model?.data ?? cells, clear = false) {
       data.categories[key].forEach((s, j) => option(key, s, j))
     }
     $('expr').replaceChildren()
-    if (m.ref) option('expr', m.measured ? 'Cell RNA / templates' : 'RNA proxy', 'cell')
+    if (m.ref) option('expr', data.direct ? 'Measured cell RNA' : 'Legacy cell RNA', 'cell')
     if (research) option('expr', 'Measured Visium spot', 'spot')
     option('expr', 'Spatial cluster mean', 'region')
     option('expr', 'Context estimate', 'context')
     option('expr', 'Tabula type mean', 'ref')
     option('expr', 'Pooled Census mean', 'pooled')
   }
-  set(
-    'atlasTitle',
-    data === cells
-      ? research
-        ? 'Tabula · matched RNA proxies'
-        : 'Tabula Sapiens v1 · metadata'
-      : data.collection,
-  )
+  set('atlasTitle', data === cells ? 'Tabula Sapiens v1 · metadata only' : data.collection)
   set(
     'atlasStats',
     fmt(data.rows.length) +
@@ -630,6 +649,27 @@ function init(data = o.model?.data ?? cells, clear = false) {
       data.categories.donor.length +
       ' donors',
   )
+  const coverage = $('rnaCoverage')
+  coverage.replaceChildren()
+  if (data.direct) {
+    const labels = ['GC', 'Tfh', 'Tfr', 'FDC', 'TRC', 'MRC', 'CRC', 'PRC', 'FRC']
+    const counts = new Map(labels.map((k) => [k, 0]))
+    let ordered = 0
+    for (let h = 0; h < m.initial; h++) {
+      const a = m.profile(h)
+      if (counts.has(a.state)) counts.set(a.state, counts.get(a.state) + 1)
+      if (a.pt !== null) ordered++
+    }
+    coverage.append(
+      el('div', fmt(m.initial) + ' distinct starting rows · ' + fmt(ordered) + ' ordered'),
+    )
+    coverage.append(el('div', labels.map((k) => k + ' ' + fmt(counts.get(k))).join(' · ')))
+    coverage.append(el('div', 'Initial labels only. Zero means no annotation.'))
+    if (data.source === 'pilot')
+      coverage.append(el('div', 'Stratified pilot · unsuitable for tissue-scale inference.'))
+  } else if (data === cells)
+    coverage.append(el('div', 'No per-cell RNA. Load cohort.json for a measured run.'))
+  else coverage.append(el('div', 'Legacy import · row provenance unverified.'))
   $('restore').hidden = !data.expression || data === research?.cells
   set('total', fmt(m.rows.length))
   o.visible.fill(true)
@@ -790,6 +830,7 @@ $('save').onclick = () => {
       'source',
       'dataset_id',
       'index',
+      'h5ad_row_zero_based',
       'annotation',
       'group',
       'state',
@@ -835,8 +876,9 @@ $('save').onclick = () => {
       m.info(h)
     lines.push([
       d.collection,
-      d.study ? d.datasets[d.study[id]] : (d.dataset ?? ''),
-      id + 1,
+      d.study && id !== null ? d.datasets[d.study[id]] : (d.dataset ?? ''),
+      id === null ? null : id + 1,
+      d.sourceRows?.[id] ?? null,
       label,
       group,
       state,
@@ -844,7 +886,7 @@ $('save').onclick = () => {
       c.site[row[2]],
       c.method[row[3]],
       row[4] < 0 ? null : row[4],
-      row[5],
+      row[5] < 0 ? null : row[5],
       row[6] < 0 ? null : row[6],
       m.seed,
       m.mixed,
@@ -975,7 +1017,7 @@ $('export').onclick = () => {
         'software_credit',
       ],
       ...o.history.map((r) => [
-        id + 1,
+        id === null ? null : id + 1,
         label,
         d.categories.donor[row[1]],
         d.categories.site[row[2]],
@@ -1083,7 +1125,7 @@ for (const name of [
   option('color', name, name)
 for (const [i, g] of s.genes.entries()) option('gene', g, i)
 if (research) {
-  option('cohort', 'Measured LN · 225', 'measured')
+  option('cohort', 'Pilot · 225 RNA rows', 'measured')
   option('layer', 'Spot RNA · 10x', 'spot')
   const genes = research.spots.genes
   for (const name of genes.slice().sort()) option('spotGene', name, genes.indexOf(name))
@@ -1402,7 +1444,7 @@ $('trajectory').onclick = () => {
 let localMouse
 $('restore').onclick = () => init(cells, true)
 for (const [btn, input, limit] of [
-  ['open', 'file', 200],
+  ['open', 'file', 450],
   ['mouseFile', 'csv', 40],
 ]) {
   $(btn).onclick = () => $(input).click()
@@ -1417,7 +1459,9 @@ for (const [btn, input, limit] of [
       const text = await f.text()
       if (input === 'file') {
         const data = validate(JSON.parse(text))
-        for (const key of ['observed', 'links', 'uncertainty', 'spatialTypes']) delete data[key]
+        delete data.observed
+        if (!data.direct)
+          for (const key of ['links', 'uncertainty', 'spatialTypes']) delete data[key]
         if (!localCells) option('cohort', 'Local human RNA', 'local')
         localCells = data
         init(data, true)
@@ -1480,7 +1524,7 @@ canvas.onwheel = (e) => {
   e.preventDefault()
   zoom(Math.exp(-0.001 * e.deltaY))
 }
-init(cells, true)
+init(research?.cells ?? cells, true)
 mode('volume')
 new ResizeObserver(redraw).observe(canvas)
 requestAnimationFrame(update)

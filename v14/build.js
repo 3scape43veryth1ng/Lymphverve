@@ -1,5 +1,7 @@
 import fs from 'node:fs'
 import { build } from 'esbuild'
+import { validate } from './model.js'
+import { readRNA } from '../v15/model.js'
 import * as icons from 'lucide'
 const read = (f) => fs.readFileSync(f, 'utf8')
 const font = (family, file, weight) =>
@@ -46,13 +48,37 @@ const notices = [
   .map((f) => f + '\n' + read(f))
   .join('\n\n')
 const research = process.argv.includes('--research')
+function pilotData() {
+  const old = JSON.parse(read('private/v15/payload.json'))
+  const cells = validate(JSON.parse(read('private/v18/pilot/cohort.json')))
+  if (
+    !cells.direct ||
+    cells.source !== 'pilot' ||
+    old.cells.sha256 !== cells.sha256 ||
+    cells.rows.length !== old.cells.rows.length
+  )
+    throw Error('Pilot provenance mismatch')
+  // The optional full sparse matrix must reproduce every marker for this same observation.
+  for (const [i, row] of cells.rows.entries()) {
+    const prev = old.cells.rows[i]
+    if (
+      row[4] !== prev[4] ||
+      cells.categories.type[row[0]] !== old.cells.categories.type[prev[0]] ||
+      cells.genes.some(
+        (g, k) => !(Math.abs(readRNA(old.cells, i, g)?.value - cells.expression[i][k]) < 0.00002),
+      )
+    )
+      throw Error('Pilot observation mismatch ' + i)
+  }
+  return JSON.stringify({ cells: { ...cells, observed: old.cells.observed }, spots: old.spots })
+}
 const output = research ? 'Lymphverve-Human-RNA.html' : 'Lymphverve-Human.html'
 const js = (
   await build({
     stdin: {
       contents:
         'const research=' +
-        (research ? read('private/v15/payload.json') : 'null') +
+        (research ? pilotData() : 'null') +
         ';\n' +
         iconsIn(read('v14/app.js')) +
         '\ndocument.getElementById("notices").textContent=' +

@@ -101,8 +101,8 @@ export function moveVolume(m) {
     if (phys) {
       const state = m.profile(h)?.state ?? m.data.states[m.type[h]]
       if (state === 'GC' || state === 'Tfh') {
-        speed *= phys.motility(m, i, state)
-        const r = 4 * phys.restraint(m, i, state)
+        speed *= phys.motility(m, i, state, h)
+        const r = 4 * phys.restraint(m, i, state, h)
         x -= r * phys.gradient[0][i]
         y -= r * phys.gradient[1][i]
         z -= r * phys.gradient[2][i]

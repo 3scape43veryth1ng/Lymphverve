@@ -1,7 +1,7 @@
 // Run "node v17/study.js 301 full 10080" from the repository root.
 import fs from 'node:fs'
 import { gzipSync } from 'node:zlib'
-import { cells, groups } from '../v14/model.js'
+import { cells, groups, validate } from '../v14/model.js'
 import { LocalNode } from '../v15/model.js'
 import { score } from '../v15/readout.js'
 import { lineages } from '../v16/traffic.js'
@@ -33,8 +33,13 @@ if (
   !Number.isSafeInteger(seed)
 )
   throw Error('Invalid experiment')
-const { cells: reference } = JSON.parse(fs.readFileSync('private/v15/payload.json'))
-const m = new LocalNode(cells, {
+// A fifth argument enables the v18 experiment. Never fall back to proxies for that cohort.
+const cohortPath = process.argv[6]
+const direct = cohortPath ? validate(JSON.parse(fs.readFileSync(cohortPath))) : null
+if (cohortPath !== undefined && !direct?.direct)
+  throw Error('A verified one-row-per-cell cohort is required')
+const reference = direct ? null : JSON.parse(fs.readFileSync('private/v15/payload.json')).cells
+const m = new LocalNode(direct ?? cells, {
   whole: true,
   free: true,
   traffic: true,
@@ -59,11 +64,34 @@ function snapshot() {
     b = new Uint32Array(n),
     t = new Uint32Array(n),
     gc = new Uint32Array(n)
+  const unique = new Set()
+  let tfr = 0,
+    fdc = 0,
+    frc = 0,
+    ordered = 0,
+    linked = 0
   let tfh = 0,
     probing = 0,
     lumen = 0
   for (let h = 0; h < m.rows.length; h++)
     if (m.alive[h]) {
+      if (direct) {
+        const id = m.rna[h]
+        if (h < m.initial) {
+          if (id !== m.rows[h] || id < 0 || unique.has(id)) throw Error('RNA substitution or reuse')
+          unique.add(id)
+          const a = m.profile(h)
+          if (a.pt != null) {
+            ordered++
+            if (!Number.isFinite(m.statePosition[h])) throw Error('Invalid trajectory')
+            if (m.pred[h] >= 0) linked++
+          }
+          if (a.state === 'Tfr') tfr++
+          if (a.state === 'FDC') fdc++
+          if (['FRC', 'TRC', 'MRC', 'CRC', 'PRC'].includes(a.state)) frc++
+        } else if (m.rows[h] !== null || id !== -1 || m.pred[h] !== -1)
+          throw Error('Modeled arrival has measured RNA')
+      }
       probing += Number(m.stage[h] === 1)
       lumen += Number(m.stage[h] === 2)
       const i = m.spot[h],
@@ -118,6 +146,18 @@ function snapshot() {
     arm,
     minute: m.minute,
     resident: m.active,
+    ...(direct
+      ? {
+          sha256: direct.sha256,
+          measured: unique.size,
+          modeled: m.active - unique.size,
+          ordered,
+          linked,
+          Tfr: tfr,
+          FDC: fdc,
+          FRC: frc,
+        }
+      : {}),
     births,
     phys: m.physiology?.report(),
     Tfh: tfh,

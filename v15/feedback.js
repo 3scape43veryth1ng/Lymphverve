@@ -23,6 +23,7 @@ export function feedback(m) {
   m.helper.fill(0)
   m.gcCount.fill(0)
   const phys = m.physiology
+  phys?.inputs?.reset()
   phys?.tnf.fill(0)
   phys?.helperInput.fill(0)
   let engaged = 0
@@ -33,6 +34,7 @@ export function feedback(m) {
     if (m.g[h] === 0 && state === 'GC') m.gcCount[i]++
     if (m.g[h] === 1 && state === 'Tfh') m.helper[i]++
     if (phys) {
+      phys.inputs?.accumulate(i, m.profile(h))
       if (m.g[h] <= 4) phys.tnf[i] += m.profile(h)?.tnf ?? 0
       if (m.g[h] === 1 && state === 'Tfh') phys.helperInput[i] += m.profile(h)?.help ?? 0
     }

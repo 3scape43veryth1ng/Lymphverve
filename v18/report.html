@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Lymphverve · Direct RNA study</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #09121f;
+        color: #e9f1fc;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 32px 28px;
+      }
+      header,
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        font-weight: 650;
+        border-bottom: 1px solid #2e3c50;
+        padding-bottom: 14px;
+      }
+      small,
+      footer,
+      p,
+      th {
+        color: #a9bacb;
+      }
+      small {
+        font-size: 13px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        margin: 24px 0 4px;
+        letter-spacing: -1.3px;
+      }
+      p {
+        margin: 6px 0 12px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 8px 0;
+      }
+      section {
+        margin-top: 24px;
+        padding: 18px 22px;
+        border: 1px solid #293c52;
+        border-radius: 13px;
+        background: #0e1a2b;
+      }
+      .teal,
+      .pass {
+        color: #60e5cf;
+      }
+      .fail {
+        color: #ff9d8f;
+      }
+      .unavailable {
+        color: #b1bfcd;
+      }
+      #limit {
+        background: #30281d;
+        border-left: 3px solid #efbb6a;
+        color: #ffd8a4;
+        padding: 10px 14px;
+        margin: 14px 0;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #192a40;
+        padding: 7px 10px;
+        border: 1px solid #405774;
+        border-radius: 6px;
+      }
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 20px 0;
+      }
+      #stats strong {
+        font-size: 25px;
+        font-weight: 550;
+        display: block;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        font-size: 13.5px;
+        color: #a9bacb;
+        font-variant-numeric: tabular-nums;
+      }
+      #legend {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .table {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 9px 10px;
+        border-bottom: 1px solid #283a51;
+        text-align: right;
+        white-space: nowrap;
+      }
+      th {
+        font-weight: 500;
+        font-size: 13px;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      input {
+        width: 100%;
+        accent-color: #5cd9c1;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .cols section {
+        min-width: 0;
+      }
+      footer {
+        margin: 20px 0;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      summary {
+        cursor: pointer;
+      }
+      code {
+        font-size: 12px;
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 18px 14px;
+        }
+        section {
+          padding: 14px;
+        }
+        .cols {
+          display: block;
+        }
+        #stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        svg {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="teal">Lymphverve &nbsp; / &nbsp; Human lymph node</span
+        ><small>v18 &nbsp; · &nbsp; 7-day simulation</small>
+      </header>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <div id="limit" hidden></div>
+      <div id="stats"></div>
+      <section>
+        <div class="line">
+          <h2>How the tissue changed</h2>
+          <select id="metric" aria-label="Time course"></select>
+        </div>
+        <div id="legend"></div>
+        <svg
+          role="img"
+          aria-label="Time series by simulation seed"
+          viewBox="0 0 960 228"
+          id="plot"
+        ></svg>
+        <label class="line" for="scrub"
+          ><span>Inspect a recorded time</span><strong id="time"></strong
+        ></label>
+        <input id="scrub" type="range" min="0" step="1" />
+        <div class="table" id="snapshot"></div>
+        <small
+          >Measured means an initial H5AD row remains linked. Arrivals and daughters have no measured
+          RNA. The shaded interval covers days 5–7.</small
+        >
+      </section>
+      <section>
+        <h2>Maintenance tests</h2>
+        <div class="table" id="tests"></div>
+        <p>
+          Population and volume must each remain within 10% of baseline at every six-hour sample on
+          days 5–7, with absolute drift ≤2% of baseline per day.
+        </p>
+        <details>
+          <summary>How tissue structure was tested</summary>
+          <p>
+            Neighborhoods require a weighted count of 12, a B or T fraction ≥55% or a GC-like count
+            ≥2, then at least six connected voxels. At least half the starting foci must match at
+            intersection over union ≥0.25 and overall Dice ≥0.50. Multiple B foci require two distinct
+            matches throughout the window. A missing initial structure makes its persistence
+            untestable. GC labels alone cannot demonstrate GC function.
+          </p>
+        </details>
+      </section>
+      <div class="cols">
+        <section>
+          <h2>Starting cell annotations</h2>
+          <div class="table" id="support"></div>
+          <p>
+            Zero means no matching annotation. The FRC total includes TRC, MRC, CRC and PRC. FDC and
+            FRC turnover is outside this model.
+          </p>
+        </section>
+        <section>
+          <h2>Expression graph</h2>
+          <div class="table" id="roots"></div>
+          <p id="donors"></p>
+          <p>
+            Ordered cells have a path to a supported root in marker space. Pseudotime describes
+            similarity within a lineage. These observations cannot establish ancestry or time elapsed.
+          </p>
+        </section>
+      </div>
+      <section>
+        <div class="line">
+          <h2>Measured marker expression</h2>
+          <select id="program" aria-label="Marker panel"></select>
+        </div>
+        <div class="table" id="markers"></div>
+        <p>
+          Values are computed across all cells with this annotation. A dash indicates missing data.
+          Gene detection alone does not establish subtype identity.
+        </p>
+      </section>
+      <footer>
+        <div id="sha"></div>
+        Lymphverve was created by Hyeonjun Jeon (KAIST).
+      </footer>
+    </main>
+    <script type="application/json" id="payload">
+      __DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const { audit: a, series, decisions } = JSON.parse($('payload').textContent)
+      const seeds = decisions.map((r) => r.seed),
+        groups = seeds.map((k) => series.filter((r) => r.seed === k))
+      const fmt = (n) => n.toLocaleString('en-US')
+      const rgb = ['#59e0c8', '#bd9dff', '#ffbd67', '#70bbff', '#f3829e']
+      const col = (i) => rgb[i % rgb.length]
+      function text(parent, tag, value) {
+        const e = document.createElement(tag)
+        e.textContent = value
+        parent.append(e)
+        return e
+      }
+      function table(id, keys, rows) {
+        const root = $(id)
+        root.replaceChildren()
+        const t = text(root, 'table', ''),
+          h = text(t, 'tr', '')
+        keys.forEach((k) => text(h, 'th', k))
+        for (const row of rows) {
+          const r = text(t, 'tr', '')
+          for (const v of row) {
+            const td = text(r, 'td', v ?? '—')
+            if (['pass', 'fail', 'unavailable'].includes(v)) td.className = v
+          }
+        }
+      }
+      $('title').textContent =
+        a.source === 'pilot' ? 'Measured RNA · technical pilot' : 'Measured RNA · ' + a.source
+      $('intro').textContent =
+        seeds.length + ' seeds · 3D volume · open boundaries · no population or volume targets'
+      if (a.source === 'pilot' || a.includeSecondary) {
+        $('limit').hidden = false
+        $('limit').textContent =
+          a.source === 'pilot'
+            ? 'A stratified subsample cannot represent an intact human node. No large atlas was used for this run.'
+            : 'Secondary records allowed. This cohort may overlap with primary studies.'
+      }
+      for (const [label, value] of [
+        ['Distinct H5AD rows', a.distinctObservations],
+        ['Known donors', a.donors],
+        ['Ordered cells', series[0].ordered],
+        [
+          'Bulk tests passed',
+          decisions.filter((r) => r.bulk_test === 'pass').length + ' / ' + seeds.length,
+        ],
+      ]) {
+        const item = text($('stats'), 'div', '')
+        text(item, 'small', label)
+        text(item, 'strong', fmt(value))
+      }
+      $('sha').textContent = 'Source SHA-256 · ' + a.sha256
+      for (const [v, k] of Object.entries({
+        resident: 'Resident cells',
+        volume: 'Relative volume (%)',
+        B: 'B cells',
+        T: 'T cells',
+        GC: 'GC-like B cells',
+        Tfh: 'Tfh cells',
+        Tfr: 'Tfr cells',
+        measured: 'Measured residents',
+        modeled: 'Modeled residents',
+        ordered: 'Residents with pseudotime',
+        entered: 'Cumulative entries',
+        out: 'Cumulative exits',
+        loss: 'Cumulative losses',
+      }))
+        $('metric').add(new Option(k, v))
+      seeds.forEach((s, i) => (text($('legend'), 'span', '●  Seed ' + s).style.color = col(i)))
+      $('scrub').max = groups[0].length - 1
+      $('scrub').value = $('scrub').max
+      const value = (r, k) => r[k] * (k === 'volume' ? 100 : 1)
+      function draw() {
+        const index = +$('scrub').value,
+          minute = groups[0][index].minute,
+          k = $('metric').value
+        const max = Math.max(1, ...series.map((r) => value(r, k))) * 1.06
+        const x = (t) => 55 + (t / 10080) * 879,
+          y = (v) => 193 - (174 * v) / max
+        let html =
+          '<rect fill="#142940" x="' +
+          x(7200) +
+          '" y="12" width="' +
+          (934 - x(7200)) +
+          '" height="181"/>'
+        for (let i = 0; i <= 4; i++) {
+          const v = (i * max) / 4
+          html +=
+            '<path stroke="#263950" d="M55 ' +
+            y(v) +
+            ' H934"/><text fill="currentColor" text-anchor="end" x="47" y="' +
+            (y(v) + 5) +
+            '">' +
+            fmt(+v.toPrecision(3)) +
+            '</text>'
+        }
+        for (let i = 0; i < 8; i++)
+          html +=
+            '<text fill="currentColor" x="' +
+            x(i * 1440) +
+            '" y="219" text-anchor="middle">D' +
+            i +
+            '</text>'
+        html += '<path stroke="#8192a3" stroke-dasharray="4 4" d="M' + x(minute) + ' 12 V193"/>'
+        groups.forEach((g, i) => {
+          html +=
+            '<polyline stroke="' +
+            col(i) +
+            '" fill="none" stroke-width="2.6" points="' +
+            g.map((r) => x(r.minute) + ',' + y(value(r, k))).join(' ') +
+            '"/><circle fill="' +
+            col(i) +
+            '" cx="' +
+            x(minute) +
+            '" cy="' +
+            y(value(g[index], k)) +
+            '" r="4"/>'
+        })
+        $('plot').innerHTML = html
+        $('time').textContent =
+          'Day ' + Math.floor(minute / 1440) + ' · ' + Math.floor((minute % 1440) / 60) + ' h'
+        table(
+          'snapshot',
+          [
+            'Seed',
+            'Residents',
+            'Volume',
+            'B',
+            'T',
+            'GC B',
+            'Tfh',
+            'Measured',
+            'Entries',
+            'Exits',
+            'Losses',
+          ],
+          groups.map((g) => {
+            const r = g[index]
+            return [
+              r.seed,
+              fmt(r.resident),
+              (100 * r.volume).toFixed(1) + '%',
+              r.B,
+              r.T,
+              r.GC,
+              r.Tfh,
+              r.measured,
+              r.entered,
+              r.out,
+              r.loss,
+            ]
+          }),
+        )
+      }
+      $('scrub').oninput = $('metric').onchange = draw
+      draw()
+      table(
+        'tests',
+        ['Seed', 'Population', 'Volume', 'B structure', 'Multiple B', 'T structure', 'GC structure'],
+        decisions.map((r) => [
+          r.seed,
+          r.resident_test,
+          r.volume_test,
+          r.B_shape,
+          r.multiple_B,
+          r.T_shape,
+          r.GC_shape,
+        ]),
+      )
+      table(
+        'support',
+        ['State', 'Cells', 'Donors', 'Ordered'],
+        Object.entries(a.programs).map(([k, p]) => [k, p.cells, p.donors, p.ordered]),
+      )
+      table(
+        'roots',
+        ['Lineage', 'Cells', 'Roots', 'Ordered'],
+        Object.entries(a.trajectory).map(([k, p]) => [
+          k === 'CD4' ? 'CD4 + Treg' : k,
+          p.records,
+          p.anchors,
+          p.ordered,
+        ]),
+      )
+      $('donors').textContent =
+        'Largest known donor · ' +
+        fmt(a.largestKnownDonor) +
+        ' cells. Eligible naive roots after exclusion · ' +
+        (Object.entries(a.naiveRootsWithoutLargestDonor)
+          .map(([k, v]) => k + ' ' + v)
+          .join(' · ') || 'unavailable')
+      for (const k of Object.keys(a.programs)) $('program').add(new Option(k, k))
+      $('program').onchange = () =>
+        table(
+          'markers',
+          ['Gene', 'Positive cells', 'Mean log1p CP10K'],
+          Object.entries(a.programs[$('program').value].genes).map(([k, v]) => [
+            k,
+            v?.positive,
+            v?.meanLogCP10k.toFixed(4),
+          ]),
+        )
+      $('program').onchange()
+    </script>
+  </body>
+</html>
